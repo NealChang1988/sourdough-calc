@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>食譜縮放：依份數或烤模大小調整份量</title>
+<meta name="description" content="依倍數、份數或烤模大小放大縮小食譜。貼上食材即可，內容不會離開你的瀏覽器。">
+<link rel="canonical" href="https://doughcalc.app/zh-tw/shipu-suofang/">
+<link rel="alternate" hreflang="en" href="https://doughcalc.app/en/recipe-scaler/"><link rel="alternate" hreflang="zh-CN" href="https://doughcalc.app/zh-cn/shipu-suofang/"><link rel="alternate" hreflang="zh-TW" href="https://doughcalc.app/zh-tw/shipu-suofang/"><link rel="alternate" hreflang="x-default" href="https://doughcalc.app/en/recipe-scaler/">
+<meta property="og:title" content="食譜縮放：依份數或烤模大小調整份量">
+<meta property="og:description" content="依倍數、份數或烤模大小放大縮小食譜。貼上食材即可，內容不會離開你的瀏覽器。">
+<meta property="og:url" content="https://doughcalc.app/zh-tw/shipu-suofang/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:image" content="https://doughcalc.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://doughcalc.app/og.png">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到計算器</a>
+<header>
+<a class="brand" href="/zh-tw/">麵團計算器</a>
+<nav class="langs" aria-label="語言"><a href="/en/recipe-scaler/" hreflang="en" lang="en">EN</a><a href="/zh-cn/shipu-suofang/" hreflang="zh-CN" lang="zh-CN">简体</a><a href="/zh-tw/shipu-suofang/" hreflang="zh-TW" lang="zh-TW" aria-current="page">繁體</a></nav>
+</header>
+<main id="main" class="convert butter scale">
+<nav class="crumb" aria-label="目前位置"><a href="/zh-tw/">麵團計算器</a></nav>
+<h1>食譜份量縮放器</h1>
+<p>依倍數、份數或烤模大小縮放食譜。</p>
+<div class="quick-answer"><p>9 吋圓模縮放到 13×9 烤模，本頁係數是 1.839。</p><p class="quick-row">ATK 對照表寫 1.8；6 吋圓模縮放到 13×9 是 4.138，不是 4.0。</p><p class="quick-row">烘烤時間和溫度不會縮放。</p><p class="quick-row">你貼上的內容只留在這個瀏覽器，不會送出去。</p></div>
+<form id="scale-calc" class="cups-tool scale-tool" autocomplete="off" data-mode="multiplier" onsubmit="return false">
+<p class="privacy-line">你輸入的內容只留在這個瀏覽器，不會送出去。</p>
+<p class="limits">倍數 0.1 到 20。份數 1 到 1,000。烤模 2 到 40 吋（5 到 100 公分）。最多 200 行或 20,000 字。</p>
+<div class="modes" role="group"><button type="button" class="secondary" data-mode="multiplier" aria-pressed="true">倍數</button><span class="or">或</span><button type="button" class="secondary" data-mode="servings" aria-pressed="false">份數</button><span class="or">或</span><button type="button" class="secondary" data-mode="pan" aria-pressed="false">烤模</button></div>
+<div class="mode-panel" data-panel="multiplier">
+<label class="field"><span class="label">倍數</span><input name="multiplier" inputmode="decimal" value="1.5"></label>
+<div class="units shortcuts"><button type="button" class="secondary" data-shortcut="0.5">×0.5</button><button type="button" class="secondary" data-shortcut="2">×2</button><button type="button" class="secondary" data-shortcut="3">×3</button></div>
+</div>
+<div class="mode-panel" data-panel="servings" hidden>
+<label class="field"><span class="label">原來份數</span><input name="original" inputmode="decimal" value="12"></label>
+<label class="field"><span class="label">需要份數</span><input name="needed" inputmode="decimal" value="18"></label>
+</div>
+<div class="mode-panel" data-panel="pan" hidden>
+<p class="label">原來烤模</p>
+<div class="units"><button type="button" class="secondary" data-shape="from" data-value="round" aria-pressed="true">圓</button><button type="button" class="secondary" data-shape="from" data-value="square" aria-pressed="false">方</button><button type="button" class="secondary" data-shape="from" data-value="rect" aria-pressed="false">長方</button></div>
+<div class="units"><button type="button" class="secondary" data-unit="from" data-value="in" aria-pressed="true">吋</button><button type="button" class="secondary" data-unit="from" data-value="cm" aria-pressed="false">公分</button></div>
+<label class="field"><span class="label">原來烤模</span><input name="from-a" inputmode="decimal" value="9"></label>
+<label class="field rect-only" data-rect="from" hidden><span class="label">×</span><input name="from-b" inputmode="decimal" value=""></label>
+<p class="label">新烤模</p>
+<div class="units"><button type="button" class="secondary" data-shape="to" data-value="round" aria-pressed="false">圓</button><button type="button" class="secondary" data-shape="to" data-value="square" aria-pressed="false">方</button><button type="button" class="secondary" data-shape="to" data-value="rect" aria-pressed="true">長方</button></div>
+<div class="units"><button type="button" class="secondary" data-unit="to" data-value="in" aria-pressed="true">吋</button><button type="button" class="secondary" data-unit="to" data-value="cm" aria-pressed="false">公分</button></div>
+<label class="field"><span class="label">新烤模</span><input name="to-a" inputmode="decimal" value="13"></label>
+<label class="field" data-rect="to"><span class="label">×</span><input name="to-b" inputmode="decimal" value="9"></label>
+</div>
+</form>
+<section class="card result" aria-live="polite">
+<h2>結果</h2>
+<span id="form-error" class="error" role="alert" hidden></span>
+<p class="hero" id="out-factor"><span class="nowrap">×1.500</span></p>
+<ul class="scaled" id="out-lines"><li data-status="scaled"><span class="mark">已縮放</span> <span class="line">3&nbsp;3/8 cups (405 g) all-purpose flour</span></li><li data-status="scaled"><span class="mark">已縮放</span> <span class="line">3/4 cup (170 g) butter, softened</span></li><li data-status="scaled"><span class="mark">已縮放</span> <span class="line">3 large eggs</span></li><li data-status="unchanged"><span class="mark">不縮放</span> <span class="line">350°F oven</span> <span class="note">溫度</span></li></ul>
+<div class="actions">
+<button type="button" id="copy">複製結果</button>
+<button type="button" id="reset" class="secondary">重設</button>
+<button type="button" id="print" class="secondary">列印</button>
+</div>
+<textarea id="recipe-text" hidden readonly></textarea>
+</section>
+<form id="scale-recipe" autocomplete="off" onsubmit="return false">
+<label class="field"><span class="label">食譜</span><textarea name="recipe" rows="4">2 1/4 cups (270 g) all-purpose flour
+1/2 cup (113 g) butter, softened
+2 large eggs
+350°F oven</textarea></label>
+<p class="limits">兩個烤模的深度要一樣。</p>
+<p class="limits">烘烤時間不會縮放。King Arthur 提到時間可能短 5% 到 50%；食譜減半時，他們建議從原來時間的一半開始檢查。看表面來判斷。</p>
+<p class="limits">酵母麵團在小份量裡可能發酵得更快。看麵團本身，不要只看時鐘。</p>
+</form>
+<section class="chart-wrap">
+<h2>烤模係數</h2>
+<div class="chart-scroll"><table class="chart"><thead><tr><th scope="col">烤模</th><th scope="col">本頁</th><th scope="col">ATK 對照表</th></tr></thead><tbody><tr><th scope="row">6&quot; round → 8&quot; round</th><td>1.778</td><td>1.7</td></tr><tr><th scope="row">6&quot; round → 9&quot; round</th><td>2.250</td><td>2.2</td></tr><tr><th scope="row">6&quot; round → 8&quot; square</th><td>2.264</td><td>2.2</td></tr><tr><th scope="row">6&quot; round → 13×9</th><td>4.138</td><td>4.0</td></tr><tr><th scope="row">8&quot; round → 9&quot; round</th><td>1.266</td><td>1.3</td></tr><tr><th scope="row">9&quot; round → 8&quot; square</th><td>1.006</td><td>1.0</td></tr><tr><th scope="row">9&quot; round → 13×9</th><td>1.839</td><td>1.8</td></tr></tbody></table></div>
+<p>ATK 的一位小數寫在精確係數旁邊。本頁不用那個數。</p>
+</section>
+<section>
+<h2>香草蛋糕，9 吋圓模到 13×9</h2>
+<p>×1.839</p>
+<ul class="scaled"><li>3&nbsp;2/3 cups (441 g) all-purpose flour</li><li>2&nbsp;3/4 cups (552 g) sugar</li><li>7/8 cup (208 g) unsalted butter, softened</li><li>3.68 large eggs <span class="note">約 184 克打散的雞蛋（1 個大雞蛋約 50 克，King Arthur）</span></li><li>1&nbsp;7/8 cups (441 ml) milk</li><li>3&nbsp;5/8 teaspoons baking powder</li><li>1&nbsp;7/8 teaspoons vanilla extract</li><li>7/8 teaspoon salt</li><li>350°F</li><li>30 minutes</li><li>9-inch round pan</li></ul>
+</section>
+<section class="howto"><h2>怎麼用</h2><ol><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10h8M8 13h8M8 16h5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>先選倍數、份數或烤模。本頁一開始是倍數 ×1.5。</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19h14M7 16l9.5-9.5a1.8 1.8 0 0 1 2.5 2.5L9.5 18.5 6 19.2 7 16z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>在食譜裡每行貼一項食材，或留著示例。如果不用倍數，再填原來份數和需要份數，或原來烤模和新烤模。</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12.5l2.5 2.5L16 9.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>看結果，然後複製結果、重設或列印。</span></li></ol></section>
+<section class="example"><h2>例子</h2><div class="chart-scroll"><table><thead><tr><th>縮放前</th><th>縮放後</th></tr></thead><tbody><tr><td>2 1/4 cups（×1.5）</td><td>3&nbsp;3/8 cups (405 g) all-purpose flour</td></tr><tr><td>1/2 cup 奶油（×2）</td><td>1 cup (226 g) butter, softened</td></tr><tr><td>1 (14-ounce) can（×2）</td><td>2 (14-ounce) can tomatoes</td></tr><tr><td>9 吋圓模 → 13×9</td><td>×1.839</td></tr><tr><td>2 large eggs（×0.75）</td><td>1.5 large eggs 約 75 克打散的雞蛋（1 個大雞蛋約 50 克，King Arthur）</td></tr></tbody></table></div></section>
+<section class="faq"><h2>常見問題</h2><h3>怎麼依烤模縮放？</h3><p>用兩個烤模的面積比，深度要一樣。9 吋圓模到 13×9 是 1.839，不是 ATK 對照表的 1.8。</p><h3>為什麼溫度和烘烤時間沒變？</h3><p>它們不縮放。King Arthur 說時間可能短 5% 到 50%；食譜減半時，從原來時間的一半開始檢查，看表面來判斷。</p><h3>雞蛋怎麼辦？</h3><p>1 個大雞蛋約 50 克打散的蛋液。蛋黃約 14 克，蛋白約 35 克。ATK 說一個大雞蛋大約 4 湯匙。</p><h3>為什麼 113 克乘 2 是 226 克，不是 227 克？</h3><p>這裡依食譜自己寫的克數縮放，不用奶油換算頁的一杯 227 克。</p><h3>我的食譜會被上傳或保存嗎？</h3><p>不會。它不會離開這個瀏覽器，也不會放進網址。</p></section>
+<section class="sources-note"><h2>這些數字從哪來</h2><p>烤模係數是新烤模面積除以原來烤模面積，1 吋 = 2.54 公分。顯示到小數點後三位。</p><p><a href="https://www.americastestkitchen.com/articles/8002-cake-pan-sizes">ATK 蛋糕烤模對照表</a>是另一份來源，本頁不用它的一位小數。9 吋圓模到 13×9，ATK 寫 1.8，本頁是精確的 1.839；6 吋圓模到 13×9，ATK 寫 4.0，本頁是 4.138。</p><p>雞蛋重量（50 克、14 克、35 克）來自 <a href="https://www.kingarthurbaking.com/learn/ingredient-weight-chart">King Arthur 食材重量表</a>。烘烤時間的 5% 到 50%，以及減半時從一半時間開始檢查，也來自 King Arthur。</p><p>分數就近取整，以及這一行怎麼判斷要不要縮放，是本站自己的規則。</p></section>
+<section class="gap"><h2>這裡不算哪些</h2><p>這裡不校準烘烤時間或溫度。</p><p>沒有酵母或膨鬆劑的非線性規則，因為沒有可引用的數字。</p><p>不保存、不分享你貼上的食譜，也沒有廣告。</p></section>
+<script type="module" src="/assets/scale.js"></script>
+<section class="related"><h2>相關計算</h2><ul class="link-list"><li><a href="/zh-tw/kaoxiang-wendu-huansuan/">烤箱溫度換算器</a></li><li><a href="/zh-tw/ke-zhuan-bei-huansuan/">克轉杯換算器</a></li></ul></section>
+</main>
+<footer>
+<nav aria-label="更多頁面"><a href="/zh-tw/">麵團計算器</a><a href="/zh-tw/suan-zhong-han-shuai/">酸種水合</a><a href="/zh-tw/pisa-fenlei/">披薩麵團</a><a href="/zh-tw/mianbao-baifenbi/">麵包麵團</a><a href="/zh-tw/suan-zhong-bili/">酸種比例</a><a href="/zh-tw/yan-bili/">鹽的比例</a><a href="/zh-tw/ke-zhuan-bei-huansuan/">克轉杯換算</a><a href="mailto:alan.chang198807@gmail.com">意見回饋</a></nav>
+<p>家庭烘焙用的比例。</p>
+<p class="privacy">這個網站使用 Cloudflare 的匿名分析來統計頁面瀏覽量。你在計算器裡輸入的內容留在瀏覽器裡，不會送出去。網址裡的查詢字串不會被保留。</p>
+</footer>
+</body>
+</html>

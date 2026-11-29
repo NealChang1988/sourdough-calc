@@ -1785,4 +1785,25 @@
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://doughcalc.app/zh-tw/kaoxiang-wendu-huansuan/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://doughcalc.app/en/oven-temperature-converter/"/>
   </url>
+  <url>
+    <loc>https://doughcalc.app/en/recipe-scaler/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doughcalc.app/en/recipe-scaler/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://doughcalc.app/zh-cn/shipu-suofang/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://doughcalc.app/zh-tw/shipu-suofang/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doughcalc.app/en/recipe-scaler/"/>
+  </url>
+  <url>
+    <loc>https://doughcalc.app/zh-cn/shipu-suofang/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doughcalc.app/en/recipe-scaler/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://doughcalc.app/zh-cn/shipu-suofang/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://doughcalc.app/zh-tw/shipu-suofang/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doughcalc.app/en/recipe-scaler/"/>
+  </url>
+  <url>
+    <loc>https://doughcalc.app/zh-tw/shipu-suofang/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doughcalc.app/en/recipe-scaler/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://doughcalc.app/zh-cn/shipu-suofang/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://doughcalc.app/zh-tw/shipu-suofang/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doughcalc.app/en/recipe-scaler/"/>
+  </url>
 </urlset>

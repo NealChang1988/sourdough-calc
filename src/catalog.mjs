@@ -324,6 +324,39 @@ function cupsPage() {
   };
 }
 
+function scalePage() {
+  return {
+    id: "scale",
+    kind: "scale",
+    category: "convert",
+    slug: {
+      en: "recipe-scaler",
+      "zh-cn": "shipu-suofang",
+      "zh-tw": "shipu-suofang",
+    },
+    title: {
+      en: "Recipe Scaler: Scale a Recipe by Servings or Pan Size",
+      "zh-cn": "食谱缩放：按份数或烤模大小调整份量",
+      "zh-tw": "食譜縮放：依份數或烤模大小調整份量",
+    },
+    h1: {
+      en: "Recipe Scaler",
+      "zh-cn": "食谱份量缩放器",
+      "zh-tw": "食譜份量縮放器",
+    },
+    description: {
+      en: "Scale a recipe up or down by a multiplier, servings or pan size. Paste your ingredients; nothing leaves your browser.",
+      "zh-cn": "按倍数、份数或烤模大小放大缩小食谱。贴上食材即可，内容不会离开你的浏览器。",
+      "zh-tw": "依倍數、份數或烤模大小放大縮小食譜。貼上食材即可，內容不會離開你的瀏覽器。",
+    },
+    intro: {
+      en: ["Scale a recipe by a multiplier, by servings or by pan size."],
+      "zh-cn": ["按倍数、份数或烤模大小缩放食谱。"],
+      "zh-tw": ["依倍數、份數或烤模大小縮放食譜。"],
+    },
+  };
+}
+
 function ovenPage() {
   return {
     id: "oven",
@@ -539,7 +572,7 @@ function assertPages(list) {
         if (!value || !value.trim()) throw new Error(`missing ${field} ${page.id} ${lang}`);
       }
       const paragraphs = page.intro[lang];
-      const minIntro = page.kind === "feed" ? 12 : page.kind === "butter" || page.kind === "spoons" || page.kind === "sugar" || page.kind === "flour" || page.kind === "oven" ? 20 : 40;
+      const minIntro = page.kind === "feed" || page.kind === "scale" ? 12 : page.kind === "butter" || page.kind === "spoons" || page.kind === "sugar" || page.kind === "flour" || page.kind === "oven" ? 20 : 40;
       if (!paragraphs?.length || paragraphs.some((p) => p.trim().length < minIntro)) {
         throw new Error(`short intro ${page.id} ${lang}`);
       }
@@ -585,6 +618,7 @@ export const pages = [
   sugarPage(),
   flourPage(),
   ovenPage(),
+  scalePage(),
 ];
 
 assertPages(pages);
