@@ -242,6 +242,11 @@ footer nav { display: flex; flex-wrap: wrap; gap: 0.7rem 1rem; margin-bottom: 0.
 .butter .units button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
 .butter .stick-chart th:first-child, .butter .stick-chart td:first-child { width: auto; }
 .chart-scroll { overflow-x: auto; max-width: 100%; }
+.scale .modes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; }
+.scale .or { color: var(--muted); font-size: 0.8rem; }
+.scale .scaled { margin: 0.2rem 0; padding-left: 0; list-style: none; }
+.scale .mark, .scale .note { color: var(--muted); }
+.scale textarea { min-height: 5.5rem; }
 .spoons .chart th:first-child, .spoons .chart td:first-child { width: auto; overflow-wrap: anywhere; }
 .spoons .chart td:not(:first-child), .spoons .chart th:not(:first-child) { white-space: nowrap; }
 @media (max-width: 26rem) {
@@ -269,6 +274,15 @@ footer nav { display: flex; flex-wrap: wrap; gap: 0.7rem 1rem; margin-bottom: 0.
   .oven form, .oven .result { margin: 0.15rem 0; }
   .oven .chart td, .oven .chart th, .oven .example td, .oven .example th { white-space: nowrap; }
   .oven dd { white-space: normal; text-align: right; }
+  .scale h1 { font-size: 1.28rem; }
+  .scale .quick-answer { font-size: 0.78rem; line-height: 1.2; margin-bottom: 0.1rem; }
+  .scale .privacy-line, .scale .limits { font-size: 0.78rem; margin-bottom: 0.08rem; }
+  .scale form, .scale .result { margin: 0.12rem 0; }
+  .scale .hero { font-size: 1.45rem; margin: 0.05rem 0; }
+  .scale .scaled { margin: 0.15rem 0; padding-left: 0; list-style: none; }
+  .scale .mark { color: var(--muted); font-weight: 600; }
+  .scale .modes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; }
+  .scale textarea { min-height: 4.5rem; }
   .sugar .chart td:not(:first-child), .sugar .chart th:not(:first-child) { white-space: nowrap; }
   .feed .roles, .feed #out-total, .feed #out-ratio { margin: 0.1rem 0; }
 }

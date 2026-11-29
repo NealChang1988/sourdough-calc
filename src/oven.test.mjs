@@ -125,7 +125,7 @@ test("oven pages use the approved titles and keep the first answer in the html",
   assert.match(html.en, /chart conversion, not a calibration/);
   assert.match(html.en, /href="\/en\/pizza-dough\/"/);
   assert.match(html.en, /href="\/en\/bread-dough\/"/);
-  assert.doesNotMatch(html.en, /recipe-scaler/);
+  assert.match(html.en, /href="\/en\/recipe-scaler\/"/);
   assert.match(html.en, /Gas mark 1\/4 has no chart °F\. The exact conversion of 110°C is 230°F\./);
   assert.equal((html.en.match(/<tr><th scope="row">/g) || []).length, 11);
   assert.equal(quickLines("en")[0], "350°F is 176.7°C on this page (the chart writes 180°C, gas mark 4).");
@@ -141,7 +141,7 @@ test("oven pages use the approved titles and keep the first answer in the html",
   const flour = renderPage(pages.find((item) => item.id === "flour"), "en");
   assert.doesNotMatch(flour, /oven-temperature-converter/);
   const sitemap = renderSitemap();
-  assert.equal(sitemap.split("<loc>").length - 1, 255);
+  assert.equal(sitemap.split("<loc>").length - 1, 258);
   assert.match(sitemap, /oven-temperature-converter\/<\/loc>/);
   assert.match(sitemap, /zh-CN[\s\S]*kaoxiang-wendu-huansuan/);
 });

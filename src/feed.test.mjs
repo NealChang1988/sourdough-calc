@@ -183,7 +183,7 @@ test("the feeding page is published in three languages without health claims", (
   assert.match(footer, /mailto:alan\.chang198807@gmail\.com/);
   assert.match(html.en, /href="\/en\/starter-percentage\/"/);
   assert.match(html.en, /href="\/en\/sourdough-hydration\/"/);
-  assert.doesNotMatch(html.en, /recipe-scaler|scaler/);
+  assert.match(html.en, /href="\/en\/recipe-scaler\/"/);
   const home = renderPage(pages.find((item) => item.id === "home"), "en");
   assert.match(home, /href="\/en\/sourdough-starter-feeding-calculator\/"/);
   assert.match(home, />Sourdough Starter Feeding Calculator</);
@@ -194,7 +194,7 @@ test("the feeding page is published in three languages without health claims", (
   assert.match(renderPage(pages.find((item) => item.id === "hub-starter"), "zh-cn"), /href="\/zh-cn\/suanzhong-weiyang-jisuanqi\/"/);
   assert.match(renderPage(pages.find((item) => item.id === "hub-hydration"), "zh-tw"), /href="\/zh-tw\/suan-zhong-weiyang-jisuan\/"/);
   const sitemap = renderSitemap();
-  assert.equal(sitemap.split("<loc>").length - 1, 255);
+  assert.equal(sitemap.split("<loc>").length - 1, 258);
   assert.match(sitemap, /<loc>https:\/\/doughcalc\.app\/en\/sourdough-starter-feeding-calculator\/<\/loc>/);
   assert.match(sitemap, /<loc>https:\/\/doughcalc\.app\/zh-cn\/suanzhong-weiyang-jisuanqi\/<\/loc>/);
   assert.match(sitemap, /<loc>https:\/\/doughcalc\.app\/zh-tw\/suan-zhong-weiyang-jisuan\/<\/loc>/);

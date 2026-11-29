@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipe Scaler: Scale a Recipe by Servings or Pan Size</title>
+<meta name="description" content="Scale a recipe up or down by a multiplier, servings or pan size. Paste your ingredients; nothing leaves your browser.">
+<link rel="canonical" href="https://doughcalc.app/en/recipe-scaler/">
+<link rel="alternate" hreflang="en" href="https://doughcalc.app/en/recipe-scaler/"><link rel="alternate" hreflang="zh-CN" href="https://doughcalc.app/zh-cn/shipu-suofang/"><link rel="alternate" hreflang="zh-TW" href="https://doughcalc.app/zh-tw/shipu-suofang/"><link rel="alternate" hreflang="x-default" href="https://doughcalc.app/en/recipe-scaler/">
+<meta property="og:title" content="Recipe Scaler: Scale a Recipe by Servings or Pan Size">
+<meta property="og:description" content="Scale a recipe up or down by a multiplier, servings or pan size. Paste your ingredients; nothing leaves your browser.">
+<meta property="og:url" content="https://doughcalc.app/en/recipe-scaler/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:image" content="https://doughcalc.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://doughcalc.app/og.png">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the calculator</a>
+<header>
+<a class="brand" href="/en/">Dough calculator</a>
+<nav class="langs" aria-label="Language"><a href="/en/recipe-scaler/" hreflang="en" lang="en" aria-current="page">EN</a><a href="/zh-cn/shipu-suofang/" hreflang="zh-CN" lang="zh-CN">简体</a><a href="/zh-tw/shipu-suofang/" hreflang="zh-TW" lang="zh-TW">繁體</a></nav>
+</header>
+<main id="main" class="convert butter scale">
+<nav class="crumb" aria-label="Breadcrumb"><a href="/en/">Dough calculator</a></nav>
+<h1>Recipe Scaler</h1>
+<p>Scale a recipe by a multiplier, by servings or by pan size.</p>
+<div class="quick-answer"><p>A 9-inch round pan scaled to a 13×9 pan is ×1.839 on this page.</p><p class="quick-row">ATK's chart writes 1.8; a 6-inch round to a 13×9 is ×4.138, not 4.0.</p><p class="quick-row">Baking time and temperature are not scaled.</p><p class="quick-row">What you paste stays in this browser and is never sent.</p></div>
+<form id="scale-calc" class="cups-tool scale-tool" autocomplete="off" data-mode="multiplier" onsubmit="return false">
+<p class="privacy-line">What you type stays in this browser and is never sent.</p>
+<p class="limits">Multiplier 0.1 to 20. Servings 1 to 1,000. Pan size 2 to 40 inches (5 to 100 cm). Up to 200 lines or 20,000 characters.</p>
+<div class="modes" role="group"><button type="button" class="secondary" data-mode="multiplier" aria-pressed="true">Multiplier</button><span class="or">OR</span><button type="button" class="secondary" data-mode="servings" aria-pressed="false">Servings</button><span class="or">OR</span><button type="button" class="secondary" data-mode="pan" aria-pressed="false">Pan size</button></div>
+<div class="mode-panel" data-panel="multiplier">
+<label class="field"><span class="label">Multiplier</span><input name="multiplier" inputmode="decimal" value="1.5"></label>
+<div class="units shortcuts"><button type="button" class="secondary" data-shortcut="0.5">×0.5</button><button type="button" class="secondary" data-shortcut="2">×2</button><button type="button" class="secondary" data-shortcut="3">×3</button></div>
+</div>
+<div class="mode-panel" data-panel="servings" hidden>
+<label class="field"><span class="label">Original servings</span><input name="original" inputmode="decimal" value="12"></label>
+<label class="field"><span class="label">Needed servings</span><input name="needed" inputmode="decimal" value="18"></label>
+</div>
+<div class="mode-panel" data-panel="pan" hidden>
+<p class="label">Original pan</p>
+<div class="units"><button type="button" class="secondary" data-shape="from" data-value="round" aria-pressed="true">Round</button><button type="button" class="secondary" data-shape="from" data-value="square" aria-pressed="false">Square</button><button type="button" class="secondary" data-shape="from" data-value="rect" aria-pressed="false">Rectangular</button></div>
+<div class="units"><button type="button" class="secondary" data-unit="from" data-value="in" aria-pressed="true">in</button><button type="button" class="secondary" data-unit="from" data-value="cm" aria-pressed="false">cm</button></div>
+<label class="field"><span class="label">Original pan</span><input name="from-a" inputmode="decimal" value="9"></label>
+<label class="field rect-only" data-rect="from" hidden><span class="label">×</span><input name="from-b" inputmode="decimal" value=""></label>
+<p class="label">New pan</p>
+<div class="units"><button type="button" class="secondary" data-shape="to" data-value="round" aria-pressed="false">Round</button><button type="button" class="secondary" data-shape="to" data-value="square" aria-pressed="false">Square</button><button type="button" class="secondary" data-shape="to" data-value="rect" aria-pressed="true">Rectangular</button></div>
+<div class="units"><button type="button" class="secondary" data-unit="to" data-value="in" aria-pressed="true">in</button><button type="button" class="secondary" data-unit="to" data-value="cm" aria-pressed="false">cm</button></div>
+<label class="field"><span class="label">New pan</span><input name="to-a" inputmode="decimal" value="13"></label>
+<label class="field" data-rect="to"><span class="label">×</span><input name="to-b" inputmode="decimal" value="9"></label>
+</div>
+</form>
+<section class="card result" aria-live="polite">
+<h2>Result</h2>
+<span id="form-error" class="error" role="alert" hidden></span>
+<p class="hero" id="out-factor"><span class="nowrap">×1.500</span></p>
+<ul class="scaled" id="out-lines"><li data-status="scaled"><span class="mark">scaled</span> <span class="line">3&nbsp;3/8 cups (405 g) all-purpose flour</span></li><li data-status="scaled"><span class="mark">scaled</span> <span class="line">3/4 cup (170 g) butter, softened</span></li><li data-status="scaled"><span class="mark">scaled</span> <span class="line">3 large eggs</span></li><li data-status="unchanged"><span class="mark">unchanged</span> <span class="line">350°F oven</span> <span class="note">temperature</span></li></ul>
+<div class="actions">
+<button type="button" id="copy">Copy result</button>
+<button type="button" id="reset" class="secondary">Reset</button>
+<button type="button" id="print" class="secondary">Print</button>
+</div>
+<textarea id="recipe-text" hidden readonly></textarea>
+</section>
+<form id="scale-recipe" autocomplete="off" onsubmit="return false">
+<label class="field"><span class="label">Recipe</span><textarea name="recipe" rows="4">2 1/4 cups (270 g) all-purpose flour
+1/2 cup (113 g) butter, softened
+2 large eggs
+350°F oven</textarea></label>
+<p class="limits">The two pans must be the same depth.</p>
+<p class="limits">Baking time is not scaled. King Arthur reports it can be 5%–50% shorter; when halving a recipe they suggest starting to check at half the original time. Judge by how it looks.</p>
+<p class="limits">Yeast doughs may ferment faster in a smaller batch. Judge by how the dough looks, not by the clock.</p>
+</form>
+<section class="chart-wrap">
+<h2>Pan factors</h2>
+<div class="chart-scroll"><table class="chart"><thead><tr><th scope="col">Pans</th><th scope="col">This page</th><th scope="col">ATK chart</th></tr></thead><tbody><tr><th scope="row">6&quot; round → 8&quot; round</th><td>1.778</td><td>1.7</td></tr><tr><th scope="row">6&quot; round → 9&quot; round</th><td>2.250</td><td>2.2</td></tr><tr><th scope="row">6&quot; round → 8&quot; square</th><td>2.264</td><td>2.2</td></tr><tr><th scope="row">6&quot; round → 13×9</th><td>4.138</td><td>4.0</td></tr><tr><th scope="row">8&quot; round → 9&quot; round</th><td>1.266</td><td>1.3</td></tr><tr><th scope="row">9&quot; round → 8&quot; square</th><td>1.006</td><td>1.0</td></tr><tr><th scope="row">9&quot; round → 13×9</th><td>1.839</td><td>1.8</td></tr></tbody></table></div>
+<p>ATK's 1-decimal chart is shown beside the exact factor. This page does not use it.</p>
+</section>
+<section>
+<h2>Vanilla cake, 9-inch round to 13×9</h2>
+<p>×1.839</p>
+<ul class="scaled"><li>3&nbsp;2/3 cups (441 g) all-purpose flour</li><li>2&nbsp;3/4 cups (552 g) sugar</li><li>7/8 cup (208 g) unsalted butter, softened</li><li>3.68 large eggs <span class="note">≈ 184 g beaten egg (1 large egg ≈ 50 g, King Arthur)</span></li><li>1&nbsp;7/8 cups (441 ml) milk</li><li>3&nbsp;5/8 teaspoons baking powder</li><li>1&nbsp;7/8 teaspoons vanilla extract</li><li>7/8 teaspoon salt</li><li>350°F</li><li>30 minutes</li><li>9-inch round pan</li></ul>
+</section>
+<section class="howto"><h2>How to use</h2><ol><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10h8M8 13h8M8 16h5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Choose Multiplier, Servings or Pan size. This page starts at Multiplier ×1.5.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19h14M7 16l9.5-9.5a1.8 1.8 0 0 1 2.5 2.5L9.5 18.5 6 19.2 7 16z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Paste one ingredient per line into Recipe, or keep the sample. Set Original servings and Needed servings, or Original pan and New pan, if you are not using the multiplier.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12.5l2.5 2.5L16 9.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Read the Result, then Copy result, Reset or Print.</span></li></ol></section>
+<section class="example"><h2>Example</h2><div class="chart-scroll"><table><thead><tr><th>Before</th><th>After</th></tr></thead><tbody><tr><td>2 1/4 cups (270 g) ×1.5</td><td>3&nbsp;3/8 cups (405 g) all-purpose flour</td></tr><tr><td>1/2 cup (113 g) butter ×2</td><td>1 cup (226 g) butter, softened</td></tr><tr><td>1 (14-ounce) can ×2</td><td>2 (14-ounce) can tomatoes</td></tr><tr><td>9-inch round → 13×9</td><td>×1.839</td></tr><tr><td>2 large eggs ×0.75</td><td>1.5 large eggs ≈ 75 g beaten egg (1 large egg ≈ 50 g, King Arthur)</td></tr></tbody></table></div></section>
+<section class="faq"><h2>Questions</h2><h3>How do I scale by pan size?</h3><p>Use the exact area ratio, and keep the same depth. A 9-inch round to a 13×9 is 1.839, not ATK's 1.8.</p><h3>Why didn't the temperature or bake time change?</h3><p>Baking time and temperature are not scaled. King Arthur reports time can be 5%–50% shorter; when halving a recipe they suggest starting to check at half the original time. Judge by how it looks.</p><h3>What about eggs?</h3><p>One large egg is about 50 g of beaten egg. A yolk is about 14 g and a white is about 35 g (King Arthur). ATK says one large egg is about 4 tablespoons.</p><h3>Why is 113 g × 2 shown as 226 g, not 227 g?</h3><p>This tool scales the grams the recipe wrote. It does not replace them with the butter page's 227 g cup.</p><h3>Is my recipe uploaded or saved?</h3><p>No. It never leaves this browser and is not put in the URL.</p></section>
+<section class="sources-note"><h2>Where the numbers come from</h2><p>A pan factor is the new pan's area divided by the original pan's area. 1 inch = 2.54 cm. The factor is exact, then shown to 3 decimals.</p><p>The <a href="https://www.americastestkitchen.com/articles/8002-cake-pan-sizes">ATK cake-pan chart</a> is the other source, and this page does not use its 1-decimal figures. ATK writes 1.8 for a 9-inch round to a 13×9; this page uses the exact 1.839. ATK writes 4.0 for a 6-inch round to a 13×9; this page uses 4.138.</p><p>Egg weights, 50 g, 14 g and 35 g, come from the <a href="https://www.kingarthurbaking.com/learn/ingredient-weight-chart">King Arthur ingredient weight chart</a>. King Arthur also reports that baking time can be 5%–50% shorter, and that a halved recipe should be checked from half the original time.</p><p>Nearest-fraction rounding and the line parser are this site's rules.</p></section>
+<section class="gap"><h2>What this does not cover</h2><p>This page does not calibrate baking time or temperature.</p><p>There is no non-linear rule for yeast or leavening, because there is no sourced figure.</p><p>The pasted recipe is not stored or shared, and there are no ads.</p></section>
+<script type="module" src="/assets/scale.js"></script>
+<section class="related"><h2>Related calculators</h2><ul class="link-list"><li><a href="/en/oven-temperature-converter/">Oven Temperature Converter</a></li><li><a href="/en/grams-to-cups-converter/">Grams to Cups Converter</a></li></ul></section>
+</main>
+<footer>
+<nav aria-label="More pages"><a href="/en/">Dough calculator</a><a href="/en/sourdough-hydration/">Sourdough hydration</a><a href="/en/pizza-dough/">Pizza dough</a><a href="/en/bread-dough/">Bread dough</a><a href="/en/starter-percentage/">Starter percentage</a><a href="/en/salt-percentage/">Salt percentage</a><a href="/en/grams-to-cups-converter/">Grams to cups</a><a href="mailto:alan.chang198807@gmail.com">Feedback</a></nav>
+<p>Ratios for home baking.</p>
+<p class="privacy">This site uses Cloudflare's anonymous analytics to count page views. What you type into the calculator stays in your browser and is never sent. URL query strings are not kept.</p>
+</footer>
+</body>
+</html>

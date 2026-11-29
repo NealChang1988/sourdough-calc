@@ -142,7 +142,7 @@ test("the flour page is published in three languages", () => {
   assert.match(renderPage(pages.find((item) => item.id === "spoons"), "en"), /cups-to-grams-flour/);
   assert.match(renderPage(pages.find((item) => item.id === "cups"), "en"), /cups-to-grams-flour/);
   const sitemap = renderSitemap();
-  assert.equal(sitemap.split("<loc>").length - 1, 255);
+  assert.equal(sitemap.split("<loc>").length - 1, 258);
   assert.match(sitemap, /<loc>https:\/\/doughcalc\.app\/zh-cn\/bei-zhuan-ke-mianfen\/<\/loc>/);
   assert.match(sitemap, /<loc>https:\/\/doughcalc\.app\/zh-tw\/bei-zhuan-ke-mianfen\/<\/loc>/);
   assert.match(flourCopy.en.level, /spoon the flour lightly/);
