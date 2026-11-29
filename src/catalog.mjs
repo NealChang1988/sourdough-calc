@@ -324,6 +324,39 @@ function cupsPage() {
   };
 }
 
+function ovenPage() {
+  return {
+    id: "oven",
+    kind: "oven",
+    category: "convert",
+    slug: {
+      en: "oven-temperature-converter",
+      "zh-cn": "kaoxiang-wendu-huansuan",
+      "zh-tw": "kaoxiang-wendu-huansuan",
+    },
+    title: {
+      en: "Oven Temperature Converter: °F, °C, Gas Mark and Fan Oven",
+      "zh-cn": "烤箱温度换算：华氏、摄氏、Gas Mark 与风扇烤箱",
+      "zh-tw": "烤箱溫度換算：華氏、攝氏、Gas Mark 與旋風烤箱",
+    },
+    h1: {
+      en: "Oven Temperature Converter",
+      "zh-cn": "烤箱温度换算器",
+      "zh-tw": "烤箱溫度換算器",
+    },
+    description: {
+      en: "Convert oven temperatures between °F, °C, gas mark and fan oven, with a full chart.",
+      "zh-cn": "华氏、摄氏、Gas Mark 和风扇烤箱的温度换算，附完整对照表。",
+      "zh-tw": "華氏、攝氏、Gas Mark 和旋風烤箱的溫度換算，附完整對照表。",
+    },
+    intro: {
+      en: ["Convert oven temperatures between °F, °C, gas mark and fan oven."],
+      "zh-cn": ["在华氏、摄氏、Gas Mark 和风扇烤箱之间换算温度。"],
+      "zh-tw": ["在華氏、攝氏、Gas Mark 和旋風烤箱之間換算溫度。"],
+    },
+  };
+}
+
 function flourPage() {
   return {
     id: "flour",
@@ -506,7 +539,7 @@ function assertPages(list) {
         if (!value || !value.trim()) throw new Error(`missing ${field} ${page.id} ${lang}`);
       }
       const paragraphs = page.intro[lang];
-      const minIntro = page.kind === "feed" ? 12 : page.kind === "butter" || page.kind === "spoons" || page.kind === "sugar" || page.kind === "flour" ? 20 : 40;
+      const minIntro = page.kind === "feed" ? 12 : page.kind === "butter" || page.kind === "spoons" || page.kind === "sugar" || page.kind === "flour" || page.kind === "oven" ? 20 : 40;
       if (!paragraphs?.length || paragraphs.some((p) => p.trim().length < minIntro)) {
         throw new Error(`short intro ${page.id} ${lang}`);
       }
@@ -551,6 +584,7 @@ export const pages = [
   feedPage(),
   sugarPage(),
   flourPage(),
+  ovenPage(),
 ];
 
 assertPages(pages);
