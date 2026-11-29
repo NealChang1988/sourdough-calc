@@ -112,6 +112,9 @@ export async function writeSite(distDir) {
   await writeFile(path.join(assets, "spoons.js"), await readFile(path.join(root, "src", "spoons.js")));
   await writeFile(path.join(assets, "spoons.mjs"), await readFile(path.join(root, "src", "spoons.mjs")));
   await writeFile(path.join(assets, "spoons-copy.mjs"), await readFile(path.join(root, "src", "spoons-copy.mjs")));
+  await writeFile(path.join(assets, "feed.js"), await readFile(path.join(root, "src", "feed.js")));
+  await writeFile(path.join(assets, "feed.mjs"), await readFile(path.join(root, "src", "feed.mjs")));
+  await writeFile(path.join(assets, "feed-copy.mjs"), await readFile(path.join(root, "src", "feed-copy.mjs")));
   await writeFile(path.join(assets, "pdf-doc.js"), await readFile(path.join(root, "src", "pdf-doc.js")));
   await mkdir(path.join(assets, "vendor"), { recursive: true });
   await writeFile(

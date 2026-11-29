@@ -253,7 +253,14 @@ footer nav { display: flex; flex-wrap: wrap; gap: 0.7rem 1rem; margin-bottom: 0.
   .spoons .privacy-line, .spoons .limits { font-size: 0.84rem; margin-bottom: 0.1rem; }
   .spoons form, .spoons .result { margin: 0.2rem 0; }
   .spoons .hero { font-size: 1.45rem; margin: 0.05rem 0; }
+  .feed h1 { font-size: 1.28rem; }
+  .feed .quick-answer { font-size: 0.82rem; line-height: 1.25; margin-bottom: 0.1rem; }
+  .feed .privacy-line, .feed .limits, .feed .assume { font-size: 0.82rem; margin-bottom: 0.1rem; }
+  .feed form, .feed .result { margin: 0.15rem 0; }
+  .feed .hero { font-size: 1.35rem; margin: 0.05rem 0; }
+  .feed .roles, .feed #out-total, .feed #out-ratio { margin: 0.1rem 0; }
 }
+.feed #out-time:empty, .feed #out-experiment:empty, .feed #out-diff:empty { display: none; }
 .faq h3 { font-size: 1.02rem; margin: 0.9rem 0 0.25rem; }
 @media (min-width: 36rem) {
   .howto ol { grid-template-columns: 1fr 1fr 1fr; }

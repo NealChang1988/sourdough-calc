@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>酸種餵養計算器：比例 1:1:1、1:5:5 與時間</title>
+<meta name="description" content="酸種按 1:1:1、1:2:2、1:5:5 餵養要加多少麵粉和水，或餵到剛好需要的量，並給出成熟時間範圍。">
+<link rel="canonical" href="https://doughcalc.app/zh-tw/suan-zhong-weiyang-jisuan/">
+<link rel="alternate" hreflang="en" href="https://doughcalc.app/en/sourdough-starter-feeding-calculator/"><link rel="alternate" hreflang="zh-CN" href="https://doughcalc.app/zh-cn/suanzhong-weiyang-jisuanqi/"><link rel="alternate" hreflang="zh-TW" href="https://doughcalc.app/zh-tw/suan-zhong-weiyang-jisuan/"><link rel="alternate" hreflang="x-default" href="https://doughcalc.app/en/sourdough-starter-feeding-calculator/">
+<meta property="og:title" content="酸種餵養計算器：比例 1:1:1、1:5:5 與時間">
+<meta property="og:description" content="酸種按 1:1:1、1:2:2、1:5:5 餵養要加多少麵粉和水，或餵到剛好需要的量，並給出成熟時間範圍。">
+<meta property="og:url" content="https://doughcalc.app/zh-tw/suan-zhong-weiyang-jisuan/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:image" content="https://doughcalc.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://doughcalc.app/og.png">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到計算器</a>
+<header>
+<a class="brand" href="/zh-tw/">麵團計算器</a>
+<nav class="langs" aria-label="語言"><a href="/en/sourdough-starter-feeding-calculator/" hreflang="en" lang="en">EN</a><a href="/zh-cn/suanzhong-weiyang-jisuanqi/" hreflang="zh-CN" lang="zh-CN">简体</a><a href="/zh-tw/suan-zhong-weiyang-jisuan/" hreflang="zh-TW" lang="zh-TW" aria-current="page">繁體</a></nav>
+</header>
+<main id="main" class="convert butter feed">
+<nav class="crumb" aria-label="目前位置"><a href="/zh-tw/">麵團計算器</a></nav>
+<h1>酸種餵養計算器</h1>
+<p>算出餵養酸種時要加多少麵粉和水。</p>
+<div class="quick-answer"><p>1:n:n 是按重量計的酵種、麵粉和水，按 100% 水合（麵粉與水等重）。</p><p class="quick-row">180 克、1:1:1：酵種 60 克 + 麵粉 60 克 + 水 60 克</p><p class="quick-row">180 克、1:2:2：36 + 72 + 72</p><p class="quick-row">180 克、1:4:4：20 + 80 + 80</p></div>
+<form id="feed-calc" class="cups-tool feed-tool" autocomplete="off" data-mode="target" data-n="1" onsubmit="return false">
+<p class="privacy-line">你輸入的內容只留在這個瀏覽器，不會送出去。</p>
+<p class="limits">總量 10 到 5,000 克。酵種至少 1 克，且小於總量。比例 1:n:n，n 為 1 到 20。</p>
+<div class="units modes" role="group"><button type="button" class="secondary" data-mode="target" aria-pressed="true">目標總量</button><button type="button" class="secondary" data-mode="hand" aria-pressed="false">現有酵種</button><button type="button" class="secondary" data-mode="recipe" aria-pressed="false">食譜加留種</button></div>
+<div data-panel="target">
+<label class="field"><span class="label">總量</span><input name="target" inputmode="decimal" value="180"></label>
+</div>
+<div data-panel="hand" hidden>
+<label class="field"><span class="label">酵種</span><input name="starter" inputmode="decimal" value="50"></label>
+</div>
+<div data-panel="recipe" hidden>
+<label class="field"><span class="label">食譜需要</span><input name="recipe" inputmode="decimal" value="227"></label>
+<label class="field"><span class="label">留種</span><input name="keep" inputmode="decimal" value="50"></label>
+<label class="field"><span class="label">額外耗損</span><input name="extra" inputmode="decimal" value="23"></label>
+</div>
+<div class="ratio-box" data-panel="ratio">
+<p class="label">比例</p>
+<div class="chips"><button type="button" class="secondary" data-ratio="1:1:1" aria-pressed="true">1:1:1</button><button type="button" class="secondary" data-ratio="1:2:2" aria-pressed="false">1:2:2</button><button type="button" class="secondary" data-ratio="1:4:4" aria-pressed="false">1:4:4</button><button type="button" class="secondary" data-ratio="1:5:5" aria-pressed="false">1:5:5</button><button type="button" class="secondary" data-ratio="custom" aria-pressed="false">自訂</button></div>
+<label class="field" id="custom-n" hidden><span class="label">n</span><input name="n" inputmode="numeric" value=""></label>
+</div>
+</form>
+<section class="card result" aria-live="polite">
+<h2>結果</h2>
+<p class="assume">這裡按 100% 水合的酸種計算，麵粉和水的重量相等。</p>
+<span id="form-error" class="error" role="alert" hidden></span>
+<p class="hero" id="out-main"><span class="nowrap">60 克</span> + <span class="nowrap">60 克</span> + <span class="nowrap">60 克</span></p>
+<p class="roles">酵種 · 麵粉 · 水</p>
+<p id="out-total">合計 180 克</p>
+<p id="out-diff" hidden></p>
+<p id="out-ratio">比例 1:1:1</p>
+<label class="field"><span class="label">餵的時間</span><input name="fed" inputmode="numeric" placeholder="08:00" autocomplete="off"></label>
+<p id="out-time"></p>
+<p id="out-experiment"></p>
+<p id="out-time-note" class="hint" hidden></p>
+<div class="actions">
+<button type="button" id="copy">複製結果</button>
+<button type="button" id="print" class="secondary">列印</button>
+</div>
+<textarea id="recipe-text" hidden readonly></textarea>
+</section>
+<section>
+<h2>1:5:5 是什麼意思</h2>
+<p>1:5:5 = 1 份酵種、5 份麵粉、5 份水，按重量。</p>
+</section>
+<section>
+<h2>為什麼不用杯量</h2>
+<p>King Arthur：1 杯麵粉是 120 克，1 杯水大約 226 克，所以杯不能當成 1:1。 <a href="https://www.kingarthurbaking.com/recipes/feeding-and-maintaining-your-sourdough-starter-recipe">Feeding and Maintaining Your Sourdough Starter</a></p>
+</section>
+<section>
+<h2>平時怎麼餵</h2>
+<p>室溫大約每 24 小時餵一次，或一天兩次、大約隔 12 小時。冷藏大約每週一次，餵完後在室溫放大約 1–2 小時再放回。室溫更高會更快。</p>
+</section>
+<section class="chart-wrap">
+<h2>算例</h2>
+<div class="chart-scroll"><table class="chart"><thead><tr><th scope="col">餵法</th><th scope="col">酵種</th><th scope="col">麵粉</th><th scope="col">水</th><th scope="col">合計</th></tr></thead><tbody><tr><th scope="row">180 克 1:1:1</th><td>60</td><td>60</td><td>60</td><td>180</td></tr><tr><th scope="row">180 克 1:2:2</th><td>36</td><td>72</td><td>72</td><td>180</td></tr><tr><th scope="row">180 克 1:4:4</th><td>20</td><td>80</td><td>80</td><td>180</td></tr><tr><th scope="row">300 克 1:5:5</th><td>27</td><td>136</td><td>136</td><td>299 (−1 克)</td></tr></tbody></table></div>
+</section>
+<section class="howto"><h2>怎麼用</h2><ol><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10h8M8 13h8M8 16h5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>先選目標總量、現有酵種或食譜加留種，再輸入克數。本頁一開始是 180 克、1:1:1。</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19h14M7 16l9.5-9.5a1.8 1.8 0 0 1 2.5 2.5L9.5 18.5 6 19.2 7 16z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>選比例：1:1:1、1:2:2、1:4:4、1:5:5 或自訂；若用食譜加留種，就輸入食譜需要、留種和額外耗損。</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12.5l2.5 2.5L16 9.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>看結果，需要時鐘時間再設餵的時間，然後複製結果或列印。</span></li></ol></section>
+<section class="example"><h2>例子</h2><table><thead><tr><th>換算前</th><th>換算後</th></tr></thead><tbody><tr><td>180 克、1:1:1</td><td>60 克 + 60 克 + 60 克</td></tr><tr><td>20 克酵種、1:5:5</td><td>100 克麵粉 + 100 克水（合計 220 克）</td></tr><tr><td>食譜 227 克 + 留種 50 克 + 耗損 23 克</td><td>50 克 + 125 克 + 125 克</td></tr><tr><td>08:00</td><td>成熟 14:00–16:00</td></tr></tbody></table></section>
+<section class="faq"><h2>常見問題</h2><h3>1:5:5 是什麼意思？</h3><p>1 份酵種、5 份麵粉、5 份水，都按重量。</p><h3>為什麼不用杯量？</h3><p>1 杯麵粉是 120 克，1 杯水大約 226 克，不能當成 1:1。請用秤。</p><h3>什麼時候能用？</h3><p>餵養後大約 6–8 小時可以用。King Arthur 在大約 78°F / 25.6°C 測過 1:1:1 ≈ 4 小時, 1:2:2 ≈ 8 小時, 1:4:4 ≈ 12 小時，每個酸種都不一樣。1:5:5 和更高的比例，King Arthur 沒有給出小時數。</p><h3>食譜只要一點點，怎麼餵？</h3><p>用食譜加留種。King Arthur 的例子是 227 + 50 + 23 = 300 克，結果是 50 + 125 + 125。</p><h3>隔多久餵一次？</h3><p>室溫大約每 24 小時一次，或一天兩次、大約隔 12 小時。冷藏大約每週一次，餵完後在室溫放大約 1–2 小時再放回。</p></section>
+<section class="sources-note"><h2>這些數字從哪來</h2><p>目標總量 T、比例 1:n:n 時，酵種是 T ÷ (1 + 2n)，麵粉和水各是 n 倍酵種。現有酵種 S 時，麵粉和水各是 n × S。食譜加留種時，總量是食譜需要 + 留種 + 額外耗損，酵種固定為留種，麵粉和水平分剩下的重量。克數都四捨五入到整克。</p><p>King Arthur <a href="https://www.kingarthurbaking.com/blog/2025/03/13/sourdough-feeding-ratios">2025-03-13</a> 的餵養比例文章給出 180 克在 1:1:1、1:2:2、1:4:4 的分法（這裡是 60 / 60 / 60 這一列），以及 4、8、12 小時的測試。</p><p>King Arthur 的<a href="https://www.kingarthurbaking.com/recipes/feeding-and-maintaining-your-sourdough-starter-recipe">餵養與維持食譜</a>給出 50 + 50 + 50、大約 6–8 小時的成熟範圍，以及大約 24 小時、每週、餵後大約 1–2 小時的節奏。<a href="https://www.kingarthurbaking.com/blog/2025/08/27/sourdough-starter-feeding-schedule">2025-08-27</a> 的時間表文章把 227 + 50 再加耗損收成 300 克，也就是 50 + 125 + 125。</p><p>1:5:5 和更高的比例，King Arthur 沒有給出小時數。<a href="https://www.kingarthurbaking.com/blog/2026/05/20/sourdough-starter-feeding-schedule">2026-05-20</a> 的時間表文章把放回冰箱前寫成 “a few hours”，所以本頁採用食譜頁的大約 1–2 小時。</p></section>
+<section class="gap"><h2>這裡不算哪些</h2><p>這裡不算其他水合，也不算麵粉種類或水溫。室溫更高會更快，但沒有再給小時數。</p><p>不會在這台裝置上保存提醒或時間表。</p></section>
+<script type="module" src="/assets/feed.js"></script>
+<section class="related"><h2>相關計算</h2><ul class="link-list"><li><a href="/zh-tw/suan-zhong-bili/">酸種比例計算</a></li><li><a href="/zh-tw/suan-zhong-han-shuai/">酸種水合計算</a></li><li><a href="/zh-tw/">酸種與烘焙百分比計算</a></li></ul></section>
+</main>
+<footer>
+<nav aria-label="更多頁面"><a href="/zh-tw/">麵團計算器</a><a href="/zh-tw/suan-zhong-han-shuai/">酸種水合</a><a href="/zh-tw/pisa-fenlei/">披薩麵團</a><a href="/zh-tw/mianbao-baifenbi/">麵包麵團</a><a href="/zh-tw/suan-zhong-bili/">酸種比例</a><a href="/zh-tw/yan-bili/">鹽的比例</a><a href="/zh-tw/ke-zhuan-bei-huansuan/">克轉杯換算</a><a href="mailto:alan.chang198807@gmail.com">意見回饋</a></nav>
+<p>家庭烘焙用的比例。</p>
+<p class="privacy">這個網站使用 Cloudflare 的匿名分析來統計頁面瀏覽量。你在計算器裡輸入的內容留在瀏覽器裡，不會送出去。網址裡的查詢字串不會被保留。</p>
+</footer>
+</body>
+</html>

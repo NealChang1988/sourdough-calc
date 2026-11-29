@@ -1701,4 +1701,25 @@
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://doughcalc.app/zh-tw/tangchi-chachi-zhuan-ke/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://doughcalc.app/en/tablespoons-teaspoons-to-grams/"/>
   </url>
+  <url>
+    <loc>https://doughcalc.app/en/sourdough-starter-feeding-calculator/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doughcalc.app/en/sourdough-starter-feeding-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://doughcalc.app/zh-cn/suanzhong-weiyang-jisuanqi/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://doughcalc.app/zh-tw/suan-zhong-weiyang-jisuan/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doughcalc.app/en/sourdough-starter-feeding-calculator/"/>
+  </url>
+  <url>
+    <loc>https://doughcalc.app/zh-cn/suanzhong-weiyang-jisuanqi/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doughcalc.app/en/sourdough-starter-feeding-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://doughcalc.app/zh-cn/suanzhong-weiyang-jisuanqi/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://doughcalc.app/zh-tw/suan-zhong-weiyang-jisuan/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doughcalc.app/en/sourdough-starter-feeding-calculator/"/>
+  </url>
+  <url>
+    <loc>https://doughcalc.app/zh-tw/suan-zhong-weiyang-jisuan/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doughcalc.app/en/sourdough-starter-feeding-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://doughcalc.app/zh-cn/suanzhong-weiyang-jisuanqi/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://doughcalc.app/zh-tw/suan-zhong-weiyang-jisuan/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doughcalc.app/en/sourdough-starter-feeding-calculator/"/>
+  </url>
 </urlset>
