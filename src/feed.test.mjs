@@ -194,7 +194,7 @@ test("the feeding page is published in three languages without health claims", (
   assert.match(renderPage(pages.find((item) => item.id === "hub-starter"), "zh-cn"), /href="\/zh-cn\/suanzhong-weiyang-jisuanqi\/"/);
   assert.match(renderPage(pages.find((item) => item.id === "hub-hydration"), "zh-tw"), /href="\/zh-tw\/suan-zhong-weiyang-jisuan\/"/);
   const sitemap = renderSitemap();
-  assert.equal(sitemap.split("<loc>").length - 1, 252);
+  assert.equal(sitemap.split("<loc>").length - 1, 255);
   assert.match(sitemap, /<loc>https:\/\/doughcalc\.app\/en\/sourdough-starter-feeding-calculator\/<\/loc>/);
   assert.match(sitemap, /<loc>https:\/\/doughcalc\.app\/zh-cn\/suanzhong-weiyang-jisuanqi\/<\/loc>/);
   assert.match(sitemap, /<loc>https:\/\/doughcalc\.app\/zh-tw\/suan-zhong-weiyang-jisuan\/<\/loc>/);

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oven Temperature Converter: °F, °C, Gas Mark and Fan Oven</title>
+<meta name="description" content="Convert oven temperatures between °F, °C, gas mark and fan oven, with a full chart.">
+<link rel="canonical" href="https://doughcalc.app/en/oven-temperature-converter/">
+<link rel="alternate" hreflang="en" href="https://doughcalc.app/en/oven-temperature-converter/"><link rel="alternate" hreflang="zh-CN" href="https://doughcalc.app/zh-cn/kaoxiang-wendu-huansuan/"><link rel="alternate" hreflang="zh-TW" href="https://doughcalc.app/zh-tw/kaoxiang-wendu-huansuan/"><link rel="alternate" hreflang="x-default" href="https://doughcalc.app/en/oven-temperature-converter/">
+<meta property="og:title" content="Oven Temperature Converter: °F, °C, Gas Mark and Fan Oven">
+<meta property="og:description" content="Convert oven temperatures between °F, °C, gas mark and fan oven, with a full chart.">
+<meta property="og:url" content="https://doughcalc.app/en/oven-temperature-converter/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:image" content="https://doughcalc.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://doughcalc.app/og.png">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the calculator</a>
+<header>
+<a class="brand" href="/en/">Dough calculator</a>
+<nav class="langs" aria-label="Language"><a href="/en/oven-temperature-converter/" hreflang="en" lang="en" aria-current="page">EN</a><a href="/zh-cn/kaoxiang-wendu-huansuan/" hreflang="zh-CN" lang="zh-CN">简体</a><a href="/zh-tw/kaoxiang-wendu-huansuan/" hreflang="zh-TW" lang="zh-TW">繁體</a></nav>
+</header>
+<main id="main" class="convert butter sugar oven">
+<nav class="crumb" aria-label="Breadcrumb"><a href="/en/">Dough calculator</a></nav>
+<h1>Oven Temperature Converter</h1>
+<p>Convert oven temperatures between °F, °C, gas mark and fan oven.</p>
+<div class="quick-answer"><p>350°F is 176.7°C on this page (the chart writes 180°C, gas mark 4).</p><p class="quick-row">Gas mark 4 is 180°C / 350°F / fan 160°C.</p><p class="quick-row">A fan oven is 20°C (36°F) lower than a conventional oven.</p><p class="quick-row">500°F and 90°C have no gas mark.</p></div>
+<form id="oven-calc" class="cups-tool oven-tool" autocomplete="off" data-unit="f" data-oven="conventional" onsubmit="return false">
+<p class="privacy-line">What you type stays in this browser and is never sent.</p>
+<p class="limits">Fahrenheit 100 to 600. Celsius 40 to 320. Gas mark 1/4 to 9.</p>
+<label class="field"><span class="label">Amount</span><input name="amount" inputmode="decimal" value="350"></label>
+</form>
+<section class="card result" aria-live="polite">
+<h2>Result</h2>
+<span id="form-error" class="error" role="alert" hidden></span>
+<p class="hero" id="out-main"><span class="nowrap">176.7°C</span></p>
+<dl>
+<div><dt>Other scale</dt><dd id="out-other">350°F</dd></div>
+<div><dt>Gas mark</dt><dd id="out-gas">Gas mark 4 (chart 180°C, you entered 176.7°C: −3.3°C)</dd></div>
+<div><dt>Fan oven</dt><dd id="out-fan">156.7°C / 314°F</dd></div>
+<div><dt>Rounded to 5</dt><dd id="out-dial">175°C</dd></div>
+<div id="row-chart"><dt>Chart</dt><dd id="out-chart">Chart 180°C, gas mark 4, fan 160°C, 350°F</dd></div>
+</dl>
+<div class="actions">
+<button type="button" id="copy">Copy result</button>
+<button type="button" id="print" class="secondary">Print</button>
+</div>
+<textarea id="recipe-text" hidden readonly></textarea>
+</section>
+<div class="units" role="group"><button type="button" class="secondary" data-unit="f" aria-pressed="true">°F</button><button type="button" class="secondary" data-unit="c" aria-pressed="false">°C</button><button type="button" class="secondary" data-unit="gas" aria-pressed="false">Gas Mark</button></div>
+<div class="units ovens" role="group"><button type="button" class="secondary" data-oven="conventional" aria-pressed="true">Conventional oven</button><button type="button" class="secondary" data-oven="fan" aria-pressed="false">Fan oven</button></div>
+<section>
+<h2>Why 350°F is not 180°C</h2>
+<p>350°F is exactly 176.7°C. The chart writes 180°C. 180°C is exactly 356°F. The chart writes 350°F.</p>
+<p>If two gas marks are equally close, this page picks the higher mark.</p>
+</section>
+<section class="chart-wrap">
+<h2>Gas mark chart</h2>
+<div class="chart-scroll"><table class="chart"><thead><tr><th scope="col">Gas mark</th><th scope="col">°C</th><th scope="col">Fan °C</th><th scope="col">Chart °F</th></tr></thead><tbody><tr><th scope="row">1/4</th><td>110</td><td>90</td><td>—</td></tr><tr><th scope="row">1/2</th><td>120</td><td>100</td><td>250</td></tr><tr><th scope="row">1</th><td>140</td><td>120</td><td>275</td></tr><tr><th scope="row">2</th><td>150</td><td>130</td><td>300</td></tr><tr><th scope="row">3</th><td>160</td><td>140</td><td>325</td></tr><tr><th scope="row">4</th><td>180</td><td>160</td><td>350</td></tr><tr><th scope="row">5</th><td>190</td><td>170</td><td>375</td></tr><tr><th scope="row">6</th><td>200</td><td>180</td><td>400</td></tr><tr><th scope="row">7</th><td>220</td><td>200</td><td>425</td></tr><tr><th scope="row">8</th><td>230</td><td>210</td><td>450</td></tr><tr><th scope="row">9</th><td>240</td><td>220</td><td>475</td></tr></tbody></table></div>
+<p>Gas mark 1/4 has no chart °F. The exact conversion of 110°C is 230°F.</p>
+</section>
+<section class="howto"><h2>How to use</h2><ol><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10h8M8 13h8M8 16h5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Enter an Amount in °F, °C or Gas Mark. This page starts at 350°F.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19h14M7 16l9.5-9.5a1.8 1.8 0 0 1 2.5 2.5L9.5 18.5 6 19.2 7 16z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Choose Conventional oven or Fan oven if the recipe is for a fan oven.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12.5l2.5 2.5L16 9.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Read the Result, then Copy result or Print.</span></li></ol></section>
+<section class="example"><h2>Example</h2><div class="chart-scroll"><table><thead><tr><th>Before</th><th>After</th></tr></thead><tbody><tr><td>350°F</td><td>176.7°C (gas mark 4, −3.3°C; fan 156.7°C / 314°F; chart 180°C)</td></tr><tr><td>180°C</td><td>356°F (chart 350°F, gas mark 4)</td></tr><tr><td>gas mark 4</td><td>180°C / chart 350°F (exact 356°F)</td></tr><tr><td>fan 160</td><td>conventional 180°C</td></tr><tr><td>500°F and 90°C</td><td>No gas mark in this range</td></tr><tr><td>gas mark 3</td><td>160°C / 325°F</td></tr></tbody></table></div></section>
+<section class="faq"><h2>Questions</h2><h3>Why isn't 350°F equal to 180°C?</h3><p>The exact conversion is 176.7°C. The chart writes 180°C. 180°C is exactly 356°F, and the chart writes 350°F.</p><h3>How much cooler is a fan oven?</h3><p>20°C, which is 36°F. Some sites say about 25°F. This page does not use that.</p><h3>What is gas mark 3?</h3><p>160°C, not 170°C.</p><h3>Why is there no gas mark for 500°F or 90°C?</h3><p>The chart covers 100°C to 250°C.</p><h3>Is this a calibration of my oven?</h3><p>No. This is a chart conversion, not a calibration.</p></section>
+<section class="sources-note"><h2>Where the numbers come from</h2><p>Celsius and Fahrenheit use °C = (°F − 32) × 5/9.</p><p>The 11-row Celsius and fan columns come from the <a href="https://www.bbcgoodfood.com/howto/guide/conversion-guides">BBC Good Food conversion guides</a>. The chart Fahrenheit column, gas mark 1/2 at 250°F through gas mark 9 at 475°F, comes from Which? and Hoover. Those Fahrenheit figures were checked from search excerpts, not the full pages, and neither gives a Fahrenheit figure for gas mark 1/4, so this page shows only the exact 230°F.</p><p>Tallyloft's gas mark 3 at 170°C, and a fan rule of about 25°F, are not used. They disagree with BBC, Which? and Hoover. If two gas marks are equally close, this page picks the higher mark. Rounding the dial to the nearest 5 is this site's display rule.</p></section>
+<section class="gap"><h2>What this does not cover</h2><p>This page does not say how far a real oven runs off the dial, and it does not give a calibration number. This is a chart conversion, not a calibration.</p><p>Air-fryer and grill modes are not covered, and neither are cook-time adjustments.</p></section>
+<script type="module" src="/assets/oven.js"></script>
+<section class="related"><h2>Related calculators</h2><ul class="link-list"><li><a href="/en/pizza-dough/">Pizza Dough Calculators</a></li><li><a href="/en/bread-dough/">Bread Baker's Percentages</a></li></ul></section>
+</main>
+<footer>
+<nav aria-label="More pages"><a href="/en/">Dough calculator</a><a href="/en/sourdough-hydration/">Sourdough hydration</a><a href="/en/pizza-dough/">Pizza dough</a><a href="/en/bread-dough/">Bread dough</a><a href="/en/starter-percentage/">Starter percentage</a><a href="/en/salt-percentage/">Salt percentage</a><a href="/en/grams-to-cups-converter/">Grams to cups</a><a href="mailto:alan.chang198807@gmail.com">Feedback</a></nav>
+<p>Ratios for home baking.</p>
+<p class="privacy">This site uses Cloudflare's anonymous analytics to count page views. What you type into the calculator stays in your browser and is never sent. URL query strings are not kept.</p>
+</footer>
+</body>
+</html>

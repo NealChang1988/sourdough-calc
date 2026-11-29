@@ -262,7 +262,13 @@ footer nav { display: flex; flex-wrap: wrap; gap: 0.7rem 1rem; margin-bottom: 0.
   .sugar .quick-answer { font-size: 0.82rem; line-height: 1.25; margin-bottom: 0.1rem; }
   .sugar .privacy-line, .sugar .limits { font-size: 0.82rem; margin-bottom: 0.1rem; }
   .sugar form, .sugar .result { margin: 0.15rem 0; }
-  .sugar .hero { font-size: 1.55rem; margin: 0.05rem 0; }
+  .sugar .hero, .oven .hero { font-size: 1.55rem; margin: 0.05rem 0; }
+  .oven h1 { font-size: 1.28rem; }
+  .oven .quick-answer { font-size: 0.82rem; line-height: 1.25; margin-bottom: 0.1rem; }
+  .oven .privacy-line, .oven .limits { font-size: 0.82rem; margin-bottom: 0.1rem; }
+  .oven form, .oven .result { margin: 0.15rem 0; }
+  .oven .chart td, .oven .chart th, .oven .example td, .oven .example th { white-space: nowrap; }
+  .oven dd { white-space: normal; text-align: right; }
   .sugar .chart td:not(:first-child), .sugar .chart th:not(:first-child) { white-space: nowrap; }
   .feed .roles, .feed #out-total, .feed #out-ratio { margin: 0.1rem 0; }
 }

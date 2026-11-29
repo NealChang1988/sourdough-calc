@@ -158,7 +158,7 @@ test("the sugar page is published in three languages", () => {
   assert.match(renderPage(pages.find((item) => item.id === "spoons"), "en"), /cups-to-grams-sugar/);
   assert.match(renderPage(pages.find((item) => item.id === "cups"), "en"), /cups-to-grams-sugar/);
   const sitemap = renderSitemap();
-  assert.equal(sitemap.split("<loc>").length - 1, 252);
+  assert.equal(sitemap.split("<loc>").length - 1, 255);
   assert.match(sitemap, /<loc>https:\/\/doughcalc\.app\/zh-cn\/bei-zhuan-ke-tang\/<\/loc>/);
   assert.match(sitemap, /<loc>https:\/\/doughcalc\.app\/zh-tw\/bei-zhuan-ke-tang\/<\/loc>/);
   assert.equal(sugarCopy.en.spread, "Same cup, up to 1.8× the weight.");

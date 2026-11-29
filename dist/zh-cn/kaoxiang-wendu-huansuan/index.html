@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>烤箱温度换算：华氏、摄氏、Gas Mark 与风扇烤箱</title>
+<meta name="description" content="华氏、摄氏、Gas Mark 和风扇烤箱的温度换算，附完整对照表。">
+<link rel="canonical" href="https://doughcalc.app/zh-cn/kaoxiang-wendu-huansuan/">
+<link rel="alternate" hreflang="en" href="https://doughcalc.app/en/oven-temperature-converter/"><link rel="alternate" hreflang="zh-CN" href="https://doughcalc.app/zh-cn/kaoxiang-wendu-huansuan/"><link rel="alternate" hreflang="zh-TW" href="https://doughcalc.app/zh-tw/kaoxiang-wendu-huansuan/"><link rel="alternate" hreflang="x-default" href="https://doughcalc.app/en/oven-temperature-converter/">
+<meta property="og:title" content="烤箱温度换算：华氏、摄氏、Gas Mark 与风扇烤箱">
+<meta property="og:description" content="华氏、摄氏、Gas Mark 和风扇烤箱的温度换算，附完整对照表。">
+<meta property="og:url" content="https://doughcalc.app/zh-cn/kaoxiang-wendu-huansuan/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:image" content="https://doughcalc.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://doughcalc.app/og.png">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到计算器</a>
+<header>
+<a class="brand" href="/zh-cn/">面团计算器</a>
+<nav class="langs" aria-label="语言"><a href="/en/oven-temperature-converter/" hreflang="en" lang="en">EN</a><a href="/zh-cn/kaoxiang-wendu-huansuan/" hreflang="zh-CN" lang="zh-CN" aria-current="page">简体</a><a href="/zh-tw/kaoxiang-wendu-huansuan/" hreflang="zh-TW" lang="zh-TW">繁體</a></nav>
+</header>
+<main id="main" class="convert butter sugar oven">
+<nav class="crumb" aria-label="当前位置"><a href="/zh-cn/">面团计算器</a></nav>
+<h1>烤箱温度换算器</h1>
+<p>在华氏、摄氏、Gas Mark 和风扇烤箱之间换算温度。</p>
+<div class="quick-answer"><p>本页 350°F 是 176.7°C（对照表写 180°C，Gas Mark 4）。</p><p class="quick-row">Gas Mark 4 是 180°C／350°F／风扇 160°C。</p><p class="quick-row">风扇烤箱比传统烤箱低 20°C（36°F）。</p><p class="quick-row">500°F 和 90°C 没有 Gas Mark。</p></div>
+<form id="oven-calc" class="cups-tool oven-tool" autocomplete="off" data-unit="f" data-oven="conventional" onsubmit="return false">
+<p class="privacy-line">你输入的内容只留在这个浏览器里，不会发送出去。</p>
+<p class="limits">华氏 100 到 600。摄氏 40 到 320。Gas Mark 1/4 到 9。</p>
+<label class="field"><span class="label">温度</span><input name="amount" inputmode="decimal" value="350"></label>
+</form>
+<section class="card result" aria-live="polite">
+<h2>结果</h2>
+<span id="form-error" class="error" role="alert" hidden></span>
+<p class="hero" id="out-main"><span class="nowrap">176.7°C</span></p>
+<dl>
+<div><dt>另一温标</dt><dd id="out-other">350°F</dd></div>
+<div><dt>Gas Mark</dt><dd id="out-gas">Gas Mark 4（对照表 180°C，你输入的是 176.7°C：−3.3°C）</dd></div>
+<div><dt>风扇烤箱</dt><dd id="out-fan">156.7°C / 314°F</dd></div>
+<div><dt>四舍五入到 5</dt><dd id="out-dial">175°C</dd></div>
+<div id="row-chart"><dt>对照表</dt><dd id="out-chart">对照表 180°C，Gas Mark 4，风扇 160°C，350°F</dd></div>
+</dl>
+<div class="actions">
+<button type="button" id="copy">复制结果</button>
+<button type="button" id="print" class="secondary">打印</button>
+</div>
+<textarea id="recipe-text" hidden readonly></textarea>
+</section>
+<div class="units" role="group"><button type="button" class="secondary" data-unit="f" aria-pressed="true">华氏</button><button type="button" class="secondary" data-unit="c" aria-pressed="false">摄氏</button><button type="button" class="secondary" data-unit="gas" aria-pressed="false">Gas Mark</button></div>
+<div class="units ovens" role="group"><button type="button" class="secondary" data-oven="conventional" aria-pressed="true">传统烤箱</button><button type="button" class="secondary" data-oven="fan" aria-pressed="false">风扇烤箱</button></div>
+<section>
+<h2>为什么 350°F 不是 180°C</h2>
+<p>350°F 精确是 176.7°C。对照表写成 180°C。180°C 精确是 356°F。对照表写成 350°F。</p>
+<p>如果两个 Gas Mark 一样近，本页取较高的一档。</p>
+</section>
+<section class="chart-wrap">
+<h2>Gas Mark 对照表</h2>
+<div class="chart-scroll"><table class="chart"><thead><tr><th scope="col">Gas Mark</th><th scope="col">°C</th><th scope="col">风扇 °C</th><th scope="col">对照表 °F</th></tr></thead><tbody><tr><th scope="row">1/4</th><td>110</td><td>90</td><td>—</td></tr><tr><th scope="row">1/2</th><td>120</td><td>100</td><td>250</td></tr><tr><th scope="row">1</th><td>140</td><td>120</td><td>275</td></tr><tr><th scope="row">2</th><td>150</td><td>130</td><td>300</td></tr><tr><th scope="row">3</th><td>160</td><td>140</td><td>325</td></tr><tr><th scope="row">4</th><td>180</td><td>160</td><td>350</td></tr><tr><th scope="row">5</th><td>190</td><td>170</td><td>375</td></tr><tr><th scope="row">6</th><td>200</td><td>180</td><td>400</td></tr><tr><th scope="row">7</th><td>220</td><td>200</td><td>425</td></tr><tr><th scope="row">8</th><td>230</td><td>210</td><td>450</td></tr><tr><th scope="row">9</th><td>240</td><td>220</td><td>475</td></tr></tbody></table></div>
+<p>Gas Mark 1/4 没有对照表华氏。110°C 的精确换算是 230°F。</p>
+</section>
+<section class="howto"><h2>怎么用</h2><ol><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10h8M8 13h8M8 16h5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>输入温度，单位可以是华氏、摄氏或 Gas Mark。本页一开始是 350°F。</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19h14M7 16l9.5-9.5a1.8 1.8 0 0 1 2.5 2.5L9.5 18.5 6 19.2 7 16z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>如果食谱是给风扇烤箱用的，再选传统烤箱或风扇烤箱。</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12.5l2.5 2.5L16 9.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>看结果，然后复制结果或打印。</span></li></ol></section>
+<section class="example"><h2>例子</h2><div class="chart-scroll"><table><thead><tr><th>换算前</th><th>换算后</th></tr></thead><tbody><tr><td>350°F</td><td>176.7°C（Gas Mark 4，−3.3°C；风扇 156.7°C / 314°F；对照表 180°C）</td></tr><tr><td>180°C</td><td>356°F（对照表 350°F，Gas Mark 4）</td></tr><tr><td>Gas Mark 4</td><td>180°C／对照表 350°F（精确 356°F）</td></tr><tr><td>风扇 160</td><td>传统烤箱 180°C</td></tr><tr><td>500°F 和 90°C</td><td>这个范围没有 Gas Mark</td></tr><tr><td>Gas Mark 3</td><td>160°C／325°F</td></tr></tbody></table></div></section>
+<section class="faq"><h2>常见问题</h2><h3>为什么 350°F 不是 180°C？</h3><p>精确换算是 176.7°C。对照表把它写成 180°C。180°C 精确是 356°F，对照表写成 350°F。</p><h3>风扇烤箱要低多少？</h3><p>低 20°C，也就是 36°F。有的网站写成大约 25°F，本页不用那个数。</p><h3>Gas Mark 3 是多少？</h3><p>160°C，不是 170°C。</p><h3>为什么 500°F 和 90°C 没有 Gas Mark？</h3><p>对照表只覆盖 100°C 到 250°C。</p><h3>这是在校准我家的烤箱吗？</h3><p>不是。这是对照表换算，不是校准。</p></section>
+<section class="sources-note"><h2>这些数字从哪来</h2><p>摄氏和华氏用公式 °C = (°F − 32) × 5/9。</p><p>11 行的摄氏和风扇温度来自 <a href="https://www.bbcgoodfood.com/howto/guide/conversion-guides">BBC Good Food 换算指南</a>。Gas Mark 1/2 到 9 的华氏列来自 Which? 和 Hoover 的对照（250°F 到 475°F）。这两处华氏是从检索摘要核对的，不是全文，而且都没有 Gas Mark 1/4 的华氏，所以本页只给出精确的 230°F。</p><p>Tallyloft 把 Gas Mark 3 写成 170°C，也有人把风扇差写成大约 25°F。本页不用这两个数，因为它们和 BBC、Which?、Hoover 不一致。最近的 Gas Mark 如果距离相同，取较高的一档；四舍五入到 5 是本页的刻度显示。</p></section>
+<section class="gap"><h2>这里不算哪些</h2><p>这里不算真实烤箱和刻度差了多少，也不给一个校准数字。这是对照表换算，不是校准。</p><p>不算空气炸锅或烧烤模式，也不改烹饪时间。</p></section>
+<script type="module" src="/assets/oven.js"></script>
+<section class="related"><h2>相关计算</h2><ul class="link-list"><li><a href="/zh-cn/pisa-fenlei/">披萨面团计算器</a></li><li><a href="/zh-cn/mianbao-baifenbi/">面包烘焙百分比</a></li></ul></section>
+</main>
+<footer>
+<nav aria-label="更多页面"><a href="/zh-cn/">面团计算器</a><a href="/zh-cn/suanzhong-shuihe/">酸种水合</a><a href="/zh-cn/pisa-fenlei/">披萨面团</a><a href="/zh-cn/mianbao-baifenbi/">面包面团</a><a href="/zh-cn/suanzhong-bili/">酸种比例</a><a href="/zh-cn/yan-bili/">盐的比例</a><a href="/zh-cn/ke-zhuan-bei-huansuanqi/">克转杯换算</a><a href="mailto:alan.chang198807@gmail.com">意见反馈</a></nav>
+<p>家庭烘焙用的比例。</p>
+<p class="privacy">这个网站使用 Cloudflare 的匿名分析来统计页面浏览量。你在计算器里输入的内容留在浏览器里，不会发送出去。网址里的查询字符串不会被保留。</p>
+</footer>
+</body>
+</html>

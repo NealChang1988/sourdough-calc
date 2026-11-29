@@ -5,6 +5,7 @@ import { renderSpoonsInner } from "./spoons-page.mjs";
 import { renderFeedInner } from "./feed-page.mjs";
 import { renderSugarInner } from "./sugar-page.mjs";
 import { renderFlourInner } from "./flour-page.mjs";
+import { renderOvenInner } from "./oven-page.mjs";
 import { renderCupsInner } from "./cups-page.mjs";
 import { doughGuides } from "./data/dough-guides.mjs";
 import { effectiveHydration, fillAmounts, formatAmount, recipeFor } from "./formula.mjs";
@@ -131,7 +132,7 @@ function footer(lang) {
 function crumb(page, lang) {
   if (page.kind === "home") return "";
   const home = `<a href="${pagePath(lang, "")}">${escapeHtml(ui[lang].siteName)}</a>`;
-  if (page.kind === "hub" || page.kind === "convert" || page.kind === "butter" || page.kind === "spoons" || page.kind === "feed" || page.kind === "sugar" || page.kind === "flour") {
+  if (page.kind === "hub" || page.kind === "convert" || page.kind === "butter" || page.kind === "spoons" || page.kind === "feed" || page.kind === "sugar" || page.kind === "flour" || page.kind === "oven") {
     return `<nav class="crumb" aria-label="${escapeHtml(ui[lang].crumbLabel)}">${home}</nav>`;
   }
   const hub = pages.find((item) => item.id === `hub-${page.category}`);
@@ -403,7 +404,7 @@ function convertLinks() {
 }
 
 function homeToolLinks(lang) {
-  return ["cups", "butter", "spoons", "feed", "sugar", "flour"]
+  return ["cups", "butter", "spoons", "feed", "sugar", "flour", "oven"]
     .map((id) => pages.find((page) => page.id === id))
     .map((page) => `<p><a href="${pagePath(lang, page.slug[lang])}">${escapeHtml(page.h1[lang])}</a></p>`)
     .join("");
@@ -505,6 +506,18 @@ function relatedBlock(page, lang) {
       .join("")}</ul>`;
     return `<section class="related"><h2>${escapeHtml(ui[lang].related)}</h2>${list}</section>`;
   }
+  if (page.kind === "oven") {
+    const pizza = pages.find((item) => item.id === "hub-pizza");
+    const bread = pages.find((item) => item.id === "hub-bread");
+    const items = [
+      [pizza, pizza.h1[lang]],
+      [bread, bread.h1[lang]],
+    ];
+    const list = `<ul class="link-list">${items
+      .map(([item, label]) => `<li><a href="${pagePath(lang, item.slug[lang])}">${escapeHtml(label)}</a></li>`)
+      .join("")}</ul>`;
+    return `<section class="related"><h2>${escapeHtml(ui[lang].related)}</h2>${list}</section>`;
+  }
   const items = page.kind === "home" ? featuredPages() : page.kind === "convert" ? convertLinks() : relatedPages(page);
   if (!items.length) return "";
   const heading = page.kind === "home" ? ui[lang].featured : ui[lang].related;
@@ -540,7 +553,9 @@ function linkedIntro(page, lang, weigh) {
 
 function article(page, lang, inner, introHtml) {
   const mainClass =
-    page.kind === "flour"
+    page.kind === "oven"
+      ? ' class="convert butter sugar oven"'
+      : page.kind === "flour"
       ? ' class="convert butter sugar flour"'
       : page.kind === "sugar"
       ? ' class="convert butter sugar"'
@@ -568,7 +583,7 @@ export function renderPage(page, lang) {
   const canonical = absoluteUrl(pagePath(lang, page.slug[lang]));
   const alts = alternates(page);
   const cups = pages.find((item) => item.id === "cups");
-  const weigh = { done: page.kind === "convert" || page.kind === "butter" || page.kind === "spoons" || page.kind === "feed" || page.kind === "sugar" || page.kind === "flour", href: pagePath(lang, cups.slug[lang]) };
+  const weigh = { done: page.kind === "convert" || page.kind === "butter" || page.kind === "spoons" || page.kind === "feed" || page.kind === "sugar" || page.kind === "flour" || page.kind === "oven", href: pagePath(lang, cups.slug[lang]) };
   const introHtml = linkedIntro(page, lang, weigh);
   let inner = "";
   if (page.kind === "convert") {
@@ -583,6 +598,8 @@ export function renderPage(page, lang) {
     inner = renderSugarInner(lang);
   } else if (page.kind === "flour") {
     inner = renderFlourInner(lang);
+  } else if (page.kind === "oven") {
+    inner = renderOvenInner(lang);
   } else if (page.kind === "hub") {
     const groups = hubGroups(page, lang)
       .filter((group) => group.pages.length > 0)
