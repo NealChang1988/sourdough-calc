@@ -1722,4 +1722,25 @@
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://doughcalc.app/zh-tw/suan-zhong-weiyang-jisuan/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://doughcalc.app/en/sourdough-starter-feeding-calculator/"/>
   </url>
+  <url>
+    <loc>https://doughcalc.app/en/cups-to-grams-sugar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doughcalc.app/en/cups-to-grams-sugar/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://doughcalc.app/zh-cn/bei-zhuan-ke-tang/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://doughcalc.app/zh-tw/bei-zhuan-ke-tang/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doughcalc.app/en/cups-to-grams-sugar/"/>
+  </url>
+  <url>
+    <loc>https://doughcalc.app/zh-cn/bei-zhuan-ke-tang/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doughcalc.app/en/cups-to-grams-sugar/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://doughcalc.app/zh-cn/bei-zhuan-ke-tang/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://doughcalc.app/zh-tw/bei-zhuan-ke-tang/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doughcalc.app/en/cups-to-grams-sugar/"/>
+  </url>
+  <url>
+    <loc>https://doughcalc.app/zh-tw/bei-zhuan-ke-tang/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doughcalc.app/en/cups-to-grams-sugar/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://doughcalc.app/zh-cn/bei-zhuan-ke-tang/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://doughcalc.app/zh-tw/bei-zhuan-ke-tang/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doughcalc.app/en/cups-to-grams-sugar/"/>
+  </url>
 </urlset>

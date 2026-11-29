@@ -183,7 +183,7 @@ test("butter pages use the spec titles in all three languages", () => {
   assert.match(home, />Butter Converter: Sticks, Cups and Tablespoons to Grams</);
   assert.match(home, />Grams to Cups Converter</);
   const sitemap = renderSitemap();
-  assert.equal(sitemap.split("<loc>").length - 1, 246);
+  assert.equal(sitemap.split("<loc>").length - 1, 249);
   assert.match(sitemap, /<loc>https:\/\/doughcalc\.app\/en\/butter-conversion\/<\/loc>/);
   assert.match(sitemap, /<loc>https:\/\/doughcalc\.app\/zh-cn\/huangyou-huansuan\/<\/loc>/);
   assert.match(sitemap, /<loc>https:\/\/doughcalc\.app\/zh-tw\/naiyou-huansuan\/<\/loc>/);

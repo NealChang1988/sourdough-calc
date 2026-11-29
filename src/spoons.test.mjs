@@ -270,7 +270,7 @@ test("the spoons page is published in three languages", () => {
   assert.doesNotMatch(cups, /<option value="salt"/);
   assert.doesNotMatch(butter, /<option value="salt"/);
   const sitemap = renderSitemap();
-  assert.equal(sitemap.split("<loc>").length - 1, 246);
+  assert.equal(sitemap.split("<loc>").length - 1, 249);
   assert.match(sitemap, /<loc>https:\/\/doughcalc\.app\/en\/tablespoons-teaspoons-to-grams\/<\/loc>/);
   assert.match(sitemap, /<loc>https:\/\/doughcalc\.app\/zh-cn\/tangchi-chachi-zhuan-ke\/<\/loc>/);
   assert.match(sitemap, /<loc>https:\/\/doughcalc\.app\/zh-tw\/tangchi-chachi-zhuan-ke\/<\/loc>/);
