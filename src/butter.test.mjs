@@ -183,7 +183,7 @@ test("butter pages use the spec titles in all three languages", () => {
   assert.match(home, />Butter Converter: Sticks, Cups and Tablespoons to Grams</);
   assert.match(home, />Grams to Cups Converter</);
   const sitemap = renderSitemap();
-  assert.equal(sitemap.split("<loc>").length - 1, 243);
+  assert.equal(sitemap.split("<loc>").length - 1, 246);
   assert.match(sitemap, /<loc>https:\/\/doughcalc\.app\/en\/butter-conversion\/<\/loc>/);
   assert.match(sitemap, /<loc>https:\/\/doughcalc\.app\/zh-cn\/huangyou-huansuan\/<\/loc>/);
   assert.match(sitemap, /<loc>https:\/\/doughcalc\.app\/zh-tw\/naiyou-huansuan\/<\/loc>/);
@@ -335,4 +335,28 @@ test("a bare over-limit number uses the remembered unit", () => {
   const powder = parseInput("1 tsp baking powder");
   assert.equal(powder.ingredient, null);
   assert.match(powder.unknown, /baking powder/);
+});
+
+test("Chinese 磅 is a pound on the butter page and the converter", () => {
+  for (const [raw, grams] of [["1 磅", "454 g"], ["0.25 磅", "113 g"]]) {
+    const pound = interpret(raw, { ingredient: "butter", spoonStyle: "us", hero: "grams" });
+    const english = interpret(raw.replace("磅", "lb"), { ingredient: "butter", spoonStyle: "us", hero: "grams" });
+    assert.equal(pound.ok, true, raw);
+    assert.equal(pound.parsed.unit, "lb");
+    assert.equal(butterView(pound.result, "en").grams, grams);
+    assert.equal(butterView(pound.result, "zh-cn").grams, grams.replace(" g", " 克"));
+    assert.equal(butterView(pound.result, "zh-tw").grams, grams.replace(" g", " 克"));
+    assert.equal(pound.result.gramsExact, english.result.gramsExact);
+    const note = detectionNote(pound.parsed, "zh-cn", { pageIngredient: "butter", skipDirection: true });
+    assert.equal(note.includes("磅"), false, note);
+  }
+  const remembered = interpret("200000", { ingredient: "butter", spoonStyle: "us", hero: "grams", defaultUnit: "lb" });
+  assert.equal(remembered.ok, false);
+  const fail = remembered.resolved || remembered.parsed;
+  assert.match(errorText(fail.reason, "zh-cn", fail.limit, fail.unit), /220 磅/);
+  assert.match(errorText(fail.reason, "zh-tw", fail.limit, fail.unit), /220 磅/);
+  const parsed = parseInput("1 磅");
+  assert.equal(parsed.unit, "lb");
+  assert.equal(parsed.unrecognized, null);
+  assert.equal(interpret("1 lb", { ingredient: "butter", spoonStyle: "us", hero: "grams" }).result.gramsExact, interpret("1 磅", { ingredient: "butter", spoonStyle: "us", hero: "grams" }).result.gramsExact);
 });

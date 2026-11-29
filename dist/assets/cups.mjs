@@ -352,7 +352,7 @@ function hasUnit(text, pattern) {
 
 function detectUnit(text) {
   if (hasUnit(text, "kilograms?|kg") || /千克|公斤/.test(text)) return { name: "kg", kind: "weight", scale: 1000 };
-  if (hasUnit(text, "pounds?|lbs?|lb")) return { name: "lb", kind: "weight", scale: OZ_G * 16 };
+  if (hasUnit(text, "pounds?|lbs?|lb") || /磅/.test(text)) return { name: "lb", kind: "weight", scale: OZ_G * 16 };
   if (hasUnit(text, "milliliters?|millilitres?|ml") || /毫升/.test(text)) return { name: "ml", kind: "ml", scale: 1 };
   if (hasUnit(text, "tablespoons?|tbsp|tbs|tbl") || /湯匙|汤匙|大匙/.test(text)) return { name: "tbsp", kind: "volume", scale: 1 };
   if (hasUnit(text, "teaspoons?|tsp") || /茶匙|小匙/.test(text)) return { name: "tsp", kind: "volume", scale: 1 };
@@ -409,7 +409,7 @@ function leftoverWords(text) {
   let rest = text;
   rest = rest.replace(/kilograms?|\bkg\b|ounces?|\boz\b|grams?|gms|\bgm\b|cups?/gi, " ");
   rest = rest.replace(/\b(?:milliliters?|millilitres?|tablespoons?|teaspoons?|pounds?|sticks?|lbs?|lb|tbsp|tbs|tbl|tsp|ml)\b/gi, " ");
-  rest = rest.replace(/千克|公斤|毫升|湯匙|汤匙|大匙|茶匙|小匙|條|条|盎司|克|杯/g, " ");
+  rest = rest.replace(/千克|公斤|毫升|湯匙|汤匙|大匙|茶匙|小匙|條|条|盎司|磅|克|杯/g, " ");
   rest = rest.replace(/(^|[^a-z])g([^a-z]|$)/gi, " ");
   rest = rest.replace(/(^|[^a-z])c([^a-z]|$)/gi, " ");
   rest = rest.replace(/metric|imperial|公制|公製|英制|英製|美制|美製|\buk\b|\bus\b/gi, " ");

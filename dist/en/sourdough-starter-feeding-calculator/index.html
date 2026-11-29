@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sourdough Starter Feeding Calculator and Schedule (1:1:1, 1:5:5)</title>
+<meta name="description" content="How much flour and water to feed your sourdough starter at 1:1:1, 1:2:2 or 1:5:5, or to build an exact amount, with a ripe-time window.">
+<link rel="canonical" href="https://doughcalc.app/en/sourdough-starter-feeding-calculator/">
+<link rel="alternate" hreflang="en" href="https://doughcalc.app/en/sourdough-starter-feeding-calculator/"><link rel="alternate" hreflang="zh-CN" href="https://doughcalc.app/zh-cn/suanzhong-weiyang-jisuanqi/"><link rel="alternate" hreflang="zh-TW" href="https://doughcalc.app/zh-tw/suan-zhong-weiyang-jisuan/"><link rel="alternate" hreflang="x-default" href="https://doughcalc.app/en/sourdough-starter-feeding-calculator/">
+<meta property="og:title" content="Sourdough Starter Feeding Calculator and Schedule (1:1:1, 1:5:5)">
+<meta property="og:description" content="How much flour and water to feed your sourdough starter at 1:1:1, 1:2:2 or 1:5:5, or to build an exact amount, with a ripe-time window.">
+<meta property="og:url" content="https://doughcalc.app/en/sourdough-starter-feeding-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:image" content="https://doughcalc.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://doughcalc.app/og.png">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the calculator</a>
+<header>
+<a class="brand" href="/en/">Dough calculator</a>
+<nav class="langs" aria-label="Language"><a href="/en/sourdough-starter-feeding-calculator/" hreflang="en" lang="en" aria-current="page">EN</a><a href="/zh-cn/suanzhong-weiyang-jisuanqi/" hreflang="zh-CN" lang="zh-CN">简体</a><a href="/zh-tw/suan-zhong-weiyang-jisuan/" hreflang="zh-TW" lang="zh-TW">繁體</a></nav>
+</header>
+<main id="main" class="convert butter feed">
+<nav class="crumb" aria-label="Breadcrumb"><a href="/en/">Dough calculator</a></nav>
+<h1>Sourdough Starter Feeding Calculator</h1>
+<p>Work out how much flour and water to add when you feed a sourdough starter.</p>
+<div class="quick-answer"><p>A 1:n:n feed is starter, flour and water by weight, at 100% hydration (equal flour and water).</p><p class="quick-row">180 g at 1:1:1: 60 g starter + 60 g flour + 60 g water</p><p class="quick-row">180 g at 1:2:2: 36 + 72 + 72</p><p class="quick-row">180 g at 1:4:4: 20 + 80 + 80</p></div>
+<form id="feed-calc" class="cups-tool feed-tool" autocomplete="off" data-mode="target" data-n="1" onsubmit="return false">
+<p class="privacy-line">What you type stays in this browser and is never sent.</p>
+<p class="limits">Totals from 10 to 5,000 g. Starter at least 1 g and less than the target. Ratio 1:n:n with n from 1 to 20.</p>
+<div class="units modes" role="group"><button type="button" class="secondary" data-mode="target" aria-pressed="true">Target total</button><button type="button" class="secondary" data-mode="hand" aria-pressed="false">Starter on hand</button><button type="button" class="secondary" data-mode="recipe" aria-pressed="false">Recipe + keep</button></div>
+<div data-panel="target">
+<label class="field"><span class="label">Target</span><input name="target" inputmode="decimal" value="180"></label>
+</div>
+<div data-panel="hand" hidden>
+<label class="field"><span class="label">Starter</span><input name="starter" inputmode="decimal" value="50"></label>
+</div>
+<div data-panel="recipe" hidden>
+<label class="field"><span class="label">Recipe needs</span><input name="recipe" inputmode="decimal" value="227"></label>
+<label class="field"><span class="label">Keep</span><input name="keep" inputmode="decimal" value="50"></label>
+<label class="field"><span class="label">Extra loss</span><input name="extra" inputmode="decimal" value="23"></label>
+</div>
+<div class="ratio-box" data-panel="ratio">
+<p class="label">Ratio</p>
+<div class="chips"><button type="button" class="secondary" data-ratio="1:1:1" aria-pressed="true">1:1:1</button><button type="button" class="secondary" data-ratio="1:2:2" aria-pressed="false">1:2:2</button><button type="button" class="secondary" data-ratio="1:4:4" aria-pressed="false">1:4:4</button><button type="button" class="secondary" data-ratio="1:5:5" aria-pressed="false">1:5:5</button><button type="button" class="secondary" data-ratio="custom" aria-pressed="false">Custom</button></div>
+<label class="field" id="custom-n" hidden><span class="label">n</span><input name="n" inputmode="numeric" value=""></label>
+</div>
+</form>
+<section class="card result" aria-live="polite">
+<h2>Result</h2>
+<p class="assume">This assumes a 100% hydration starter (equal flour and water by weight).</p>
+<span id="form-error" class="error" role="alert" hidden></span>
+<p class="hero" id="out-main"><span class="nowrap">60 g</span> + <span class="nowrap">60 g</span> + <span class="nowrap">60 g</span></p>
+<p class="roles">Starter · Flour · Water</p>
+<p id="out-total">Total 180 g</p>
+<p id="out-diff" hidden></p>
+<p id="out-ratio">Ratio 1:1:1</p>
+<label class="field"><span class="label">Fed at</span><input name="fed" inputmode="numeric" placeholder="08:00" autocomplete="off"></label>
+<p id="out-time"></p>
+<p id="out-experiment"></p>
+<p id="out-time-note" class="hint" hidden></p>
+<div class="actions">
+<button type="button" id="copy">Copy result</button>
+<button type="button" id="print" class="secondary">Print</button>
+</div>
+<textarea id="recipe-text" hidden readonly></textarea>
+</section>
+<section>
+<h2>What 1:5:5 means</h2>
+<p>1:5:5 = 1 part starter, 5 parts flour, 5 parts water by weight.</p>
+</section>
+<section>
+<h2>Why not by volume</h2>
+<p>King Arthur: 1 cup of flour is 120 g and 1 cup of water is about 226 g, so cups are not a 1:1 substitute. <a href="https://www.kingarthurbaking.com/recipes/feeding-and-maintaining-your-sourdough-starter-recipe">Feeding and Maintaining Your Sourdough Starter</a></p>
+</section>
+<section>
+<h2>Routine feeding rhythms</h2>
+<p>At room temperature, about every 24 hours, or twice a day about every 12 hours. In the fridge, about once a week, then about 1–2 hours at room temperature after feeding before it goes back. Warmer rooms go faster.</p>
+</section>
+<section class="chart-wrap">
+<h2>Worked examples</h2>
+<div class="chart-scroll"><table class="chart"><thead><tr><th scope="col">Feed</th><th scope="col">Starter</th><th scope="col">Flour</th><th scope="col">Water</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row">180 g 1:1:1</th><td>60</td><td>60</td><td>60</td><td>180</td></tr><tr><th scope="row">180 g 1:2:2</th><td>36</td><td>72</td><td>72</td><td>180</td></tr><tr><th scope="row">180 g 1:4:4</th><td>20</td><td>80</td><td>80</td><td>180</td></tr><tr><th scope="row">300 g 1:5:5</th><td>27</td><td>136</td><td>136</td><td>299 (−1 g)</td></tr></tbody></table></div>
+</section>
+<section class="howto"><h2>How to use</h2><ol><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10h8M8 13h8M8 16h5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Pick Target total, Starter on hand, or Recipe + keep, then enter the grams. This page starts at 180 g and 1:1:1.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19h14M7 16l9.5-9.5a1.8 1.8 0 0 1 2.5 2.5L9.5 18.5 6 19.2 7 16z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Choose a Ratio — 1:1:1, 1:2:2, 1:4:4, 1:5:5, or Custom — or, in Recipe + keep, enter Recipe needs, Keep, and Extra loss.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12.5l2.5 2.5L16 9.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Read the Result, set Fed at if you want the clock times, then Copy result or Print.</span></li></ol></section>
+<section class="example"><h2>Example</h2><table><thead><tr><th>Before</th><th>After</th></tr></thead><tbody><tr><td>180 g at 1:1:1</td><td>60 g + 60 g + 60 g</td></tr><tr><td>20 g starter at 1:5:5</td><td>100 g flour + 100 g water (220 g total)</td></tr><tr><td>227 g recipe + 50 g keep + 23 g loss</td><td>50 g + 125 g + 125 g</td></tr><tr><td>08:00</td><td>ripe 14:00–16:00</td></tr></tbody></table></section>
+<section class="faq"><h2>Questions</h2><h3>What does 1:5:5 mean?</h3><p>1 part starter, 5 parts flour, and 5 parts water, by weight.</p><h3>Why not measure this by cups?</h3><p>1 cup of flour is 120 g and 1 cup of water is about 226 g, so cups are not a 1:1 substitute. Weigh it.</p><h3>When will it be ready?</h3><p>About 6–8 hours after feeding. A King Arthur test was 1:1:1 ≈ 4 h, 1:2:2 ≈ 8 h, 1:4:4 ≈ 12 h at about 78°F / 25.6°C, and every starter is different. For 1:5:5 and higher, King Arthur gives no hour figure.</p><h3>How do I feed just enough for a recipe?</h3><p>Use Recipe + keep. King Arthur's example is 227 + 50 + 23 = 300 g, which comes out to 50 + 125 + 125.</p><h3>What rhythm should I use?</h3><p>At room temperature, about every 24 hours, or twice a day about every 12 hours. In the fridge, about once a week, then about 1–2 hours at room temperature after feeding.</p></section>
+<section class="sources-note"><h2>Where the numbers come from</h2><p>For a target total T at 1:n:n, starter is T ÷ (1 + 2n) and flour and water are each n times the starter. For starter on hand S, flour and water are each n × S. For a recipe, the total is recipe + keep + extra loss, the starter stays at the amount you keep, and flour and water split the rest. Each weight is rounded half-up to a whole gram.</p><p>King Arthur's <a href="https://www.kingarthurbaking.com/blog/2025/03/13/sourdough-feeding-ratios">13 March 2025 feeding-ratio article</a> gives the 180 g rows at 1:1:1, 1:2:2, and 1:4:4 (the 60 / 60 / 60 row here) and the 4, 8, and 12 hour test.</p><p>King Arthur's <a href="https://www.kingarthurbaking.com/recipes/feeding-and-maintaining-your-sourdough-starter-recipe">feeding-and-maintaining recipe</a> gives 50 + 50 + 50, the about 6–8 hour ripe window, and the about-24-hour, weekly, and about 1–2 hour rhythm. The <a href="https://www.kingarthurbaking.com/blog/2025/08/27/sourdough-starter-feeding-schedule">27 August 2025 schedule article</a> builds 227 + 50 plus loss, rounded to 300 g, which is 50 + 125 + 125.</p><p>King Arthur gives no hour figure for 1:5:5 or higher. The <a href="https://www.kingarthurbaking.com/blog/2026/05/20/sourdough-starter-feeding-schedule">20 May 2026 schedule article</a> says “a few hours” before the fridge, which is why this page uses the recipe page's about 1–2 hours.</p></section>
+<section class="gap"><h2>What this does not cover</h2><p>This page does not cover other hydrations, flour type, or water temperature. Warmer rooms are faster, and it does not say by how many hours.</p><p>It does not store a reminder or a schedule on this device.</p></section>
+<script type="module" src="/assets/feed.js"></script>
+<section class="related"><h2>Related calculators</h2><ul class="link-list"><li><a href="/en/starter-percentage/">Sourdough Starter Percentage</a></li><li><a href="/en/sourdough-hydration/">Sourdough Hydration Calculators</a></li><li><a href="/en/">Sourdough and Baker's Percentage Calculator</a></li></ul></section>
+</main>
+<footer>
+<nav aria-label="More pages"><a href="/en/">Dough calculator</a><a href="/en/sourdough-hydration/">Sourdough hydration</a><a href="/en/pizza-dough/">Pizza dough</a><a href="/en/bread-dough/">Bread dough</a><a href="/en/starter-percentage/">Starter percentage</a><a href="/en/salt-percentage/">Salt percentage</a><a href="/en/grams-to-cups-converter/">Grams to cups</a><a href="mailto:alan.chang198807@gmail.com">Feedback</a></nav>
+<p>Ratios for home baking.</p>
+<p class="privacy">This site uses Cloudflare's anonymous analytics to count page views. What you type into the calculator stays in your browser and is never sent. URL query strings are not kept.</p>
+</footer>
+</body>
+</html>

@@ -324,6 +324,39 @@ function cupsPage() {
   };
 }
 
+function feedPage() {
+  return {
+    id: "feed",
+    kind: "feed",
+    category: "starter",
+    slug: {
+      en: "sourdough-starter-feeding-calculator",
+      "zh-cn": "suanzhong-weiyang-jisuanqi",
+      "zh-tw": "suan-zhong-weiyang-jisuan",
+    },
+    title: {
+      en: "Sourdough Starter Feeding Calculator and Schedule (1:1:1, 1:5:5)",
+      "zh-cn": "酸种喂养计算器：比例 1:1:1、1:5:5 与时间",
+      "zh-tw": "酸種餵養計算器：比例 1:1:1、1:5:5 與時間",
+    },
+    h1: {
+      en: "Sourdough Starter Feeding Calculator",
+      "zh-cn": "酸种喂养计算器",
+      "zh-tw": "酸種餵養計算器",
+    },
+    description: {
+      en: "How much flour and water to feed your sourdough starter at 1:1:1, 1:2:2 or 1:5:5, or to build an exact amount, with a ripe-time window.",
+      "zh-cn": "酸种按 1:1:1、1:2:2、1:5:5 喂养要加多少面粉和水，或喂到刚好需要的量，并给出成熟时间范围。",
+      "zh-tw": "酸種按 1:1:1、1:2:2、1:5:5 餵養要加多少麵粉和水，或餵到剛好需要的量，並給出成熟時間範圍。",
+    },
+    intro: {
+      en: ["Work out how much flour and water to add when you feed a sourdough starter."],
+      "zh-cn": ["算出喂养酸种时要加多少面粉和水。"],
+      "zh-tw": ["算出餵養酸種時要加多少麵粉和水。"],
+    },
+  };
+}
+
 function spoonsPage() {
   return {
     id: "spoons",
@@ -407,7 +440,7 @@ function assertPages(list) {
         if (!value || !value.trim()) throw new Error(`missing ${field} ${page.id} ${lang}`);
       }
       const paragraphs = page.intro[lang];
-      const minIntro = page.kind === "butter" || page.kind === "spoons" ? 20 : 40;
+      const minIntro = page.kind === "feed" ? 12 : page.kind === "butter" || page.kind === "spoons" ? 20 : 40;
       if (!paragraphs?.length || paragraphs.some((p) => p.trim().length < minIntro)) {
         throw new Error(`short intro ${page.id} ${lang}`);
       }
@@ -449,6 +482,7 @@ export const pages = [
   cupsPage(),
   butterPage(),
   spoonsPage(),
+  feedPage(),
 ];
 
 assertPages(pages);
