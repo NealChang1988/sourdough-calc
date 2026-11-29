@@ -118,6 +118,9 @@ export async function writeSite(distDir) {
   await writeFile(path.join(assets, "sugar.js"), await readFile(path.join(root, "src", "sugar.js")));
   await writeFile(path.join(assets, "sugar.mjs"), await readFile(path.join(root, "src", "sugar.mjs")));
   await writeFile(path.join(assets, "sugar-copy.mjs"), await readFile(path.join(root, "src", "sugar-copy.mjs")));
+  await writeFile(path.join(assets, "flour.js"), await readFile(path.join(root, "src", "flour.js")));
+  await writeFile(path.join(assets, "flour.mjs"), await readFile(path.join(root, "src", "flour.mjs")));
+  await writeFile(path.join(assets, "flour-copy.mjs"), await readFile(path.join(root, "src", "flour-copy.mjs")));
   await writeFile(path.join(assets, "pdf-doc.js"), await readFile(path.join(root, "src", "pdf-doc.js")));
   await mkdir(path.join(assets, "vendor"), { recursive: true });
   await writeFile(

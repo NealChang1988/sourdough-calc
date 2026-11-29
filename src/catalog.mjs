@@ -324,6 +324,39 @@ function cupsPage() {
   };
 }
 
+function flourPage() {
+  return {
+    id: "flour",
+    kind: "flour",
+    category: "convert",
+    slug: {
+      en: "cups-to-grams-flour",
+      "zh-cn": "bei-zhuan-ke-mianfen",
+      "zh-tw": "bei-zhuan-ke-mianfen",
+    },
+    title: {
+      en: "1 Cup of Flour in Grams (and Grams to Cups)",
+      "zh-cn": "一杯面粉多少克？面粉杯与克互换",
+      "zh-tw": "一杯麵粉幾克？麵粉杯與克互換",
+    },
+    h1: {
+      en: "Flour Cups to Grams Converter",
+      "zh-cn": "面粉的杯转克换算器",
+      "zh-tw": "麵粉的杯轉克換算器",
+    },
+    description: {
+      en: "1 US cup of all-purpose flour is 120 g. Convert flour from cups to grams and grams to cups, with other sources' numbers.",
+      "zh-cn": "1 美制杯中筋面粉是 120 克。面粉杯换克、克换杯，并列出其他来源的数字。",
+      "zh-tw": "1 美制杯中筋麵粉是 120 克。麵粉杯換克、克換杯，並列出其他來源的數字。",
+    },
+    intro: {
+      en: ["Convert flour between cups and grams, for all-purpose, bread and whole wheat flour."],
+      "zh-cn": ["把中筋、高筋和全麦面粉，在杯和克之间换算。"],
+      "zh-tw": ["把中筋、高筋和全麥麵粉，在杯和克之間換算。"],
+    },
+  };
+}
+
 function sugarPage() {
   return {
     id: "sugar",
@@ -473,7 +506,7 @@ function assertPages(list) {
         if (!value || !value.trim()) throw new Error(`missing ${field} ${page.id} ${lang}`);
       }
       const paragraphs = page.intro[lang];
-      const minIntro = page.kind === "feed" ? 12 : page.kind === "butter" || page.kind === "spoons" || page.kind === "sugar" ? 20 : 40;
+      const minIntro = page.kind === "feed" ? 12 : page.kind === "butter" || page.kind === "spoons" || page.kind === "sugar" || page.kind === "flour" ? 20 : 40;
       if (!paragraphs?.length || paragraphs.some((p) => p.trim().length < minIntro)) {
         throw new Error(`short intro ${page.id} ${lang}`);
       }
@@ -517,6 +550,7 @@ export const pages = [
   spoonsPage(),
   feedPage(),
   sugarPage(),
+  flourPage(),
 ];
 
 assertPages(pages);
