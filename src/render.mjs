@@ -4,6 +4,7 @@ import { renderButterInner } from "./butter-page.mjs";
 import { renderSpoonsInner } from "./spoons-page.mjs";
 import { renderFeedInner } from "./feed-page.mjs";
 import { renderSugarInner } from "./sugar-page.mjs";
+import { renderFlourInner } from "./flour-page.mjs";
 import { renderCupsInner } from "./cups-page.mjs";
 import { doughGuides } from "./data/dough-guides.mjs";
 import { effectiveHydration, fillAmounts, formatAmount, recipeFor } from "./formula.mjs";
@@ -130,7 +131,7 @@ function footer(lang) {
 function crumb(page, lang) {
   if (page.kind === "home") return "";
   const home = `<a href="${pagePath(lang, "")}">${escapeHtml(ui[lang].siteName)}</a>`;
-  if (page.kind === "hub" || page.kind === "convert" || page.kind === "butter" || page.kind === "spoons" || page.kind === "feed" || page.kind === "sugar") {
+  if (page.kind === "hub" || page.kind === "convert" || page.kind === "butter" || page.kind === "spoons" || page.kind === "feed" || page.kind === "sugar" || page.kind === "flour") {
     return `<nav class="crumb" aria-label="${escapeHtml(ui[lang].crumbLabel)}">${home}</nav>`;
   }
   const hub = pages.find((item) => item.id === `hub-${page.category}`);
@@ -402,7 +403,7 @@ function convertLinks() {
 }
 
 function homeToolLinks(lang) {
-  return ["cups", "butter", "spoons", "feed", "sugar"]
+  return ["cups", "butter", "spoons", "feed", "sugar", "flour"]
     .map((id) => pages.find((page) => page.id === id))
     .map((page) => `<p><a href="${pagePath(lang, page.slug[lang])}">${escapeHtml(page.h1[lang])}</a></p>`)
     .join("");
@@ -433,10 +434,12 @@ function spoonsRelated(lang) {
   const cups = pages.find((page) => page.id === "cups");
   const home = pages.find((page) => page.id === "home");
   const sugar = pages.find((page) => page.id === "sugar");
+  const flour = pages.find((page) => page.id === "flour");
   const items = [
     [butter, butter.h1[lang]],
     [cups, cups.h1[lang]],
     [sugar, sugar.h1[lang]],
+    [flour, flour.h1[lang]],
     [home, home.title[lang]],
   ];
   return `<ul class="link-list">${items
@@ -476,8 +479,24 @@ function relatedBlock(page, lang) {
     const butter = pages.find((item) => item.id === "butter");
     const spoons = pages.find((item) => item.id === "spoons");
     const cups = pages.find((item) => item.id === "cups");
+    const flour = pages.find((item) => item.id === "flour");
     const items = [
       [butter, butter.h1[lang]],
+      [spoons, spoons.h1[lang]],
+      [cups, cups.h1[lang]],
+      [flour, flour.h1[lang]],
+    ];
+    const list = `<ul class="link-list">${items
+      .map(([item, label]) => `<li><a href="${pagePath(lang, item.slug[lang])}">${escapeHtml(label)}</a></li>`)
+      .join("")}</ul>`;
+    return `<section class="related"><h2>${escapeHtml(ui[lang].related)}</h2>${list}</section>`;
+  }
+  if (page.kind === "flour") {
+    const sugar = pages.find((item) => item.id === "sugar");
+    const spoons = pages.find((item) => item.id === "spoons");
+    const cups = pages.find((item) => item.id === "cups");
+    const items = [
+      [sugar, sugar.h1[lang]],
       [spoons, spoons.h1[lang]],
       [cups, cups.h1[lang]],
     ];
@@ -492,11 +511,12 @@ function relatedBlock(page, lang) {
   const butter = pages.find((item) => item.id === "butter");
   const spoons = pages.find((item) => item.id === "spoons");
   const sugar = pages.find((item) => item.id === "sugar");
+  const flour = pages.find((item) => item.id === "flour");
   const extra =
     page.kind === "home"
       ? homeToolLinks(lang)
       : page.kind === "convert"
-        ? `${toolLink(butter, lang, butter.h1[lang])}${toolLink(spoons, lang, spoons.h1[lang])}${toolLink(sugar, lang, sugar.h1[lang])}`
+        ? `${toolLink(butter, lang, butter.h1[lang])}${toolLink(spoons, lang, spoons.h1[lang])}${toolLink(sugar, lang, sugar.h1[lang])}${toolLink(flour, lang, flour.h1[lang])}`
         : "";
   return `<section class="related"><h2>${escapeHtml(heading)}</h2>${linkList(items, lang)}${extra}</section>`;
 }
@@ -520,7 +540,9 @@ function linkedIntro(page, lang, weigh) {
 
 function article(page, lang, inner, introHtml) {
   const mainClass =
-    page.kind === "sugar"
+    page.kind === "flour"
+      ? ' class="convert butter sugar flour"'
+      : page.kind === "sugar"
       ? ' class="convert butter sugar"'
       : page.kind === "feed"
       ? ' class="convert butter feed"'
@@ -546,7 +568,7 @@ export function renderPage(page, lang) {
   const canonical = absoluteUrl(pagePath(lang, page.slug[lang]));
   const alts = alternates(page);
   const cups = pages.find((item) => item.id === "cups");
-  const weigh = { done: page.kind === "convert" || page.kind === "butter" || page.kind === "spoons" || page.kind === "feed" || page.kind === "sugar", href: pagePath(lang, cups.slug[lang]) };
+  const weigh = { done: page.kind === "convert" || page.kind === "butter" || page.kind === "spoons" || page.kind === "feed" || page.kind === "sugar" || page.kind === "flour", href: pagePath(lang, cups.slug[lang]) };
   const introHtml = linkedIntro(page, lang, weigh);
   let inner = "";
   if (page.kind === "convert") {
@@ -559,6 +581,8 @@ export function renderPage(page, lang) {
     inner = renderFeedInner(lang);
   } else if (page.kind === "sugar") {
     inner = renderSugarInner(lang);
+  } else if (page.kind === "flour") {
+    inner = renderFlourInner(lang);
   } else if (page.kind === "hub") {
     const groups = hubGroups(page, lang)
       .filter((group) => group.pages.length > 0)

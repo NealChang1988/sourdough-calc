@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一杯面粉多少克？面粉杯与克互换</title>
+<meta name="description" content="1 美制杯中筋面粉是 120 克。面粉杯换克、克换杯，并列出其他来源的数字。">
+<link rel="canonical" href="https://doughcalc.app/zh-cn/bei-zhuan-ke-mianfen/">
+<link rel="alternate" hreflang="en" href="https://doughcalc.app/en/cups-to-grams-flour/"><link rel="alternate" hreflang="zh-CN" href="https://doughcalc.app/zh-cn/bei-zhuan-ke-mianfen/"><link rel="alternate" hreflang="zh-TW" href="https://doughcalc.app/zh-tw/bei-zhuan-ke-mianfen/"><link rel="alternate" hreflang="x-default" href="https://doughcalc.app/en/cups-to-grams-flour/">
+<meta property="og:title" content="一杯面粉多少克？面粉杯与克互换">
+<meta property="og:description" content="1 美制杯中筋面粉是 120 克。面粉杯换克、克换杯，并列出其他来源的数字。">
+<meta property="og:url" content="https://doughcalc.app/zh-cn/bei-zhuan-ke-mianfen/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:image" content="https://doughcalc.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://doughcalc.app/og.png">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到计算器</a>
+<header>
+<a class="brand" href="/zh-cn/">面团计算器</a>
+<nav class="langs" aria-label="语言"><a href="/en/cups-to-grams-flour/" hreflang="en" lang="en">EN</a><a href="/zh-cn/bei-zhuan-ke-mianfen/" hreflang="zh-CN" lang="zh-CN" aria-current="page">简体</a><a href="/zh-tw/bei-zhuan-ke-mianfen/" hreflang="zh-TW" lang="zh-TW">繁體</a></nav>
+</header>
+<main id="main" class="convert butter sugar flour">
+<nav class="crumb" aria-label="当前位置"><a href="/zh-cn/">面团计算器</a></nav>
+<h1>面粉的杯转克换算器</h1>
+<p>把中筋、高筋和全麦面粉，在杯和克之间换算。</p>
+<div class="quick-answer"><p>本页 1 美制杯中筋面粉是 120 克。</p><p class="quick-row">中筋：每美制杯 120 克（USDA 125 克）</p><p class="quick-row">高筋：120 克（USDA 137 克）</p><p class="quick-row">全麦：113 克（USDA 120 克）</p></div>
+<form id="flour-calc" class="cups-tool flour-tool" autocomplete="off" data-flour="ap" onsubmit="return false">
+<p class="privacy-line">你输入的内容只留在这个浏览器里，不会发送出去。</p>
+<p class="limits">克数大于 0、最多 100,000。杯数大于 0、最多 1,000。</p>
+<div class="units flours" role="group"><button type="button" class="secondary" data-flour="ap" aria-pressed="true">中筋</button><button type="button" class="secondary" data-flour="bread" aria-pressed="false">高筋</button><button type="button" class="secondary" data-flour="whole" aria-pressed="false">全麦</button></div>
+<label class="field"><span class="label">数量</span><input name="amount" inputmode="decimal" value="1 杯"></label>
+</form>
+<section class="card result" aria-live="polite">
+<h2>结果</h2>
+<span id="form-error" class="error" role="alert" hidden></span>
+<p id="detected" class="detected"></p>
+<p class="hero" id="out-main"><span class="nowrap">120 克</span></p>
+<p id="out-scoop">厨房量法 1 杯</p>
+<dl id="out-rows">
+<div><dt>杯</dt><dd id="out-cups">1 杯</dd></div>
+<div><dt>汤匙</dt><dd id="out-tbsp">16 汤匙</dd></div>
+<div><dt>茶匙</dt><dd id="out-tsp">48 茶匙</dd></div>
+<div><dt>毫升</dt><dd id="out-ml">236.59 毫升</dd></div>
+<div><dt>盎司</dt><dd id="out-oz">4.23 盎司</dd></div>
+</dl>
+<div class="actions">
+<button type="button" id="copy">复制结果</button>
+<button type="button" id="print" class="secondary">打印</button>
+</div>
+<textarea id="recipe-text" hidden readonly></textarea>
+</section>
+<form id="flour-options" class="cups-tool" autocomplete="off" onsubmit="return false">
+<fieldset class="modes"><legend>杯转克</legend><label><input type="radio" name="direction" value="cups" checked> 杯转克</label><label><input type="radio" name="direction" value="grams"> 克转杯</label></fieldset>
+<fieldset class="standards"><legend>美制杯</legend><label><input type="radio" name="system" value="us" checked> 美制杯</label><label><input type="radio" name="system" value="metric"> 公制杯</label><label><input type="radio" name="system" value="uk"> 英制杯</label></fieldset>
+</form>
+<section class="chart-wrap">
+<h2>同样的量，三种面粉</h2>
+<div class="chart-scroll"><table class="chart" id="compare"><tbody><tr><th scope="row">中筋</th><td>120 克</td></tr><tr><th scope="row">高筋</th><td>120 克</td></tr><tr><th scope="row">全麦</th><td>113 克</td></tr></tbody></table></div>
+</section>
+<section>
+<h2>来源不一样</h2>
+<p>本页用 120 / 120 / 113。USDA 写成 125 / 137 / 120。1 杯中筋是 4.23 盎司，King Arthur 写成 4 1/4 盎司。</p>
+<p>2 杯中筋在本页是 240 克。若按 USDA 每杯 125 克，则是 250 克。</p>
+</section>
+<section>
+<h2>舀进杯子再刮平</h2>
+<p>King Arthur 的常用做法是用勺子把面粉轻轻舀进杯子，再把多余的刮掉。 <a href="https://www.kingarthurbaking.com/learn/ingredient-weight-chart">King Arthur 食材重量表</a></p>
+</section>
+<section class="chart-wrap">
+<h2>杯转克</h2>
+<div class="chart-scroll"><table class="chart"><thead><tr><th scope="col">杯</th><th scope="col">中筋</th><th scope="col">高筋</th><th scope="col">全麦</th></tr></thead><tbody><tr><th scope="row">1/4</th><td>30</td><td>30</td><td>28.3</td></tr><tr><th scope="row">1/3</th><td>40</td><td>40</td><td>37.7</td></tr><tr><th scope="row">1/2</th><td>60</td><td>60</td><td>56.5</td></tr><tr><th scope="row">2/3</th><td>80</td><td>80</td><td>75.3</td></tr><tr><th scope="row">3/4</th><td>90</td><td>90</td><td>84.8</td></tr><tr><th scope="row">1</th><td>120</td><td>120</td><td>113</td></tr></tbody></table></div>
+</section>
+<section class="chart-wrap">
+<h2>克转杯</h2>
+<div class="chart-scroll"><table class="chart"><thead><tr><th scope="col">克</th><th scope="col">中筋</th><th scope="col">高筋</th><th scope="col">全麦</th><th scope="col">USDA 125 克</th></tr></thead><tbody><tr><th scope="row">100</th><td>0.83</td><td>0.83</td><td>0.88</td><td>0.80</td></tr><tr><th scope="row">200</th><td>1.67</td><td>1.67</td><td>1.77</td><td>1.60</td></tr><tr><th scope="row">250</th><td>2.08</td><td>2.08</td><td>2.21</td><td>2.00</td></tr><tr><th scope="row">500</th><td>4.17</td><td>4.17</td><td>4.42</td><td>4.00</td></tr></tbody></table></div>
+</section>
+<section class="howto"><h2>怎么用</h2><ol><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10h8M8 13h8M8 16h5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>先选中筋、高筋或全麦。本页一开始是 1 杯中筋面粉。</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19h14M7 16l9.5-9.5a1.8 1.8 0 0 1 2.5 2.5L9.5 18.5 6 19.2 7 16z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>输入数量，单位可以是杯、克、盎司或毫升，并选杯转克或克转杯。需要时再选美制杯、公制杯或英制杯。</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12.5l2.5 2.5L16 9.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>看结果，然后复制结果或打印。</span></li></ol></section>
+<section class="example"><h2>例子</h2><table><thead><tr><th>换算前</th><th>换算后</th></tr></thead><tbody><tr><td>1 杯中筋</td><td>120 克</td></tr><tr><td>1/4 杯</td><td>30 克</td></tr><tr><td>250 克中筋</td><td>2.08 杯</td></tr><tr><td>1 杯高筋</td><td>120 克</td></tr><tr><td>1 杯全麦</td><td>113 克</td></tr><tr><td>1 杯中筋，公制杯</td><td>126.80 克</td></tr></tbody></table></section>
+<section class="faq"><h2>常见问题</h2><h3>1 杯面粉是多少克？</h3><p>本页 1 美制杯中筋面粉是 120 克。USDA 是 125 克。</p><h3>为什么各网站数字不一样？</h3><p>填杯的方法和数据来源不同。本页用 King Arthur 的 120 / 120 / 113 克，并把 USDA 的 125 / 137 / 120 写在旁边。</p><h3>杯子要怎么填？</h3><p>用勺子把面粉轻轻舀进杯子，再刮平。这里不写舀满一杯会重多少。</p><h3>250 克是几杯？</h3><p>本页是 2.08 杯，大约 2 杯 + 1 汤匙 + 1 茶匙。若按 USDA 每杯 125 克，则是 2 杯。</p><h3>高筋和全麦呢？</h3><p>高筋 120 克，USDA 137 克。全麦 113 克，USDA 120 克。</p></section>
+<section class="sources-note"><h2>这些数字从哪来</h2><p>杯重来自这个网站已有的换算。中筋和高筋都是每美制杯 120 克，全麦是 113 克，出自 <a href="https://www.kingarthurbaking.com/learn/ingredient-weight-chart">King Arthur 食材重量表</a>。1 杯中筋是 4.23 盎司，King Arthur 写成 4 1/4 盎司。</p><p><a href="https://fdc.nal.usda.gov/">USDA FoodData Central</a> 的杯重是中筋 125 克、高筋 137 克、全麦 120 克。本页仍用 120、120 和 113。</p><p>公制杯和英制杯按 250 毫升和 284.13 毫升，从美制杯的克数换算过来。</p></section>
+<section class="gap"><h2>这里不算哪些</h2><p>这里不算其他面粉，例如低筋、蛋糕粉、黑麦。输入这些词时不会当成中筋。</p><p>不写舀满一杯会重多少克。糖在另一页。这里不算营养。</p></section>
+<script type="module" src="/assets/flour.js"></script>
+<section class="related"><h2>相关计算</h2><ul class="link-list"><li><a href="/zh-cn/bei-zhuan-ke-tang/">糖的杯转克换算器</a></li><li><a href="/zh-cn/tangchi-chachi-zhuan-ke/">汤匙、茶匙转克换算器</a></li><li><a href="/zh-cn/ke-zhuan-bei-huansuanqi/">克转杯换算器</a></li></ul></section>
+</main>
+<footer>
+<nav aria-label="更多页面"><a href="/zh-cn/">面团计算器</a><a href="/zh-cn/suanzhong-shuihe/">酸种水合</a><a href="/zh-cn/pisa-fenlei/">披萨面团</a><a href="/zh-cn/mianbao-baifenbi/">面包面团</a><a href="/zh-cn/suanzhong-bili/">酸种比例</a><a href="/zh-cn/yan-bili/">盐的比例</a><a href="/zh-cn/ke-zhuan-bei-huansuanqi/">克转杯换算</a><a href="mailto:alan.chang198807@gmail.com">意见反馈</a></nav>
+<p>家庭烘焙用的比例。</p>
+<p class="privacy">这个网站使用 Cloudflare 的匿名分析来统计页面浏览量。你在计算器里输入的内容留在浏览器里，不会发送出去。网址里的查询字符串不会被保留。</p>
+</footer>
+</body>
+</html>
