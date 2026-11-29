@@ -324,6 +324,39 @@ function cupsPage() {
   };
 }
 
+function sugarPage() {
+  return {
+    id: "sugar",
+    kind: "sugar",
+    category: "convert",
+    slug: {
+      en: "cups-to-grams-sugar",
+      "zh-cn": "bei-zhuan-ke-tang",
+      "zh-tw": "bei-zhuan-ke-tang",
+    },
+    title: {
+      en: "1 Cup of Sugar in Grams (Granulated, Brown, Powdered)",
+      "zh-cn": "一杯糖多少克？细砂糖、红糖、糖粉杯转克",
+      "zh-tw": "一杯糖幾克？細砂糖、紅糖、糖粉杯轉克",
+    },
+    h1: {
+      en: "Sugar Cups to Grams Converter",
+      "zh-cn": "糖的杯转克换算器",
+      "zh-tw": "糖的杯轉克換算器",
+    },
+    description: {
+      en: "1 US cup of granulated sugar is 200 g. Convert cups, tablespoons and grams for white, brown and powdered sugar.",
+      "zh-cn": "1 美制杯细砂糖是 200 克。换算细砂糖、红糖和糖粉的杯、汤匙和克。",
+      "zh-tw": "1 美制杯細砂糖是 200 克。換算細砂糖、紅糖和糖粉的杯、湯匙和克。",
+    },
+    intro: {
+      en: ["Convert sugar between cups, tablespoons and grams, for granulated, packed brown and unsifted powdered sugar."],
+      "zh-cn": ["把细砂糖、压实红糖和未过筛糖粉，在杯、汤匙和克之间换算。"],
+      "zh-tw": ["把細砂糖、壓實紅糖和未過篩糖粉，在杯、湯匙和克之間換算。"],
+    },
+  };
+}
+
 function feedPage() {
   return {
     id: "feed",
@@ -440,7 +473,7 @@ function assertPages(list) {
         if (!value || !value.trim()) throw new Error(`missing ${field} ${page.id} ${lang}`);
       }
       const paragraphs = page.intro[lang];
-      const minIntro = page.kind === "feed" ? 12 : page.kind === "butter" || page.kind === "spoons" ? 20 : 40;
+      const minIntro = page.kind === "feed" ? 12 : page.kind === "butter" || page.kind === "spoons" || page.kind === "sugar" ? 20 : 40;
       if (!paragraphs?.length || paragraphs.some((p) => p.trim().length < minIntro)) {
         throw new Error(`short intro ${page.id} ${lang}`);
       }
@@ -483,6 +516,7 @@ export const pages = [
   butterPage(),
   spoonsPage(),
   feedPage(),
+  sugarPage(),
 ];
 
 assertPages(pages);
