@@ -124,7 +124,7 @@ test("the scaler page uses the approved titles and keeps the first answer", () =
   assert.match(html.en, /href="\/en\/grams-to-cups-converter\/"/);
   assert.equal((html.en.match(/<tr><th scope="row">/g) || []).length, 7);
   assert.equal(quickLines("en")[0], "A 9-inch round pan scaled to a 13×9 pan is ×1.839 on this page.");
-  assert.equal(quickLines("zh-cn")[0], "9 吋圆模缩放到 13×9 烤模，本页系数是 1.839。");
+  assert.equal(quickLines("zh-cn")[0], "9 英寸圆模缩放到 13×9 烤模，本页系数是 1.839。");
   assert.equal(quickLines("zh-tw")[0], "9 吋圓模縮放到 13×9 烤模，本頁係數是 1.839。");
   for (const sentence of scaleCopy.en.steps) assert.equal(html.en.includes(sentence), true, sentence);
   for (const sentence of scaleCopy["zh-cn"].steps) assert.equal(html["zh-cn"].includes(sentence), true, sentence);
