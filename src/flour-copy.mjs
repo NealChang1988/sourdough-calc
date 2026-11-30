@@ -30,7 +30,7 @@ export function presentFlour(result, lang) {
   const compared = compareFlours(result).map((row) => ({
     id: row.ingredient,
     name: flourName(row.ingredient, lang),
-    value: forward ? `${heroGrams(row)} ${unit}` : `${cupAnswer(row)} ${copy.cup}`,
+    value: forward ? `${heroGrams(row)} ${unit}` : `${cupAnswer(row)} ${lang === "en" && row.cupsExact > 1.005 ? "cups" : copy.cup}`,
     usda: USDA_GRAMS[row.ingredient],
   }));
   return {

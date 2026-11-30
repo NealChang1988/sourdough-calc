@@ -26,7 +26,33 @@ const EIGHTH_STEPS = [0, 1 / 8, 1 / 4, 3 / 8, 1 / 2, 5 / 8, 3 / 4, 7 / 8, 1];
 
 const UNIT_EN =
   /^(kilograms?|kg|grams?|g|millilit(?:re|er)s?|ml|lit(?:re|er)s?|l|pounds?|lbs?|ounces?|oz|tablespoons?|tbsp|teaspoons?|tsp|cups?|sticks?)\b/i;
-const UNIT_ZH = /^(千克|毫升|湯匙|汤匙|茶匙|小匙|杯|克|升)/;
+const ZH_UNITS = [
+  "公克",
+  "公斤",
+  "千克",
+  "毫升",
+  "小包",
+  "大匙",
+  "小匙",
+  "大勺",
+  "小勺",
+  "茶匙",
+  "湯匙",
+  "汤匙",
+  "顆",
+  "颗",
+  "個",
+  "个",
+  "片",
+  "根",
+  "瓣",
+  "匙",
+  "包",
+  "杯",
+  "克",
+  "升",
+];
+const UNIT_ZH = new RegExp(`^(${ZH_UNITS.join("|")})`);
 
 export const SAMPLE = `2 1/4 cups (270 g) all-purpose flour
 1/2 cup (113 g) butter, softened
@@ -114,13 +140,13 @@ export function panFactor(from, to) {
 }
 
 export const PAN_ROWS = [
-  { from: { shape: "round", a: 6, unit: "in" }, to: { shape: "round", a: 8, unit: "in" }, atk: "1.7", label: '6" round → 8" round' },
-  { from: { shape: "round", a: 6, unit: "in" }, to: { shape: "round", a: 9, unit: "in" }, atk: "2.2", label: '6" round → 9" round' },
-  { from: { shape: "round", a: 6, unit: "in" }, to: { shape: "square", a: 8, unit: "in" }, atk: "2.2", label: '6" round → 8" square' },
-  { from: { shape: "round", a: 6, unit: "in" }, to: { shape: "rect", a: 13, b: 9, unit: "in" }, atk: "4.0", label: '6" round → 13×9' },
-  { from: { shape: "round", a: 8, unit: "in" }, to: { shape: "round", a: 9, unit: "in" }, atk: "1.3", label: '8" round → 9" round' },
-  { from: { shape: "round", a: 9, unit: "in" }, to: { shape: "square", a: 8, unit: "in" }, atk: "1.0", label: '9" round → 8" square' },
-  { from: { shape: "round", a: 9, unit: "in" }, to: { shape: "rect", a: 13, b: 9, unit: "in" }, atk: "1.8", label: '9" round → 13×9' },
+  { from: { shape: "round", a: 6, unit: "in" }, to: { shape: "round", a: 8, unit: "in" }, atk: "1.7", label: '6" round → 8" round', "zh-tw": "6 吋圓模 → 8 吋圓模", "zh-cn": "6 吋圆模 → 8 吋圆模" },
+  { from: { shape: "round", a: 6, unit: "in" }, to: { shape: "round", a: 9, unit: "in" }, atk: "2.2", label: '6" round → 9" round', "zh-tw": "6 吋圓模 → 9 吋圓模", "zh-cn": "6 吋圆模 → 9 吋圆模" },
+  { from: { shape: "round", a: 6, unit: "in" }, to: { shape: "square", a: 8, unit: "in" }, atk: "2.2", label: '6" round → 8" square', "zh-tw": "6 吋圓模 → 8 吋方模", "zh-cn": "6 吋圆模 → 8 吋方模" },
+  { from: { shape: "round", a: 6, unit: "in" }, to: { shape: "rect", a: 13, b: 9, unit: "in" }, atk: "4.0", label: '6" round → 13×9', "zh-tw": "6 吋圓模 → 13×9 吋長方模", "zh-cn": "6 吋圆模 → 13×9 吋长方模" },
+  { from: { shape: "round", a: 8, unit: "in" }, to: { shape: "round", a: 9, unit: "in" }, atk: "1.3", label: '8" round → 9" round', "zh-tw": "8 吋圓模 → 9 吋圓模", "zh-cn": "8 吋圆模 → 9 吋圆模" },
+  { from: { shape: "round", a: 9, unit: "in" }, to: { shape: "square", a: 8, unit: "in" }, atk: "1.0", label: '9" round → 8" square', "zh-tw": "9 吋圓模 → 8 吋方模", "zh-cn": "9 吋圆模 → 8 吋方模" },
+  { from: { shape: "round", a: 9, unit: "in" }, to: { shape: "rect", a: 13, b: 9, unit: "in" }, atk: "1.8", label: '9" round → 13×9', "zh-tw": "9 吋圓模 → 13×9 吋長方模", "zh-cn": "9 吋圆模 → 13×9 吋长方模" },
 ];
 
 export function round9to13() {
@@ -235,10 +261,12 @@ function stepLabel(value) {
 function unitKind(token) {
   const word = token.toLowerCase();
   if (word === "cup" || word === "cups" || word === "杯") return "cup";
-  if (word === "tablespoon" || word === "tablespoons" || word === "tbsp" || word === "湯匙" || word === "汤匙") return "tbsp";
-  if (word === "teaspoon" || word === "teaspoons" || word === "tsp" || word === "茶匙" || word === "小匙") return "tsp";
+  if (word === "tablespoon" || word === "tablespoons" || word === "tbsp" || word === "湯匙" || word === "汤匙" || word === "大匙" || word === "大勺") return "tbsp";
+  if (word === "teaspoon" || word === "teaspoons" || word === "tsp" || word === "茶匙" || word === "小匙" || word === "小勺") return "tsp";
   if (word === "stick" || word === "sticks") return "stick";
-  if (word === "g" || word === "gram" || word === "grams" || word === "克" || word === "ml" || word === "毫升") return "mass";
+  if (word === "g" || word === "gram" || word === "grams" || word === "克" || word === "公克" || word === "ml" || word === "毫升") return "mass";
+  if (word === "公斤" || word === "千克") return "decimal";
+  if ("個个顆颗包小包片根瓣匙".includes(word)) return "count";
   return "decimal";
 }
 
@@ -266,6 +294,7 @@ export function formatMeasure(value, token) {
     const text = formatMass(value);
     return { text, numeric: Number(text) };
   }
+  if (kind === "count") return formatDecimal(value);
   return formatDecimal(value);
 }
 
@@ -314,7 +343,7 @@ function readLeading(line) {
   const space = /^\s*/.exec(after)[0];
   const unit = readUnit(after.slice(space.length));
   if (unit) end += space.length + unit.length;
-  return { values, separator, unit: unit ? unit.token : "", end };
+  return { values, separator, unit: unit ? unit.token : "", space: unit ? space : "", end };
 }
 
 function isTemperature(rest) {
@@ -410,24 +439,26 @@ function findQuantity(line) {
     const rest = after.slice(space.length);
     if (isTemperature(rest) || isTime(rest) || isPan(rest)) continue;
     const unit = readUnit(rest);
-    if (unit) return { index, amount, space, unit: unit.token, unitLength: unit.length, count: false };
-    const count = /^(顆|颗)/.exec(rest);
-    if (count) return { index, amount, space, unit: count[1], unitLength: count[0].length, count: true };
+    if (unit) return { index, amount, space, unit: unit.token, unitLength: unit.length };
   }
   return null;
+}
+
+function withCountNote(line, values, text) {
+  const mark = countStatus(line, values);
+  const status = mark.noteKind === "egg" || mark.noteKind === "yolk" || mark.noteKind === "white" ? "scaled" : mark.status;
+  return { status, text, reason: "", note: mark.note, noteKind: mark.noteKind, noteGrams: mark.noteGrams };
 }
 
 function scaleFound(line, found, factor) {
   const before = line.slice(0, found.index);
   const after = line.slice(found.index + found.amount.length + found.space.length + found.unitLength);
-  if (found.count) {
-    const value = found.amount.value * factor;
+  const value = found.amount.value * factor;
+  if (unitKind(found.unit) === "count") {
     const text = `${before}${formatCount(value)}${found.space}${found.unit}${scaleTail(after, factor)}`;
-    const mark = countStatus(line, [value]);
-    const status = mark.noteKind === "egg" || mark.noteKind === "yolk" || mark.noteKind === "white" ? "scaled" : mark.status;
-    return { status, text, reason: "", note: mark.note, noteKind: mark.noteKind, noteGrams: mark.noteGrams };
+    return withCountNote(line, [value], text);
   }
-  const scaled = scaleMeasureToken(found.amount.value * factor, found.unit);
+  const scaled = scaleMeasureToken(value, found.unit);
   const text = `${before}${scaled.text}${found.space}${found.unit}${scaleTail(after, factor)}`;
   return { status: "scaled", text, reason: "", note: "", noteKind: "", noteGrams: "" };
 }
@@ -459,11 +490,12 @@ export function scaleLine(rawLine, factor) {
   if (leading.unit) {
     const parts = scaledValues.map((value) => scaleMeasureToken(value, leading.unit));
     const word = pluralize(leading.unit, Math.max(...parts.map((part) => part.numeric)));
-    head = `${parts.map((part) => part.text).join(leading.separator)} ${word}`;
+    head = `${parts.map((part) => part.text).join(leading.separator)}${leading.space}${word}`;
   } else {
     head = scaledValues.map((value) => formatCount(value)).join(leading.separator);
   }
   const text = `${head}${scaleTail(rest, factor)}`;
+  if (leading.unit && unitKind(leading.unit) === "count") return withCountNote(line, scaledValues, text);
   if (!leading.unit) {
     if (/to taste/i.test(line)) return kept(line, "taste");
     const mark = countStatus(line, scaledValues);

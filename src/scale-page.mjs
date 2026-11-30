@@ -79,7 +79,7 @@ export function renderScaleInner(lang) {
     .join("");
   const lines = opening.lines.map((line) => lineHtml(line, lang)).join("");
   const head = copy.chartHead.map((label) => `<th scope="col">${escapeHtml(label)}</th>`).join("");
-  const rows = panTable()
+  const rows = panTable(lang)
     .map((row) => `<tr><th scope="row">${escapeHtml(row.label)}</th><td>${escapeHtml(row.factor)}</td><td>${escapeHtml(row.atk)}</td></tr>`)
     .join("");
   const vanilla = vanillaRows(lang)

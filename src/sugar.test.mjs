@@ -62,8 +62,8 @@ test("expected sugar conversions match the engine display", () => {
   assert.equal(show("100 g", { direction: "grams" }).hero, "1/2 (0.50) cup");
   assert.equal(show("150 g", { direction: "grams" }).hero, "3/4 (0.75) cup");
   assert.equal(show("200 g", { direction: "grams" }).hero, "1 cup");
-  assert.equal(show("250 g", { direction: "grams" }).hero, "1.25 cup");
-  assert.equal(show("500 g", { direction: "grams" }).hero, "2.50 cup");
+  assert.equal(show("250 g", { direction: "grams" }).hero, "1.25 cups");
+  assert.equal(show("500 g", { direction: "grams" }).hero, "2.50 cups");
   assert.equal(show("50 g", { ingredient: "brown", direction: "grams" }).hero, "0.23 cup");
   assert.equal(show("100 g", { ingredient: "powdered", direction: "grams" }).hero, "0.83 cup");
   assert.equal(show("1 cup", { system: "metric" }).hero, "211.34 g");
