@@ -110,7 +110,9 @@ test("the scaler page uses the approved titles and keeps the first answer", () =
   assert.match(html.en, /×1\.500/);
   assert.match(html.en, /3(?:&nbsp;| )3\/8 cups \(405 g\) all-purpose flour/);
   assert.match(html["zh-tw"], /×1\.500/);
-  assert.match(html["zh-cn"], /3(?:&nbsp;| )3\/8 cups \(405 g\) all-purpose flour/);
+  assert.match(html["zh-cn"], /中筋面粉 3(?:&nbsp;| )3\/8 杯（405 克）/);
+  assert.equal(html["zh-cn"].includes("all-purpose flour"), false);
+  assert.equal(html["zh-tw"].includes("350°F oven"), false);
   assert.match(html.en, /onsubmit="return false"/);
   assert.match(html.en, /What you type stays in this browser and is never sent\./);
   assert.match(html.en, /The two pans must be the same depth\./);

@@ -365,6 +365,30 @@ function detectUnit(text) {
   return null;
 }
 
+export function normalizeNumberText(raw) {
+  let text = toHalfWidth(String(raw ?? "")).replaceAll("\u3000", " ");
+  text = text.replace(/(\d),(?=\d{3}(?:\D|$))/g, "$1");
+  text = text.replace(/(\d),(?=\d{1,2}(?:\D|$))/g, "$1.");
+  return text;
+}
+
+export function readPlainAmount(raw) {
+  const text = normalizeNumberText(raw)
+    .trim()
+    .replace(/\s*(?:grams?|g|克)\s*$/i, "")
+    .trim();
+  if (!text || text.startsWith("-") || !/^\d+(?:\.\d+)?$/.test(text)) return null;
+  const value = Number(text);
+  return Number.isFinite(value) ? value : null;
+}
+
+export function alignAmountToDirection(raw, direction) {
+  let text = String(raw ?? "");
+  if (direction === "grams") text = text.replace(/\bcups?\b/gi, " ").replace(/杯/g, " ");
+  else text = text.replace(/\b(?:grams?|g)\b/gi, " ").replace(/克/g, " ");
+  return text.replace(/\s+/g, " ").trim();
+}
+
 function normalize(raw) {
   let text = toHalfWidth(raw).replace(/\s+/g, " ").trim();
   text = text.replace(/(\d)\s*([½⅓⅔¼¾⅛⅜⅝⅞⅕⅖⅗⅘⅙⅚])/gu, (_, digit, mark) => `${digit} ${UNICODE_FRACTIONS[mark]}`);

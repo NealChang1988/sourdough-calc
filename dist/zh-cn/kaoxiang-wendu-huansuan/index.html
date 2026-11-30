@@ -37,6 +37,8 @@
 <p class="privacy-line">你输入的内容只留在这个浏览器里，不会发送出去。</p>
 <p class="limits">华氏 100 到 600。摄氏 40 到 320。Gas Mark 1/4 到 9。</p>
 <label class="field"><span class="label">温度</span><input name="amount" inputmode="decimal" value="350"></label>
+<div class="units" role="group"><button type="button" class="secondary" data-unit="f" aria-pressed="true">华氏</button><button type="button" class="secondary" data-unit="c" aria-pressed="false">摄氏</button><button type="button" class="secondary" data-unit="gas" aria-pressed="false">Gas Mark</button></div>
+<div class="units ovens" role="group"><button type="button" class="secondary" data-oven="conventional" aria-pressed="true">传统烤箱</button><button type="button" class="secondary" data-oven="fan" aria-pressed="false">风扇烤箱</button></div>
 </form>
 <section class="card result" aria-live="polite">
 <h2>结果</h2>
@@ -55,8 +57,6 @@
 </div>
 <textarea id="recipe-text" hidden readonly></textarea>
 </section>
-<div class="units" role="group"><button type="button" class="secondary" data-unit="f" aria-pressed="true">华氏</button><button type="button" class="secondary" data-unit="c" aria-pressed="false">摄氏</button><button type="button" class="secondary" data-unit="gas" aria-pressed="false">Gas Mark</button></div>
-<div class="units ovens" role="group"><button type="button" class="secondary" data-oven="conventional" aria-pressed="true">传统烤箱</button><button type="button" class="secondary" data-oven="fan" aria-pressed="false">风扇烤箱</button></div>
 <section>
 <h2>为什么 350°F 不是 180°C</h2>
 <p>350°F 精确是 176.7°C。对照表写成 180°C。180°C 精确是 356°F。对照表写成 350°F。</p>
@@ -70,7 +70,7 @@
 <section class="howto"><h2>怎么用</h2><ol><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10h8M8 13h8M8 16h5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>输入温度，单位可以是华氏、摄氏或 Gas Mark。本页一开始是 350°F。</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19h14M7 16l9.5-9.5a1.8 1.8 0 0 1 2.5 2.5L9.5 18.5 6 19.2 7 16z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>如果食谱是给风扇烤箱用的，再选传统烤箱或风扇烤箱。</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12.5l2.5 2.5L16 9.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>看结果，然后复制结果或打印。</span></li></ol></section>
 <section class="example"><h2>例子</h2><div class="chart-scroll"><table><thead><tr><th>换算前</th><th>换算后</th></tr></thead><tbody><tr><td>350°F</td><td>176.7°C（Gas Mark 4，−3.3°C；风扇 156.7°C / 314°F；对照表 180°C）</td></tr><tr><td>180°C</td><td>356°F（对照表 350°F，Gas Mark 4）</td></tr><tr><td>Gas Mark 4</td><td>180°C／对照表 350°F（精确 356°F）</td></tr><tr><td>风扇 160</td><td>传统烤箱 180°C</td></tr><tr><td>500°F 和 90°C</td><td>这个范围没有 Gas Mark</td></tr><tr><td>Gas Mark 3</td><td>160°C／325°F</td></tr></tbody></table></div></section>
 <section class="faq"><h2>常见问题</h2><h3>为什么 350°F 不是 180°C？</h3><p>精确换算是 176.7°C。对照表把它写成 180°C。180°C 精确是 356°F，对照表写成 350°F。</p><h3>风扇烤箱要低多少？</h3><p>低 20°C，也就是 36°F。有的网站写成大约 25°F，本页不用那个数。</p><h3>Gas Mark 3 是多少？</h3><p>160°C，不是 170°C。</p><h3>为什么 500°F 和 90°C 没有 Gas Mark？</h3><p>对照表只覆盖 100°C 到 250°C。</p><h3>这是在校准我家的烤箱吗？</h3><p>不是。这是对照表换算，不是校准。</p></section>
-<section class="sources-note"><h2>这些数字从哪来</h2><p>摄氏和华氏用公式 °C = (°F − 32) × 5/9。</p><p>11 行的摄氏和风扇温度来自 <a href="https://www.bbcgoodfood.com/howto/guide/conversion-guides">BBC Good Food 换算指南</a>。Gas Mark 1/2 到 9 的华氏列来自 Which? 和 Hoover 的对照（250°F 到 475°F）。这两处华氏是从检索摘要核对的，不是全文，而且都没有 Gas Mark 1/4 的华氏，所以本页只给出精确的 230°F。</p><p>Tallyloft 把 Gas Mark 3 写成 170°C，也有人把风扇差写成大约 25°F。本页不用这两个数，因为它们和 BBC、Which?、Hoover 不一致。最近的 Gas Mark 如果距离相同，取较高的一档；四舍五入到 5 是本页的刻度显示。</p></section>
+<section class="sources-note"><h2>这些数字从哪来</h2><p>摄氏和华氏用公式 °C = (°F − 32) × 5/9。</p><p>11 行的摄氏和风扇温度来自 <a href="https://www.bbcgoodfood.com/howto/guide/conversion-guides">BBC Good Food 换算指南</a>。Gas Mark 1/2 到 9 的华氏列来自 Which? 和 Hoover 的对照（250°F 到 475°F）。都没有 Gas Mark 1/4 的华氏，所以本页只给出精确的 230°F。</p><p>Tallyloft 把 Gas Mark 3 写成 170°C，也有人把风扇差写成大约 25°F。本页不用这两个数，因为它们和 BBC、Which?、Hoover 不一致。最近的 Gas Mark 如果距离相同，取较高的一档；四舍五入到 5 是本页的刻度显示。</p></section>
 <section class="gap"><h2>这里不算哪些</h2><p>这里不算真实烤箱和刻度差了多少，也不给一个校准数字。这是对照表换算，不是校准。</p><p>不算空气炸锅或烧烤模式，也不改烹饪时间。</p></section>
 <script type="module" src="/assets/oven.js"></script>
 <section class="related"><h2>相关计算</h2><ul class="link-list"><li><a href="/zh-cn/pisa-fenlei/">披萨面团计算器</a></li><li><a href="/zh-cn/mianbao-baifenbi/">面包烘焙百分比</a></li><li><a href="/zh-cn/shipu-suofang/">食谱份量缩放器</a></li></ul></section>

@@ -24,13 +24,60 @@ const CUP_STEPS = [0, 1 / 8, 1 / 4, 1 / 3, 3 / 8, 1 / 2, 5 / 8, 2 / 3, 3 / 4, 7 
 const QUARTER_STEPS = [0, 1 / 4, 1 / 2, 3 / 4, 1];
 const EIGHTH_STEPS = [0, 1 / 8, 1 / 4, 3 / 8, 1 / 2, 5 / 8, 3 / 4, 7 / 8, 1];
 
-const UNIT_RE =
-  /^(kilograms?|kg|grams?|g|millilit(?:re|er)s?|ml|lit(?:re|er)s?|l|pounds?|lbs?|ounces?|oz|tablespoons?|tbsp|teaspoons?|tsp|cups?|sticks?|克|毫升|千克|升)\b/i;
+const UNIT_EN =
+  /^(kilograms?|kg|grams?|g|millilit(?:re|er)s?|ml|lit(?:re|er)s?|l|pounds?|lbs?|ounces?|oz|tablespoons?|tbsp|teaspoons?|tsp|cups?|sticks?)\b/i;
+const UNIT_ZH = /^(千克|毫升|湯匙|汤匙|茶匙|小匙|杯|克|升)/;
 
 export const SAMPLE = `2 1/4 cups (270 g) all-purpose flour
 1/2 cup (113 g) butter, softened
 2 large eggs
 350°F oven`;
+
+export const SAMPLE_ZH_TW = `中筋麵粉 2 1/4 杯（270 克）
+軟化奶油 1/2 杯（113 克）
+雞蛋 2 顆
+烤箱 350°F`;
+
+export const SAMPLE_ZH_CN = `中筋面粉 2 1/4 杯（270 克）
+软化黄油 1/2 杯（113 克）
+鸡蛋 2 颗
+烤箱 350°F`;
+
+export const VANILLA_ZH_TW = `中筋麵粉 2 1/4 杯（270 克）
+細砂糖 1 1/2 杯（300 克）
+軟化奶油 1/2 杯（113 克）
+雞蛋 2 顆
+泡打粉 1 茶匙
+鹽 1/4 茶匙
+牛奶 1 杯（227 克）
+香草精 1 湯匙
+肉豆蔻少許
+烤箱 350°F
+1. 用 9 吋圓模烤 30 分鐘。`;
+
+export const VANILLA_ZH_CN = `中筋面粉 2 1/4 杯（270 克）
+细砂糖 1 1/2 杯（300 克）
+软化黄油 1/2 杯（113 克）
+鸡蛋 2 颗
+泡打粉 1 茶匙
+盐 1/4 茶匙
+牛奶 1 杯（227 克）
+香草精 1 汤匙
+肉豆蔻少许
+烤箱 350°F
+1. 用 9 吋圆模烤 30 分钟。`;
+
+export function sampleFor(lang) {
+  if (lang === "zh-tw") return SAMPLE_ZH_TW;
+  if (lang === "zh-cn") return SAMPLE_ZH_CN;
+  return SAMPLE;
+}
+
+export function vanillaFor(lang) {
+  if (lang === "zh-tw") return VANILLA_ZH_TW;
+  if (lang === "zh-cn") return VANILLA_ZH_CN;
+  return VANILLA;
+}
 
 export const VANILLA = `2 cups (240 g) all-purpose flour
 1 1/2 cups (300 g) sugar
@@ -118,7 +165,7 @@ function readAmount(text) {
 }
 
 function readUnit(text) {
-  const match = UNIT_RE.exec(text);
+  const match = UNIT_EN.exec(text) || UNIT_ZH.exec(text);
   if (!match) return null;
   return { token: match[0], length: match[0].length };
 }
@@ -187,9 +234,9 @@ function stepLabel(value) {
 
 function unitKind(token) {
   const word = token.toLowerCase();
-  if (word === "cup" || word === "cups") return "cup";
-  if (word === "tablespoon" || word === "tablespoons" || word === "tbsp") return "tbsp";
-  if (word === "teaspoon" || word === "teaspoons" || word === "tsp") return "tsp";
+  if (word === "cup" || word === "cups" || word === "杯") return "cup";
+  if (word === "tablespoon" || word === "tablespoons" || word === "tbsp" || word === "湯匙" || word === "汤匙") return "tbsp";
+  if (word === "teaspoon" || word === "teaspoons" || word === "tsp" || word === "茶匙" || word === "小匙") return "tsp";
   if (word === "stick" || word === "sticks") return "stick";
   if (word === "g" || word === "gram" || word === "grams" || word === "克" || word === "ml" || word === "毫升") return "mass";
   return "decimal";
@@ -308,8 +355,9 @@ function scaleTail(tail, factor) {
         }
       }
     }
-    if (tail[index] === "(") {
-      const close = tail.indexOf(")", index + 1);
+    if (tail[index] === "(" || tail[index] === "（") {
+      const endMark = tail[index] === "（" ? "）" : ")";
+      const close = tail.indexOf(endMark, index + 1);
       if (close !== -1) {
         const inner = tail.slice(index + 1, close);
         const trimmed = inner.trim();
@@ -321,7 +369,7 @@ function scaleTail(tail, factor) {
           if (unit && after.slice(space.length + unit.length).trim() === "") {
             const scaled = scaleMeasureToken(amount.value * factor, unit.token);
             const gap = space ? " " : "";
-            out += `(${scaled.text}${gap}${scaled.word})`;
+            out += `${tail[index]}${scaled.text}${gap}${scaled.word}${endMark}`;
             index = close + 1;
             continue;
           }
@@ -344,22 +392,64 @@ function eggNote(count, gramsEach, kind) {
 function countStatus(line, values) {
   if (values.every((value) => isWholeCount(value))) return { status: "scaled", note: "", noteKind: "", noteGrams: "" };
   const count = values[values.length - 1];
-  if (/\byolks?\b/i.test(line)) return { status: "check", note: eggNote(count, 14, "yolk"), noteKind: "yolk", noteGrams: formatMass(count * 14) };
-  if (/\bwhites?\b/i.test(line)) return { status: "check", note: eggNote(count, 35, "white"), noteKind: "white", noteGrams: formatMass(count * 35) };
-  if (/\beggs?\b/i.test(line)) return { status: "check", note: eggNote(count, 50, "egg"), noteKind: "egg", noteGrams: formatMass(count * 50) };
+  if (/\byolks?\b|蛋黃|蛋黄/i.test(line)) return { status: "check", note: eggNote(count, 14, "yolk"), noteKind: "yolk", noteGrams: formatMass(count * 14) };
+  if (/\bwhites?\b|蛋白/i.test(line)) return { status: "check", note: eggNote(count, 35, "white"), noteKind: "white", noteGrams: formatMass(count * 35) };
+  if (/\beggs?\b|雞蛋|鸡蛋/i.test(line)) return { status: "check", note: eggNote(count, 50, "egg"), noteKind: "egg", noteGrams: formatMass(count * 50) };
   return { status: "check", note: "not a whole number — check the recipe", noteKind: "count", noteGrams: "" };
+}
+
+function findQuantity(line) {
+  for (let index = 0; index < line.length; index += 1) {
+    const ch = line[index];
+    if (!/[\d½⅓⅔¼¾⅛⅜⅝⅞]/.test(ch)) continue;
+    if (index > 0 && /\d/.test(line[index - 1])) continue;
+    const amount = readAmount(line.slice(index));
+    if (!amount) continue;
+    const after = line.slice(index + amount.length);
+    const space = /^\s*/.exec(after)[0];
+    const rest = after.slice(space.length);
+    if (isTemperature(rest) || isTime(rest) || isPan(rest)) continue;
+    const unit = readUnit(rest);
+    if (unit) return { index, amount, space, unit: unit.token, unitLength: unit.length, count: false };
+    const count = /^(顆|颗)/.exec(rest);
+    if (count) return { index, amount, space, unit: count[1], unitLength: count[0].length, count: true };
+  }
+  return null;
+}
+
+function scaleFound(line, found, factor) {
+  const before = line.slice(0, found.index);
+  const after = line.slice(found.index + found.amount.length + found.space.length + found.unitLength);
+  if (found.count) {
+    const value = found.amount.value * factor;
+    const text = `${before}${formatCount(value)}${found.space}${found.unit}${scaleTail(after, factor)}`;
+    const mark = countStatus(line, [value]);
+    const status = mark.noteKind === "egg" || mark.noteKind === "yolk" || mark.noteKind === "white" ? "scaled" : mark.status;
+    return { status, text, reason: "", note: mark.note, noteKind: mark.noteKind, noteGrams: mark.noteGrams };
+  }
+  const scaled = scaleMeasureToken(found.amount.value * factor, found.unit);
+  const text = `${before}${scaled.text}${found.space}${found.unit}${scaleTail(after, factor)}`;
+  return { status: "scaled", text, reason: "", note: "", noteKind: "", noteGrams: "" };
+}
+
+function hasPinch(line) {
+  return /\bpinch\b/i.test(line) || /少許|少许/.test(line);
 }
 
 export function scaleLine(rawLine, factor) {
   const line = normalize(rawLine).trim();
   if (!line) return blankLine();
-  if (/^\s*pinch\b/i.test(line)) return kept(line, "pinch");
   if (/^\d+\.\s+\S/.test(line) && !/^\d+\.\d/.test(line)) return kept(line, "step");
   const leading = readLeading(line);
   if (!leading) {
+    const found = findQuantity(line);
+    if (found) return scaleFound(line, found, factor);
+    if (hasPinch(line)) return kept(line, "pinch");
+    if (/\d/.test(line) && /°\s*[fc]|℉|℃/i.test(line)) return kept(line, "temperature");
     if (/to taste/i.test(line)) return kept(line, "taste");
     return kept(line, "quantity");
   }
+  if (hasPinch(line) && !leading.unit && !findQuantity(line.slice(leading.end))) return kept(line, "pinch");
   const rest = line.slice(leading.end);
   if (isTemperature(rest)) return kept(line, "temperature");
   if (isTime(rest)) return kept(line, "time");

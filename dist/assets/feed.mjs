@@ -1,4 +1,4 @@
-import { roundTo } from "./cups.mjs";
+import { readPlainAmount, roundTo } from "./cups.mjs";
 
 export const MIN_TOTAL = 10;
 export const MAX_TOTAL = 5000;
@@ -25,15 +25,24 @@ export function ratioLabel(part) {
 }
 
 function readAmount(raw, { allowZero = false } = {}) {
-  if (raw == null || String(raw).trim() === "") return { ok: false, reason: "format" };
-  const text = String(raw).trim().replace(/,/g, "");
-  if (/^-/.test(text)) return { ok: false, reason: "format" };
-  if (!/^\d+(\.\d+)?$/.test(text)) return { ok: false, reason: "format" };
-  const value = Number(text);
-  if (!Number.isFinite(value)) return { ok: false, reason: "format" };
+  const value = readPlainAmount(raw);
+  if (value == null) return { ok: false, reason: "format" };
   if (value === 0 && !allowZero) return { ok: false, reason: "format" };
   if (value < 0) return { ok: false, reason: "format" };
   return { ok: true, value };
+}
+
+export function ripeKind(n) {
+  if (Math.abs(n - 1) < 1e-6) return "range";
+  if (Math.abs(n - 2) < 1e-6) return "about";
+  if (Math.abs(n - 4) < 1e-6) return "about";
+  return "none";
+}
+
+function aboutHours(n) {
+  if (Math.abs(n - 2) < 1e-6) return 8;
+  if (Math.abs(n - 4) < 1e-6) return 12;
+  return null;
 }
 
 export function readRatio(raw) {
@@ -66,23 +75,32 @@ export function clockParts(totalMinutes) {
 
 function timeBlock(n, fedAt) {
   const start = parseClock(fedAt);
-  if (start == null) {
+  const kind = ripeKind(n);
+  const hours = aboutHours(n);
+  const base = {
+    timeOk: start != null || fedAt == null || String(fedAt).trim() === "",
+    start,
+    kind,
+    aboutHours: hours,
+    higher: false,
+    window: null,
+    about: null,
+    experiment: null,
+  };
+  if (start == null) return base;
+  if (kind === "range") {
     return {
-      timeOk: fedAt == null || String(fedAt).trim() === "",
-      start: null,
-      higher: false,
-      window: null,
-      experiment: null,
+      ...base,
+      window: {
+        start: clockParts(start + WINDOW_HOURS[0] * 60),
+        end: clockParts(start + WINDOW_HOURS[1] * 60),
+      },
     };
   }
-  if (!(n < 5)) return { timeOk: true, start, higher: true, window: null, experiment: null };
-  const window = {
-    start: clockParts(start + WINDOW_HOURS[0] * 60),
-    end: clockParts(start + WINDOW_HOURS[1] * 60),
-  };
-  const hours = KA_HOURS[n];
-  const experiment = hours ? { hours, ...clockParts(start + hours * 60) } : null;
-  return { timeOk: true, start, higher: false, window, experiment };
+  if (kind === "about") {
+    return { ...base, about: { hours, ...clockParts(start + hours * 60) } };
+  }
+  return base;
 }
 
 function pack(parts, target, n, fedAt) {
@@ -148,19 +166,6 @@ export function feedRecipe(recipeRaw, keepRaw, extraRaw, fedAt) {
   const result = pack({ starter: keep.value, flour, water: flour }, target, part, fedAt);
   result.n = part;
   result.ratio = ratioLabel(part);
-  if (!(part < 5)) {
-    result.higher = true;
-    result.window = null;
-    result.experiment = null;
-  } else if (result.start != null) {
-    result.higher = false;
-    result.window = {
-      start: clockParts(result.start + WINDOW_HOURS[0] * 60),
-      end: clockParts(result.start + WINDOW_HOURS[1] * 60),
-    };
-    const hours = KA_HOURS[part];
-    result.experiment = hours ? { hours, ...clockParts(result.start + hours * 60) } : null;
-  }
   return result;
 }
 

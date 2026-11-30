@@ -1,6 +1,6 @@
 import { toHalfWidth } from "./formula.mjs";
-import { noteText, reasonText, scaleCopy, statusText } from "./scale-copy.mjs";
-import { SAMPLE, checkMultiplier, checkPan, checkServings, formatFactor, panFactor, scaleRecipe } from "./scale.mjs";
+import { noteText, reasonText, sampleFor, scaleCopy, statusText } from "./scale-copy.mjs";
+import { checkMultiplier, checkPan, checkServings, formatFactor, panFactor, scaleRecipe } from "./scale.mjs";
 
 const lang =
   document.documentElement.lang === "zh-CN" ? "zh-cn" : document.documentElement.lang === "zh-TW" ? "zh-tw" : "en";
@@ -170,7 +170,7 @@ document.querySelector("#reset").addEventListener("click", () => {
   multiplier.value = copy.openingMultiplier;
   original.value = copy.openingOriginal;
   needed.value = copy.openingNeeded;
-  recipe.value = SAMPLE;
+  recipe.value = sampleFor(lang);
   form.querySelector("[name=from-a]").value = copy.openingFrom.a;
   form.querySelector("[name=from-b]").value = copy.openingFrom.b;
   form.querySelector("[name=to-a]").value = copy.openingTo.a;

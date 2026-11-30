@@ -2,7 +2,6 @@ import { STEP_ICONS } from "./cups-page.mjs";
 import {
   ATK_URL,
   KING_ARTHUR_URL,
-  SAMPLE,
   exampleRows,
   faqEntries,
   gapParagraphs,
@@ -10,6 +9,7 @@ import {
   panTable,
   quickLines,
   reasonText,
+  sampleFor,
   scaleCopy,
   sourceParagraphs,
   statusText,
@@ -48,7 +48,8 @@ function lineHtml(line, lang) {
 export function renderScaleInner(lang) {
   const copy = scaleCopy[lang];
   const factor = formatFactor(1.5);
-  const opening = scaleRecipe(SAMPLE, 1.5);
+  const sample = sampleFor(lang);
+  const opening = scaleRecipe(sample, 1.5);
   const modes = ["multiplier", "servings", "pan"]
     .map((id, index) => {
       const label = copy[id === "multiplier" ? "multiplier" : id === "servings" ? "servings" : "pan"];
@@ -81,7 +82,7 @@ export function renderScaleInner(lang) {
   const rows = panTable()
     .map((row) => `<tr><th scope="row">${escapeHtml(row.label)}</th><td>${escapeHtml(row.factor)}</td><td>${escapeHtml(row.atk)}</td></tr>`)
     .join("");
-  const vanilla = vanillaRows()
+  const vanilla = vanillaRows(lang)
     .map((line) => `<li>${displayText(line.text)}${line.note ? ` <span class="note">${escapeHtml(noteText(line, lang))}</span>` : ""}</li>`)
     .join("");
   const steps = copy.steps
@@ -138,7 +139,7 @@ export function renderScaleInner(lang) {
 <textarea id="recipe-text" hidden readonly></textarea>
 </section>
 <form id="scale-recipe" autocomplete="off" onsubmit="return false">
-<label class="field"><span class="label">${escapeHtml(copy.recipe)}</span><textarea name="recipe" rows="4">${escapeHtml(SAMPLE)}</textarea></label>
+<label class="field"><span class="label">${escapeHtml(copy.recipe)}</span><textarea name="recipe" rows="4">${escapeHtml(sample)}</textarea></label>
 <p class="limits">${escapeHtml(copy.depth)}</p>
 <p class="limits">${escapeHtml(copy.bake)}</p>
 <p class="limits">${escapeHtml(copy.yeast)}</p>

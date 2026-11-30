@@ -4,6 +4,8 @@ import {
   SAMPLE,
   VANILLA,
   formatFactor,
+  sampleFor,
+  vanillaFor,
   panFactor,
   round6to13,
   round9to13,
@@ -11,7 +13,7 @@ import {
   scaleRecipe,
 } from "./scale.mjs";
 
-export { KING_ARTHUR_URL, SAMPLE, VANILLA };
+export { KING_ARTHUR_URL, SAMPLE, VANILLA, sampleFor, vanillaFor };
 export const ATK_URL = "https://www.americastestkitchen.com/articles/8002-cake-pan-sizes";
 
 const REASONS = {
@@ -109,7 +111,15 @@ export function quickLines(lang) {
 }
 
 export function exampleRows(lang) {
-  const sample = scaleRecipe(SAMPLE, 1.5).lines;
+  const sampleText = sampleFor(lang);
+  const sample = scaleRecipe(sampleText, 1.5).lines;
+  if (lang !== "en") {
+    const rows = sampleText.split("\n").map((line, index) => [line, sample[index].text]);
+    const eggRaw = lang === "zh-tw" ? "雞蛋 2 顆" : "鸡蛋 2 颗";
+    const eggs = scaleLine(eggRaw, 0.75);
+    const pan = lang === "zh-tw" ? "9 吋圓模 → 13×9" : "9 吋圆模 → 13×9";
+    return [...rows, [pan, `×${formatFactor(round9to13())}`], [`${eggRaw} ×0.75`, `${eggs.text} ${noteText(eggs, lang)}`]];
+  }
   const butter = scaleLine("1/2 cup (113 g) butter, softened", 2);
   const can = scaleLine("1 (14-ounce) can tomatoes", 2);
   const eggs = scaleLine("2 large eggs", 0.75);
@@ -141,8 +151,8 @@ export function exampleRows(lang) {
   ];
 }
 
-export function vanillaRows() {
-  return scaleRecipe(VANILLA, round9to13()).lines;
+export function vanillaRows(lang = "en") {
+  return scaleRecipe(vanillaFor(lang), round9to13()).lines;
 }
 
 export function panTable() {

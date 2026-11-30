@@ -70,6 +70,8 @@ export function renderOvenInner(lang) {
 <p class="privacy-line">${escapeHtml(copy.privacy)}</p>
 <p class="limits">${escapeHtml(copy.limits)}</p>
 <label class="field"><span class="label">${escapeHtml(copy.amount)}</span><input name="amount" inputmode="decimal" value="${escapeHtml(copy.opening)}"></label>
+<div class="units" role="group">${units}</div>
+<div class="units ovens" role="group">${ovens}</div>
 </form>
 <section class="card result" aria-live="polite">
 <h2>${escapeHtml(copy.result)}</h2>
@@ -88,8 +90,6 @@ export function renderOvenInner(lang) {
 </div>
 <textarea id="recipe-text" hidden readonly></textarea>
 </section>
-<div class="units" role="group">${units}</div>
-<div class="units ovens" role="group">${ovens}</div>
 <section>
 <h2>${escapeHtml(copy.whyTitle)}</h2>
 <p>${escapeHtml(copy.why)}</p>

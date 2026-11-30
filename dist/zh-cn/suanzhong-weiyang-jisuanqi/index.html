@@ -32,16 +32,16 @@
 <nav class="crumb" aria-label="当前位置"><a href="/zh-cn/">面团计算器</a></nav>
 <h1>酸种喂养计算器</h1>
 <p>算出喂养酸种时要加多少面粉和水。</p>
-<div class="quick-answer"><p>1:n:n 是按重量计的酵种、面粉和水，按 100% 水合（面粉与水等重）。</p><p class="quick-row">180 克、1:1:1：酵种 60 克 + 面粉 60 克 + 水 60 克</p><p class="quick-row">180 克、1:2:2：36 + 72 + 72</p><p class="quick-row">180 克、1:4:4：20 + 80 + 80</p></div>
+<div class="quick-answer"><p>1:n:n 是按重量计的酸种、面粉和水，按 100% 水合（面粉与水等重）。</p><p class="quick-row">180 克、1:1:1：酸种 60 克 + 面粉 60 克 + 水 60 克</p><p class="quick-row">180 克、1:2:2：36 + 72 + 72</p><p class="quick-row">180 克、1:4:4：20 + 80 + 80</p></div>
 <form id="feed-calc" class="cups-tool feed-tool" autocomplete="off" data-mode="target" data-n="1" onsubmit="return false">
 <p class="privacy-line">你输入的内容只留在这个浏览器里，不会发送出去。</p>
-<p class="limits">总量 10 到 5,000 克。酵种至少 1 克，且小于总量。比例 1:n:n，n 为 1 到 20。</p>
-<div class="units modes" role="group"><button type="button" class="secondary" data-mode="target" aria-pressed="true">目标总量</button><button type="button" class="secondary" data-mode="hand" aria-pressed="false">现有酵种</button><button type="button" class="secondary" data-mode="recipe" aria-pressed="false">食谱加留种</button></div>
+<p class="limits">总量 10 到 5,000 克。酸种至少 1 克，且小于总量。比例 1:n:n，n 为 1 到 20。</p>
+<div class="units modes" role="group"><button type="button" class="secondary" data-mode="target" aria-pressed="true">目标总量</button><button type="button" class="secondary" data-mode="hand" aria-pressed="false">现有酸种</button><button type="button" class="secondary" data-mode="recipe" aria-pressed="false">食谱加留种</button></div>
 <div data-panel="target">
 <label class="field"><span class="label">总量</span><input name="target" inputmode="decimal" value="180"></label>
 </div>
 <div data-panel="hand" hidden>
-<label class="field"><span class="label">酵种</span><input name="starter" inputmode="decimal" value="50"></label>
+<label class="field"><span class="label">酸种</span><input name="starter" inputmode="decimal" value="50"></label>
 </div>
 <div data-panel="recipe" hidden>
 <label class="field"><span class="label">食谱需要</span><input name="recipe" inputmode="decimal" value="227"></label>
@@ -59,7 +59,7 @@
 <p class="assume">这里按 100% 水合的酸种计算，面粉和水的重量相等。</p>
 <span id="form-error" class="error" role="alert" hidden></span>
 <p class="hero" id="out-main"><span class="nowrap">60 克</span> + <span class="nowrap">60 克</span> + <span class="nowrap">60 克</span></p>
-<p class="roles">酵种 · 面粉 · 水</p>
+<p class="roles">酸种 · 面粉 · 水</p>
 <p id="out-total">合计 180 克</p>
 <p id="out-diff" hidden></p>
 <p id="out-ratio">比例 1:1:1</p>
@@ -75,7 +75,7 @@
 </section>
 <section>
 <h2>1:5:5 是什么意思</h2>
-<p>1:5:5 = 1 份酵种、5 份面粉、5 份水，按重量。</p>
+<p>1:5:5 = 1 份酸种、5 份面粉、5 份水，按重量。</p>
 </section>
 <section>
 <h2>为什么不用杯量</h2>
@@ -87,12 +87,12 @@
 </section>
 <section class="chart-wrap">
 <h2>算例</h2>
-<div class="chart-scroll"><table class="chart"><thead><tr><th scope="col">喂法</th><th scope="col">酵种</th><th scope="col">面粉</th><th scope="col">水</th><th scope="col">合计</th></tr></thead><tbody><tr><th scope="row">180 克 1:1:1</th><td>60</td><td>60</td><td>60</td><td>180</td></tr><tr><th scope="row">180 克 1:2:2</th><td>36</td><td>72</td><td>72</td><td>180</td></tr><tr><th scope="row">180 克 1:4:4</th><td>20</td><td>80</td><td>80</td><td>180</td></tr><tr><th scope="row">300 克 1:5:5</th><td>27</td><td>136</td><td>136</td><td>299 (−1 克)</td></tr></tbody></table></div>
+<div class="chart-scroll"><table class="chart"><thead><tr><th scope="col">喂法</th><th scope="col">酸种</th><th scope="col">面粉</th><th scope="col">水</th><th scope="col">合计</th></tr></thead><tbody><tr><th scope="row">180 克 1:1:1</th><td>60</td><td>60</td><td>60</td><td>180</td></tr><tr><th scope="row">180 克 1:2:2</th><td>36</td><td>72</td><td>72</td><td>180</td></tr><tr><th scope="row">180 克 1:4:4</th><td>20</td><td>80</td><td>80</td><td>180</td></tr><tr><th scope="row">300 克 1:5:5</th><td>27</td><td>136</td><td>136</td><td>299 (−1 克)</td></tr></tbody></table></div>
 </section>
-<section class="howto"><h2>怎么用</h2><ol><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10h8M8 13h8M8 16h5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>先选目标总量、现有酵种或食谱加留种，再输入克数。本页一开始是 180 克、1:1:1。</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19h14M7 16l9.5-9.5a1.8 1.8 0 0 1 2.5 2.5L9.5 18.5 6 19.2 7 16z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>选比例：1:1:1、1:2:2、1:4:4、1:5:5 或自订；若用食谱加留种，就输入食谱需要、留种和额外损耗。</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12.5l2.5 2.5L16 9.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>看结果，需要时钟时间再设喂的时间，然后复制结果或打印。</span></li></ol></section>
-<section class="example"><h2>例子</h2><table><thead><tr><th>换算前</th><th>换算后</th></tr></thead><tbody><tr><td>180 克、1:1:1</td><td>60 克 + 60 克 + 60 克</td></tr><tr><td>20 克酵种、1:5:5</td><td>100 克面粉 + 100 克水（合计 220 克）</td></tr><tr><td>食谱 227 克 + 留种 50 克 + 损耗 23 克</td><td>50 克 + 125 克 + 125 克</td></tr><tr><td>08:00</td><td>成熟 14:00–16:00</td></tr></tbody></table></section>
-<section class="faq"><h2>常见问题</h2><h3>1:5:5 是什么意思？</h3><p>1 份酵种、5 份面粉、5 份水，都按重量。</p><h3>为什么不用杯量？</h3><p>1 杯面粉是 120 克，1 杯水大约 226 克，不能当成 1:1。请用秤。</p><h3>什么时候能用？</h3><p>喂养后大约 6–8 小时可以用。King Arthur 在大约 78°F / 25.6°C 测过 1:1:1 ≈ 4 小时, 1:2:2 ≈ 8 小时, 1:4:4 ≈ 12 小时，每个酸种都不一样。1:5:5 和更高的比例，King Arthur 没有给出小时数。</p><h3>食谱只要一点点，怎么喂？</h3><p>用食谱加留种。King Arthur 的例子是 227 + 50 + 23 = 300 克，结果是 50 + 125 + 125。</p><h3>隔多久喂一次？</h3><p>室温大约每 24 小时一次，或一天两次、大约隔 12 小时。冷藏大约每周一次，喂完后在室温放大约 1–2 小时再放回。</p></section>
-<section class="sources-note"><h2>这些数字从哪来</h2><p>目标总量 T、比例 1:n:n 时，酵种是 T ÷ (1 + 2n)，面粉和水各是 n 倍酵种。现有酵种 S 时，面粉和水各是 n × S。食谱加留种时，总量是食谱需要 + 留种 + 额外损耗，酵种固定为留种，面粉和水平分剩下的重量。克数都四舍五入到整克。</p><p>King Arthur <a href="https://www.kingarthurbaking.com/blog/2025/03/13/sourdough-feeding-ratios">2025-03-13</a> 的喂养比例文章给出 180 克在 1:1:1、1:2:2、1:4:4 的分法（这里是 60 / 60 / 60 这一行），以及 4、8、12 小时的测试。</p><p>King Arthur 的<a href="https://www.kingarthurbaking.com/recipes/feeding-and-maintaining-your-sourdough-starter-recipe">喂养与维持食谱</a>给出 50 + 50 + 50、大约 6–8 小时的成熟范围，以及大约 24 小时、每周、喂后大约 1–2 小时的节奏。<a href="https://www.kingarthurbaking.com/blog/2025/08/27/sourdough-starter-feeding-schedule">2025-08-27</a> 的时间表文章把 227 + 50 再加损耗收成 300 克，也就是 50 + 125 + 125。</p><p>1:5:5 和更高的比例，King Arthur 没有给出小时数。<a href="https://www.kingarthurbaking.com/blog/2026/05/20/sourdough-starter-feeding-schedule">2026-05-20</a> 的时间表文章把放回冰箱前写成 “a few hours”，所以本页采用食谱页的大约 1–2 小时。</p></section>
+<section class="howto"><h2>怎么用</h2><ol><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10h8M8 13h8M8 16h5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>先选目标总量、现有酸种或食谱加留种，再输入克数。本页一开始是 180 克、1:1:1。</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19h14M7 16l9.5-9.5a1.8 1.8 0 0 1 2.5 2.5L9.5 18.5 6 19.2 7 16z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>选比例：1:1:1、1:2:2、1:4:4、1:5:5 或自订；若用食谱加留种，就输入食谱需要、留种和额外损耗。</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12.5l2.5 2.5L16 9.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>看结果，需要时钟时间再设喂的时间，然后复制结果或打印。</span></li></ol></section>
+<section class="example"><h2>例子</h2><table><thead><tr><th>换算前</th><th>换算后</th></tr></thead><tbody><tr><td>180 克、1:1:1</td><td>60 克 + 60 克 + 60 克</td></tr><tr><td>20 克酸种、1:5:5</td><td>100 克面粉 + 100 克水（合计 220 克）</td></tr><tr><td>食谱 227 克 + 留种 50 克 + 损耗 23 克</td><td>50 克 + 125 克 + 125 克</td></tr><tr><td>08:00</td><td>成熟 14:00–16:00</td></tr></tbody></table></section>
+<section class="faq"><h2>常见问题</h2><h3>1:5:5 是什么意思？</h3><p>1 份酸种、5 份面粉、5 份水，都按重量。</p><h3>为什么不用杯量？</h3><p>1 杯面粉是 120 克，1 杯水大约 226 克，不能当成 1:1。请用秤。</p><h3>什么时候能用？</h3><p>1:1:1 大约 6–8 小时。1:2:2 大约 8 小时，1:4:4 大约 12 小时（King Arthur）。1:3:3、1:2.5:2.5 和 1:5:5 没有小时数，请看酸种本身。King Arthur 测过 4、8、12 小时，那不是本页给 1:1:1 的成熟时间。</p><h3>食谱只要一点点，怎么喂？</h3><p>用食谱加留种。King Arthur 的例子是 227 + 50 + 23 = 300 克，结果是 50 + 125 + 125。</p><h3>隔多久喂一次？</h3><p>室温大约每 24 小时一次，或一天两次、大约隔 12 小时。冷藏大约每周一次，喂完后在室温放大约 1–2 小时再放回。</p></section>
+<section class="sources-note"><h2>这些数字从哪来</h2><p>目标总量 T、比例 1:n:n 时，酸种是 T ÷ (1 + 2n)，面粉和水各是 n 倍酸种。现有酸种 S 时，面粉和水各是 n × S。食谱加留种时，总量是食谱需要 + 留种 + 额外损耗，酸种固定为留种，面粉和水平分剩下的重量。克数都四舍五入到整克。</p><p>King Arthur <a href="https://www.kingarthurbaking.com/blog/2025/03/13/sourdough-feeding-ratios">2025-03-13</a> 的喂养比例文章给出 180 克在 1:1:1、1:2:2、1:4:4 的分法（这里是 60 / 60 / 60 这一行），以及 4、8、12 小时的测试。</p><p>King Arthur 的<a href="https://www.kingarthurbaking.com/recipes/feeding-and-maintaining-your-sourdough-starter-recipe">喂养与维持食谱</a>给出 50 + 50 + 50、大约 6–8 小时的成熟范围，以及大约 24 小时、每周、喂后大约 1–2 小时的节奏。<a href="https://www.kingarthurbaking.com/blog/2025/08/27/sourdough-starter-feeding-schedule">2025-08-27</a> 的时间表文章把 227 + 50 再加损耗收成 300 克，也就是 50 + 125 + 125。</p><p>1:5:5 和更高的比例，King Arthur 没有给出小时数。<a href="https://www.kingarthurbaking.com/blog/2026/05/20/sourdough-starter-feeding-schedule">2026-05-20</a> 的时间表文章把放回冰箱前写成 “a few hours”，所以本页采用食谱页的大约 1–2 小时。</p></section>
 <section class="gap"><h2>这里不算哪些</h2><p>这里不算其他水合，也不算面粉种类或水温。室温更高会更快，但没有再给小时数。</p><p>不会在这台设备上保存提醒或时间表。</p></section>
 <script type="module" src="/assets/feed.js"></script>
 <section class="related"><h2>相关计算</h2><ul class="link-list"><li><a href="/zh-cn/suanzhong-bili/">酸种比例计算</a></li><li><a href="/zh-cn/suanzhong-shuihe/">酸种水合计算器</a></li><li><a href="/zh-cn/shipu-suofang/">食谱份量缩放器</a></li><li><a href="/zh-cn/">酸种与烘焙百分比计算器</a></li></ul></section>
