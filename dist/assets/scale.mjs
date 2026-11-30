@@ -1,5 +1,3 @@
-import { toHalfWidth } from "./formula.mjs";
-
 const UNICODE = {
   "½": [1, 2],
   "⅓": [1, 3],
@@ -46,6 +44,8 @@ const ZH_UNITS = [
   "片",
   "根",
   "瓣",
+  "條",
+  "条",
   "匙",
   "包",
   "杯",
@@ -158,8 +158,12 @@ export function round6to13() {
 }
 
 function normalize(text) {
-  return toHalfWidth(String(text ?? ""))
+  return String(text ?? "")
     .replaceAll("\u3000", " ")
+    .replace(/[\uFF10-\uFF19]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0xfee0))
+    .replaceAll("\uFF0E", ".")
+    .replaceAll("\uFF0F", "/")
+    .replaceAll("\uFF05", "%")
     .replace(/[\uFF21-\uFF3A\uFF41-\uFF5A]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0xfee0));
 }
 
@@ -270,7 +274,7 @@ function unitKind(token) {
   if (word === "stick" || word === "sticks") return "stick";
   if (word === "g" || word === "gram" || word === "grams" || word === "克" || word === "公克" || word === "ml" || word === "毫升") return "mass";
   if (word === "公斤" || word === "千克") return "decimal";
-  if ("個个顆颗包小包片根瓣匙".includes(word)) return "count";
+  if ("個个顆颗包小包片根瓣匙條条".includes(word)) return "count";
   return "decimal";
 }
 
@@ -359,7 +363,21 @@ function isTime(rest) {
 }
 
 function isPan(rest) {
-  return /^\s*(?:-\s*)?(?:inch(?:es)?|in|cm|吋|英寸|厘米|公分)\b/i.test(rest) || /^\s*[x×]\s*\d/.test(rest) || /^\s*["″]/.test(rest);
+  return /^\s*(?:-\s*)?(?:inch(?:es)?|in|cm)\b/i.test(rest)
+    || /^\s*(?:英寸|厘米|公分|吋)/.test(rest)
+    || /^\s*[x×]\s*\d/.test(rest)
+    || /^\s*["″]/.test(rest);
+}
+
+function hasPan(line) {
+  for (let index = 0; index < line.length; index += 1) {
+    if (!/[\d½⅓⅔¼¾⅛⅜⅝⅞]/.test(line[index])) continue;
+    if (index > 0 && /\d/.test(line[index - 1])) continue;
+    const amount = readAmount(line.slice(index));
+    if (!amount) continue;
+    if (isPan(line.slice(index + amount.length))) return true;
+  }
+  return false;
 }
 
 function scaleMeasureToken(value, token) {
@@ -520,6 +538,7 @@ export function scaleLine(rawLine, factor) {
   const line = normalize(rawLine).trim();
   if (!line) return blankLine();
   if (/^\d+\.\s+\S/.test(line) && !/^\d+\.\d/.test(line)) return kept(line, "step");
+  if (hasPan(line)) return kept(line, "pan");
   const leading = readLeading(line);
   if (!leading) {
     const found = findQuantity(line);
