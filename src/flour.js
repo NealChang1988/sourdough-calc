@@ -1,3 +1,4 @@
+import { alignAmountToDirection } from "./cups.mjs";
 import { cupsCopy, detectionNote, errorText } from "./cups-copy.mjs";
 import { flourCopy, presentFlour } from "./flour-copy.mjs";
 import { flourCompute } from "./flour.mjs";
@@ -83,7 +84,10 @@ function update() {
 }
 
 amount.addEventListener("input", () => update());
-options.addEventListener("change", () => update());
+options.addEventListener("change", (event) => {
+  if (event.target?.name === "direction") amount.value = alignAmountToDirection(amount.value, event.target.value);
+  update();
+});
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   update();

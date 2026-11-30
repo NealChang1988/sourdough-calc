@@ -239,7 +239,8 @@ footer nav { display: flex; flex-wrap: wrap; gap: 0.7rem 1rem; margin-bottom: 0.
 .butter .hero, .butter dd, .nowrap { white-space: nowrap; }
 .butter .units, .butter .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.25rem 0; overflow: visible; }
 .butter .units button, .butter .chips button { flex: 0 0 auto; min-height: 2.25rem; padding: 0.1rem 0.7rem; }
-.butter .units button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.butter .units button[aria-pressed="true"],
+button.secondary[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
 .butter .stick-chart th:first-child, .butter .stick-chart td:first-child { width: auto; }
 .chart-scroll { overflow-x: auto; max-width: 100%; }
 .scale .modes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; }

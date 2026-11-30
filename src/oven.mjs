@@ -1,3 +1,4 @@
+import { normalizeNumberText } from "./cups.mjs";
 import { toHalfWidth } from "./formula.mjs";
 
 export const CHART = [
@@ -64,7 +65,7 @@ function readNumber(text) {
 }
 
 export function parseOven(raw, fallback = {}) {
-  let text = toHalfWidth(String(raw ?? ""))
+  let text = normalizeNumberText(toHalfWidth(String(raw ?? "")))
     .replace(/[\uFF21-\uFF3A\uFF41-\uFF5A]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0xfee0))
     .replace(/[℉℃]/g, (ch) => (ch === "℉" ? "°f" : "°c"))
     .trim();
@@ -84,7 +85,7 @@ export function parseOven(raw, fallback = {}) {
   if (!number || number.error || !Number.isFinite(number.value)) return { ok: false, reason: "format" };
   let rest = number.rest.replace(/\s+/g, "").toLowerCase();
   if (rest === "°f" || rest === "f") unit = unit || "f";
-  else if (rest === "°c" || rest === "c") unit = unit || "c";
+  else if (rest === "°c" || rest === "c" || rest === "度") unit = unit || "c";
   else if (rest) return { ok: false, reason: "format" };
   if (!unit) unit = oven === "fan" ? "c" : fallback.unit || "f";
   if (oven === "conventional" && fallback.oven === "fan" && unit !== "gas") oven = "fan";

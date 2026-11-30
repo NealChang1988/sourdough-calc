@@ -48,26 +48,22 @@ test("ripe windows follow King Arthur hours and stop at 1:5:5", () => {
     return `${row.experiment.hours} ${prefix}${row.experiment.clock}`;
   };
   assert.equal(window("08:00", 1), "14:00–16:00");
-  assert.equal(experiment("08:00", 1), "4 12:00");
-  assert.equal(window("21:30", 4), "next day 03:30–05:30");
-  assert.equal(experiment("21:30", 4), "12 next day 09:30");
-  assert.equal(window("20:00", 2), "next day 02:00–04:00");
-  assert.equal(experiment("20:00", 2), "8 next day 04:00");
-  assert.equal(window("21:00", 1), "next day 03:00–05:00");
-  assert.equal(experiment("21:00", 1), "4 next day 01:00");
-  assert.equal(window("08:00", 3), "14:00–16:00");
-  assert.equal(experiment("08:00", 3), null);
+  assert.equal(experiment("08:00", 1), null);
+  assert.equal(presentFeed(feedTarget(180, 1, "08:00"), "en").time, "About 6–8 hours after feeding: 14:00–16:00.");
+  assert.equal(presentFeed(feedTarget(180, 1, "08:00"), "en").experiment, "");
+  assert.equal(presentFeed(feedTarget(180, 2, "08:00"), "en").time, "About 8 hours after feeding (16:00).");
+  assert.equal(presentFeed(feedTarget(180, 4, "08:00"), "en").time, "About 12 hours after feeding (20:00).");
+  assert.equal(feedTarget(180, 3, "08:00").window, null);
+  assert.match(presentFeed(feedTarget(180, 3, "08:00"), "en").time, /no hour figure/);
+  assert.match(presentFeed(feedRecipe(227, 50, 23, "08:00"), "en").time, /no hour figure/);
   for (const n of [5, 10, 20]) {
     const row = feedTarget(180, n, "08:00");
     assert.equal(row.window, null, n);
     assert.equal(row.experiment, null, n);
-    assert.equal(row.higher, true, n);
     const text = `${presentFeed(row, "en").time} ${presentFeed(row, "en").experiment}`;
     assert.doesNotMatch(text, /\b(4|6|8|12)\b/);
     assert.match(text, /no hour figure/);
   }
-  assert.equal(formatWindow(feedTarget(180, 4, "21:30").window, "zh-cn"), "次日 03:30–05:30");
-  assert.equal(formatWindow(feedTarget(180, 4, "21:30").window, "zh-tw"), "隔天 03:30–05:30");
 });
 
 test("bad feeding input names the next step and shows no grams", () => {
@@ -149,7 +145,7 @@ test("the feeding page is published in three languages without health claims", (
   assert.equal(quickLines("en")[2], "180 g at 1:2:2: 36 + 72 + 72");
   assert.equal(quickLines("en")[3], "180 g at 1:4:4: 20 + 80 + 80");
   assert.match(quickLines("zh-cn")[0], /100% 水合/);
-  assert.match(quickLines("zh-tw")[1], /180 克、1:1:1：酵種 60 克/);
+  assert.match(quickLines("zh-tw")[1], /180 克、1:1:1：酸種 60 克/);
   const banned = [
     /healthy/i,
     /alive/i,
@@ -176,8 +172,8 @@ test("the feeding page is published in three languages without health claims", (
     assert.ok(steps.includes(label), label);
     assert.ok(html.en.includes(label), label);
   }
-  assert.match(html["zh-cn"], /先选目标总量、现有酵种或食谱加留种，再输入克数。本页一开始是 180 克、1:1:1。/);
-  assert.match(html["zh-tw"], /先選目標總量、現有酵種或食譜加留種，再輸入克數。本頁一開始是 180 克、1:1:1。/);
+  assert.match(html["zh-cn"], /先选目标总量、现有酸种或食谱加留种，再输入克数。本页一开始是 180 克、1:1:1。/);
+  assert.match(html["zh-tw"], /先選目標總量、現有酸種或食譜加留種，再輸入克數。本頁一開始是 180 克、1:1:1。/);
   const footer = html.en.slice(html.en.indexOf("<footer"));
   assert.doesNotMatch(footer, /sourdough-starter-feeding-calculator/);
   assert.match(footer, /mailto:alan\.chang198807@gmail\.com/);

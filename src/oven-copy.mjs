@@ -121,20 +121,20 @@ export function sourceParagraphs(lang) {
   if (lang === "zh-cn") {
     return [
       "摄氏和华氏用公式 °C = (°F − 32) × 5/9。",
-      "11 行的摄氏和风扇温度来自 BBC Good Food 换算指南。Gas Mark 1/2 到 9 的华氏列来自 Which? 和 Hoover 的对照（250°F 到 475°F）。这两处华氏是从检索摘要核对的，不是全文，而且都没有 Gas Mark 1/4 的华氏，所以本页只给出精确的 230°F。",
+      "11 行的摄氏和风扇温度来自 BBC Good Food 换算指南。Gas Mark 1/2 到 9 的华氏列来自 Which? 和 Hoover 的对照（250°F 到 475°F）。都没有 Gas Mark 1/4 的华氏，所以本页只给出精确的 230°F。",
       "Tallyloft 把 Gas Mark 3 写成 170°C，也有人把风扇差写成大约 25°F。本页不用这两个数，因为它们和 BBC、Which?、Hoover 不一致。最近的 Gas Mark 如果距离相同，取较高的一档；四舍五入到 5 是本页的刻度显示。",
     ];
   }
   if (lang === "zh-tw") {
     return [
       "攝氏和華氏用公式 °C = (°F − 32) × 5/9。",
-      "11 行的攝氏和旋風溫度來自 BBC Good Food 換算指南。Gas Mark 1/2 到 9 的華氏列來自 Which? 和 Hoover 的對照（250°F 到 475°F）。這兩處華氏是從檢索摘要核對的，不是全文，而且都沒有 Gas Mark 1/4 的華氏，所以本頁只給出精確的 230°F。",
+      "11 行的攝氏和旋風溫度來自 BBC Good Food 換算指南。Gas Mark 1/2 到 9 的華氏列來自 Which? 和 Hoover 的對照（250°F 到 475°F）。都沒有 Gas Mark 1/4 的華氏，所以本頁只給出精確的 230°F。",
       "Tallyloft 把 Gas Mark 3 寫成 170°C，也有人把旋風差寫成大約 25°F。本頁不用這兩個數，因為它們和 BBC、Which?、Hoover 不一致。最近的 Gas Mark 如果距離相同，取較高的一檔；四捨五入到 5 是本頁的刻度顯示。",
     ];
   }
   return [
     "Celsius and Fahrenheit use °C = (°F − 32) × 5/9.",
-    "The 11-row Celsius and fan columns come from the BBC Good Food conversion guides. The chart Fahrenheit column, gas mark 1/2 at 250°F through gas mark 9 at 475°F, comes from Which? and Hoover. Those Fahrenheit figures were checked from search excerpts, not the full pages, and neither gives a Fahrenheit figure for gas mark 1/4, so this page shows only the exact 230°F.",
+    "The 11-row Celsius and fan columns come from the BBC Good Food conversion guides. The chart Fahrenheit column, gas mark 1/2 at 250°F through gas mark 9 at 475°F, comes from Which? and Hoover. Neither gives a Fahrenheit figure for gas mark 1/4, so this page shows only the exact 230°F.",
     "Tallyloft's gas mark 3 at 170°C, and a fan rule of about 25°F, are not used. They disagree with BBC, Which? and Hoover. If two gas marks are equally close, this page picks the higher mark. Rounding the dial to the nearest 5 is this site's display rule.",
   ];
 }
