@@ -32,10 +32,10 @@
 <nav class="crumb" aria-label="当前位置"><a href="/zh-cn/">面团计算器</a></nav>
 <h1>食谱份量缩放器</h1>
 <p>按倍数、份数或烤模大小缩放食谱。</p>
-<div class="quick-answer"><p>9 吋圆模缩放到 13×9 烤模，本页系数是 1.839。</p><p class="quick-row">ATK 对照表写 1.8；6 吋圆模缩放到 13×9 是 4.138，不是 4.0。</p><p class="quick-row">烘烤时间和温度不会缩放。</p><p class="quick-row">你贴上的内容只留在这个浏览器里，不会发送出去。</p></div>
+<div class="quick-answer"><p>9 英寸圆模缩放到 13×9 烤模，本页系数是 1.839。</p><p class="quick-row">ATK 对照表写 1.8；6 英寸圆模缩放到 13×9 是 4.138，不是 4.0。</p><p class="quick-row">烘烤时间和温度不会缩放。</p><p class="quick-row">你贴上的内容只留在这个浏览器里，不会发送出去。</p></div>
 <form id="scale-calc" class="cups-tool scale-tool" autocomplete="off" data-mode="multiplier" onsubmit="return false">
 <p class="privacy-line">你输入的内容只留在这个浏览器里，不会发送出去。</p>
-<p class="limits">倍数 0.1 到 20。份数 1 到 1,000。烤模 2 到 40 吋（5 到 100 厘米）。最多 200 行或 20,000 字。</p>
+<p class="limits">倍数 0.1 到 20。份数 1 到 1,000。烤模 2 到 40 英寸（5 到 100 厘米）。最多 200 行或 20,000 字。</p>
 <div class="modes" role="group"><button type="button" class="secondary" data-mode="multiplier" aria-pressed="true">倍数</button><span class="or">或</span><button type="button" class="secondary" data-mode="servings" aria-pressed="false">份数</button><span class="or">或</span><button type="button" class="secondary" data-mode="pan" aria-pressed="false">烤模</button></div>
 <div class="mode-panel" data-panel="multiplier">
 <label class="field"><span class="label">倍数</span><input name="multiplier" inputmode="decimal" value="1.5"></label>
@@ -48,12 +48,12 @@
 <div class="mode-panel" data-panel="pan" hidden>
 <p class="label">原来烤模</p>
 <div class="units"><button type="button" class="secondary" data-shape="from" data-value="round" aria-pressed="true">圆</button><button type="button" class="secondary" data-shape="from" data-value="square" aria-pressed="false">方</button><button type="button" class="secondary" data-shape="from" data-value="rect" aria-pressed="false">长方</button></div>
-<div class="units"><button type="button" class="secondary" data-unit="from" data-value="in" aria-pressed="true">吋</button><button type="button" class="secondary" data-unit="from" data-value="cm" aria-pressed="false">厘米</button></div>
+<div class="units"><button type="button" class="secondary" data-unit="from" data-value="in" aria-pressed="true">英寸</button><button type="button" class="secondary" data-unit="from" data-value="cm" aria-pressed="false">厘米</button></div>
 <label class="field"><span class="label">原来烤模</span><input name="from-a" inputmode="decimal" value="9"></label>
 <label class="field rect-only" data-rect="from" hidden><span class="label">×</span><input name="from-b" inputmode="decimal" value=""></label>
 <p class="label">新烤模</p>
 <div class="units"><button type="button" class="secondary" data-shape="to" data-value="round" aria-pressed="false">圆</button><button type="button" class="secondary" data-shape="to" data-value="square" aria-pressed="false">方</button><button type="button" class="secondary" data-shape="to" data-value="rect" aria-pressed="true">长方</button></div>
-<div class="units"><button type="button" class="secondary" data-unit="to" data-value="in" aria-pressed="true">吋</button><button type="button" class="secondary" data-unit="to" data-value="cm" aria-pressed="false">厘米</button></div>
+<div class="units"><button type="button" class="secondary" data-unit="to" data-value="in" aria-pressed="true">英寸</button><button type="button" class="secondary" data-unit="to" data-value="cm" aria-pressed="false">厘米</button></div>
 <label class="field"><span class="label">新烤模</span><input name="to-a" inputmode="decimal" value="13"></label>
 <label class="field" data-rect="to"><span class="label">×</span><input name="to-b" inputmode="decimal" value="9"></label>
 </div>
@@ -81,18 +81,18 @@
 </form>
 <section class="chart-wrap">
 <h2>烤模系数</h2>
-<div class="chart-scroll"><table class="chart"><thead><tr><th scope="col">烤模</th><th scope="col">本页</th><th scope="col">ATK 对照表</th></tr></thead><tbody><tr><th scope="row">6 吋圆模 → 8 吋圆模</th><td>1.778</td><td>1.7</td></tr><tr><th scope="row">6 吋圆模 → 9 吋圆模</th><td>2.250</td><td>2.2</td></tr><tr><th scope="row">6 吋圆模 → 8 吋方模</th><td>2.264</td><td>2.2</td></tr><tr><th scope="row">6 吋圆模 → 13×9 吋长方模</th><td>4.138</td><td>4.0</td></tr><tr><th scope="row">8 吋圆模 → 9 吋圆模</th><td>1.266</td><td>1.3</td></tr><tr><th scope="row">9 吋圆模 → 8 吋方模</th><td>1.006</td><td>1.0</td></tr><tr><th scope="row">9 吋圆模 → 13×9 吋长方模</th><td>1.839</td><td>1.8</td></tr></tbody></table></div>
+<div class="chart-scroll"><table class="chart"><thead><tr><th scope="col">烤模</th><th scope="col">本页</th><th scope="col">ATK 对照表</th></tr></thead><tbody><tr><th scope="row">6 英寸圆模 → 8 英寸圆模</th><td>1.778</td><td>1.7</td></tr><tr><th scope="row">6 英寸圆模 → 9 英寸圆模</th><td>2.250</td><td>2.2</td></tr><tr><th scope="row">6 英寸圆模 → 8 英寸方模</th><td>2.264</td><td>2.2</td></tr><tr><th scope="row">6 英寸圆模 → 13×9 英寸长方模</th><td>4.138</td><td>4.0</td></tr><tr><th scope="row">8 英寸圆模 → 9 英寸圆模</th><td>1.266</td><td>1.3</td></tr><tr><th scope="row">9 英寸圆模 → 8 英寸方模</th><td>1.006</td><td>1.0</td></tr><tr><th scope="row">9 英寸圆模 → 13×9 英寸长方模</th><td>1.839</td><td>1.8</td></tr></tbody></table></div>
 <p>ATK 的一位小数写在精确系数旁边。本页不用那个数。</p>
 </section>
 <section>
-<h2>香草蛋糕，9 吋圆模到 13×9</h2>
+<h2>香草蛋糕，9 英寸圆模到 13×9</h2>
 <p>×1.839</p>
-<ul class="scaled"><li>中筋面粉 4&nbsp;1/8 杯（497 克）</li><li>细砂糖 2&nbsp;3/4 杯（552 克）</li><li>软化黄油 7/8 杯（208 克）</li><li>鸡蛋 3.68 颗 <span class="note">约 184 克打散的鸡蛋（1 个大鸡蛋约 50 克，King Arthur）</span></li><li>泡打粉 1&nbsp;7/8 茶匙</li><li>盐 1/2 茶匙</li><li>牛奶 1&nbsp;7/8 杯（417 克）</li><li>香草精 1&nbsp;3/4 汤匙</li><li>肉豆蔻少许</li><li>烤箱 350°F</li><li>1. 用 9 吋圆模烤 30 分钟。</li></ul>
+<ul class="scaled"><li>中筋面粉 4&nbsp;1/8 杯（497 克）</li><li>细砂糖 2&nbsp;3/4 杯（552 克）</li><li>软化黄油 7/8 杯（208 克）</li><li>鸡蛋 3.68 颗 <span class="note">约 184 克打散的鸡蛋（1 个大鸡蛋约 50 克，King Arthur）</span></li><li>泡打粉 1&nbsp;7/8 茶匙</li><li>盐 1/2 茶匙</li><li>牛奶 1&nbsp;7/8 杯（417 克）</li><li>香草精 1&nbsp;3/4 汤匙</li><li>肉豆蔻少许</li><li>烤箱 350°F</li><li>1. 用 9 英寸圆模烤 30 分钟。</li></ul>
 </section>
 <section class="howto"><h2>怎么用</h2><ol><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10h8M8 13h8M8 16h5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>先选倍数、份数或烤模。本页一开始是倍数 ×1.5。</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19h14M7 16l9.5-9.5a1.8 1.8 0 0 1 2.5 2.5L9.5 18.5 6 19.2 7 16z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>在食谱里每行贴一项食材，或留着示例。如果不用倍数，再填原来份数和需要份数，或原来烤模和新烤模。</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12.5l2.5 2.5L16 9.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>看结果，然后复制结果、重置或打印。</span></li></ol></section>
-<section class="example"><h2>例子</h2><div class="chart-scroll"><table><thead><tr><th>缩放前</th><th>缩放后</th></tr></thead><tbody><tr><td>中筋面粉 2 1/4 杯（270 克）</td><td>中筋面粉 3&nbsp;3/8 杯（405 克）</td></tr><tr><td>软化黄油 1/2 杯（113 克）</td><td>软化黄油 3/4 杯（170 克）</td></tr><tr><td>鸡蛋 2 颗</td><td>鸡蛋 3 颗</td></tr><tr><td>烤箱 350°F</td><td>烤箱 350°F</td></tr><tr><td>9 吋圆模 → 13×9</td><td>×1.839</td></tr><tr><td>鸡蛋 2 颗 ×0.75</td><td>鸡蛋 1.5 颗 约 75 克打散的鸡蛋（1 个大鸡蛋约 50 克，King Arthur）</td></tr></tbody></table></div></section>
-<section class="faq"><h2>常见问题</h2><h3>怎么按烤模缩放？</h3><p>用两个烤模的面积比，深度要一样。9 吋圆模到 13×9 是 1.839，不是 ATK 对照表的 1.8。</p><h3>为什么温度和烘烤时间没变？</h3><p>它们不缩放。King Arthur 说时间可能短 5% 到 50%；食谱减半时，从原来时间的一半开始检查，看表面来判断。</p><h3>鸡蛋怎么办？</h3><p>1 个大鸡蛋约 50 克打散的蛋液。蛋黄约 14 克，蛋白约 35 克。ATK 说一个大鸡蛋大约 4 汤匙。</p><h3>为什么 113 克乘 2 是 226 克，不是 227 克？</h3><p>这里按食谱自己写的克数缩放，不用黄油换算页的一杯 227 克。</p><h3>我的食谱会被上传或保存吗？</h3><p>不会。它不会离开这个浏览器，也不会放进网址。</p></section>
-<section class="sources-note"><h2>这些数字从哪来</h2><p>烤模系数是新烤模面积除以原来烤模面积，1 吋 = 2.54 厘米。显示到小数点后三位。</p><p><a href="https://www.americastestkitchen.com/articles/8002-cake-pan-sizes">ATK 蛋糕烤模对照表</a>是另一份来源，本页不用它的一位小数。9 吋圆模到 13×9，ATK 写 1.8，本页是精确的 1.839；6 吋圆模到 13×9，ATK 写 4.0，本页是 4.138。</p><p>鸡蛋重量（50 克、14 克、35 克）来自 <a href="https://www.kingarthurbaking.com/learn/ingredient-weight-chart">King Arthur 食材重量表</a>。烘烤时间的 5% 到 50%，以及减半时从一半时间开始检查，也来自 King Arthur。</p><p>分数就近取整，以及这一行怎么判断要不要缩放，是本站自己的规则。</p></section>
+<section class="example"><h2>例子</h2><div class="chart-scroll"><table><thead><tr><th>缩放前</th><th>缩放后</th></tr></thead><tbody><tr><td>中筋面粉 2 1/4 杯（270 克）</td><td>中筋面粉 3&nbsp;3/8 杯（405 克）</td></tr><tr><td>软化黄油 1/2 杯（113 克）</td><td>软化黄油 3/4 杯（170 克）</td></tr><tr><td>鸡蛋 2 颗</td><td>鸡蛋 3 颗</td></tr><tr><td>烤箱 350°F</td><td>烤箱 350°F</td></tr><tr><td>9 英寸圆模 → 13×9</td><td>×1.839</td></tr><tr><td>鸡蛋 2 颗 ×0.75</td><td>鸡蛋 1.5 颗 约 75 克打散的鸡蛋（1 个大鸡蛋约 50 克，King Arthur）</td></tr></tbody></table></div></section>
+<section class="faq"><h2>常见问题</h2><h3>怎么按烤模缩放？</h3><p>用两个烤模的面积比，深度要一样。9 英寸圆模到 13×9 是 1.839，不是 ATK 对照表的 1.8。</p><h3>为什么温度和烘烤时间没变？</h3><p>它们不缩放。King Arthur 说时间可能短 5% 到 50%；食谱减半时，从原来时间的一半开始检查，看表面来判断。</p><h3>鸡蛋怎么办？</h3><p>1 个大鸡蛋约 50 克打散的蛋液。蛋黄约 14 克，蛋白约 35 克。ATK 说一个大鸡蛋大约 4 汤匙。</p><h3>为什么 113 克乘 2 是 226 克，不是 227 克？</h3><p>这里按食谱自己写的克数缩放，不用黄油换算页的一杯 227 克。</p><h3>我的食谱会被上传或保存吗？</h3><p>不会。它不会离开这个浏览器，也不会放进网址。</p></section>
+<section class="sources-note"><h2>这些数字从哪来</h2><p>烤模系数是新烤模面积除以原来烤模面积，1 英寸 = 2.54 厘米。显示到小数点后三位。</p><p><a href="https://www.americastestkitchen.com/articles/8002-cake-pan-sizes">ATK 蛋糕烤模对照表</a>是另一份来源，本页不用它的一位小数。9 英寸圆模到 13×9，ATK 写 1.8，本页是精确的 1.839；6 英寸圆模到 13×9，ATK 写 4.0，本页是 4.138。</p><p>鸡蛋重量（50 克、14 克、35 克）来自 <a href="https://www.kingarthurbaking.com/learn/ingredient-weight-chart">King Arthur 食材重量表</a>。烘烤时间的 5% 到 50%，以及减半时从一半时间开始检查，也来自 King Arthur。</p><p>分数就近取整，以及这一行怎么判断要不要缩放，是本站自己的规则。</p></section>
 <section class="gap"><h2>这里不算哪些</h2><p>这里不校准烘烤时间或温度。</p><p>没有酵母或膨松剂的非线性规则，因为没有可引用的数字。</p><p>不保存、不分享你贴上的食谱，也没有广告。</p></section>
 <script type="module" src="/assets/scale.js"></script>
 <section class="related"><h2>相关计算</h2><ul class="link-list"><li><a href="/zh-cn/kaoxiang-wendu-huansuan/">烤箱温度换算器</a></li><li><a href="/zh-cn/ke-zhuan-bei-huansuanqi/">克转杯换算器</a></li></ul></section>

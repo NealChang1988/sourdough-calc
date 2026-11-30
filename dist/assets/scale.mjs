@@ -91,7 +91,7 @@ export const VANILLA_ZH_CN = `中筋面粉 2 1/4 杯（270 克）
 香草精 1 汤匙
 肉豆蔻少许
 烤箱 350°F
-1. 用 9 吋圆模烤 30 分钟。`;
+1. 用 9 英寸圆模烤 30 分钟。`;
 
 export function sampleFor(lang) {
   if (lang === "zh-tw") return SAMPLE_ZH_TW;
@@ -140,13 +140,13 @@ export function panFactor(from, to) {
 }
 
 export const PAN_ROWS = [
-  { from: { shape: "round", a: 6, unit: "in" }, to: { shape: "round", a: 8, unit: "in" }, atk: "1.7", label: '6" round → 8" round', "zh-tw": "6 吋圓模 → 8 吋圓模", "zh-cn": "6 吋圆模 → 8 吋圆模" },
-  { from: { shape: "round", a: 6, unit: "in" }, to: { shape: "round", a: 9, unit: "in" }, atk: "2.2", label: '6" round → 9" round', "zh-tw": "6 吋圓模 → 9 吋圓模", "zh-cn": "6 吋圆模 → 9 吋圆模" },
-  { from: { shape: "round", a: 6, unit: "in" }, to: { shape: "square", a: 8, unit: "in" }, atk: "2.2", label: '6" round → 8" square', "zh-tw": "6 吋圓模 → 8 吋方模", "zh-cn": "6 吋圆模 → 8 吋方模" },
-  { from: { shape: "round", a: 6, unit: "in" }, to: { shape: "rect", a: 13, b: 9, unit: "in" }, atk: "4.0", label: '6" round → 13×9', "zh-tw": "6 吋圓模 → 13×9 吋長方模", "zh-cn": "6 吋圆模 → 13×9 吋长方模" },
-  { from: { shape: "round", a: 8, unit: "in" }, to: { shape: "round", a: 9, unit: "in" }, atk: "1.3", label: '8" round → 9" round', "zh-tw": "8 吋圓模 → 9 吋圓模", "zh-cn": "8 吋圆模 → 9 吋圆模" },
-  { from: { shape: "round", a: 9, unit: "in" }, to: { shape: "square", a: 8, unit: "in" }, atk: "1.0", label: '9" round → 8" square', "zh-tw": "9 吋圓模 → 8 吋方模", "zh-cn": "9 吋圆模 → 8 吋方模" },
-  { from: { shape: "round", a: 9, unit: "in" }, to: { shape: "rect", a: 13, b: 9, unit: "in" }, atk: "1.8", label: '9" round → 13×9', "zh-tw": "9 吋圓模 → 13×9 吋長方模", "zh-cn": "9 吋圆模 → 13×9 吋长方模" },
+  { from: { shape: "round", a: 6, unit: "in" }, to: { shape: "round", a: 8, unit: "in" }, atk: "1.7", label: '6" round → 8" round', "zh-tw": "6 吋圓模 → 8 吋圓模", "zh-cn": "6 英寸圆模 → 8 英寸圆模" },
+  { from: { shape: "round", a: 6, unit: "in" }, to: { shape: "round", a: 9, unit: "in" }, atk: "2.2", label: '6" round → 9" round', "zh-tw": "6 吋圓模 → 9 吋圓模", "zh-cn": "6 英寸圆模 → 9 英寸圆模" },
+  { from: { shape: "round", a: 6, unit: "in" }, to: { shape: "square", a: 8, unit: "in" }, atk: "2.2", label: '6" round → 8" square', "zh-tw": "6 吋圓模 → 8 吋方模", "zh-cn": "6 英寸圆模 → 8 英寸方模" },
+  { from: { shape: "round", a: 6, unit: "in" }, to: { shape: "rect", a: 13, b: 9, unit: "in" }, atk: "4.0", label: '6" round → 13×9', "zh-tw": "6 吋圓模 → 13×9 吋長方模", "zh-cn": "6 英寸圆模 → 13×9 英寸长方模" },
+  { from: { shape: "round", a: 8, unit: "in" }, to: { shape: "round", a: 9, unit: "in" }, atk: "1.3", label: '8" round → 9" round', "zh-tw": "8 吋圓模 → 9 吋圓模", "zh-cn": "8 英寸圆模 → 9 英寸圆模" },
+  { from: { shape: "round", a: 9, unit: "in" }, to: { shape: "square", a: 8, unit: "in" }, atk: "1.0", label: '9" round → 8" square', "zh-tw": "9 吋圓模 → 8 吋方模", "zh-cn": "9 英寸圆模 → 8 英寸方模" },
+  { from: { shape: "round", a: 9, unit: "in" }, to: { shape: "rect", a: 13, b: 9, unit: "in" }, atk: "1.8", label: '9" round → 13×9', "zh-tw": "9 吋圓模 → 13×9 吋長方模", "zh-cn": "9 英寸圆模 → 13×9 英寸长方模" },
 ];
 
 export function round9to13() {
@@ -181,6 +181,10 @@ function readAmount(text) {
   match = /^(\d+)\s*\/\s*(\d+)/.exec(text);
   if (match && Number(match[2])) {
     return { value: Number(match[1]) / Number(match[2]), length: match[0].length };
+  }
+  match = /^(\d+)\s*又\s*(\d+)\s*\/\s*(\d+)/.exec(text);
+  if (match && Number(match[3])) {
+    return { value: Number(match[1]) + Number(match[2]) / Number(match[3]), length: match[0].length };
   }
   match = /^(\d{1,3}(?:,\d{3})+|\d+(?:[.,]\d+)?)/.exec(text);
   if (!match) return null;
@@ -347,11 +351,11 @@ function readLeading(line) {
 }
 
 function isTemperature(rest) {
-  return /^\s*(?:°\s*)?(?:[fc]\b|fahrenheit\b|celsius\b|degrees?(?:\s*[fc])?\b)/i.test(rest);
+  return /^\s*(?:°\s*[fc]?|℃|℉|度|華氏|华氏|攝氏|摄氏|[fc]\b|fahrenheit\b|celsius\b|degrees?(?:\s*[fc])?\b)/i.test(rest);
 }
 
 function isTime(rest) {
-  return /^\s*(?:minutes?|mins?|hours?|hrs?|seconds?|secs?|分钟|分鐘|小时|小時|秒)\b/i.test(rest);
+  return /^\s*(?:minutes?|mins?|hours?|hrs?|seconds?|secs?)\b/i.test(rest) || /^\s*(?:分钟|分鐘|小时|小時|秒)/.test(rest);
 }
 
 function isPan(rest) {
@@ -390,15 +394,18 @@ function scaleTail(tail, factor) {
       if (close !== -1) {
         const inner = tail.slice(index + 1, close);
         const trimmed = inner.trim();
-        const amount = readAmount(trimmed);
+        const prefix = /^(?:約|约|about|≈)\s*/i.exec(trimmed);
+        const body = prefix ? trimmed.slice(prefix[0].length) : trimmed;
+        const amount = readAmount(body);
         if (amount) {
-          const after = trimmed.slice(amount.length);
+          const after = body.slice(amount.length);
           const space = /^\s*/.exec(after)[0];
           const unit = readUnit(after.slice(space.length));
           if (unit && after.slice(space.length + unit.length).trim() === "") {
             const scaled = scaleMeasureToken(amount.value * factor, unit.token);
             const gap = space ? " " : "";
-            out += `${tail[index]}${scaled.text}${gap}${scaled.word}${endMark}`;
+            const lead = prefix ? prefix[0] : "";
+            out += `${tail[index]}${lead}${scaled.text}${gap}${scaled.word}${endMark}`;
             index = close + 1;
             continue;
           }
@@ -425,6 +432,48 @@ function countStatus(line, values) {
   if (/\bwhites?\b|蛋白/i.test(line)) return { status: "check", note: eggNote(count, 35, "white"), noteKind: "white", noteGrams: formatMass(count * 35) };
   if (/\beggs?\b|雞蛋|鸡蛋/i.test(line)) return { status: "check", note: eggNote(count, 50, "egg"), noteKind: "egg", noteGrams: formatMass(count * 50) };
   return { status: "check", note: "not a whole number — check the recipe", noteKind: "count", noteGrams: "" };
+}
+
+function skippedKind(line) {
+  let sawTemperature = false;
+  let sawTime = false;
+  for (let index = 0; index < line.length; index += 1) {
+    if (!/[\d½⅓⅔¼¾⅛⅜⅝⅞]/.test(line[index])) continue;
+    if (index > 0 && /\d/.test(line[index - 1])) continue;
+    const amount = readAmount(line.slice(index));
+    if (!amount) continue;
+    const rest = line.slice(index + amount.length);
+    if (isTemperature(rest)) sawTemperature = true;
+    else if (isTime(rest)) sawTime = true;
+  }
+  if (sawTemperature) return "temperature";
+  if (sawTime) return "time";
+  return "";
+}
+
+function findHalf(line) {
+  for (let index = 0; index < line.length; index += 1) {
+    if (line[index] !== "半") continue;
+    const after = line.slice(index + 1);
+    const space = /^\s*/.exec(after)[0];
+    const unit = readUnit(after.slice(space.length));
+    if (!unit) continue;
+    return { index, space, unit: unit.token, unitLength: unit.length };
+  }
+  return null;
+}
+
+function scaleHalf(line, found, factor) {
+  const before = line.slice(0, found.index);
+  const after = line.slice(found.index + 1 + found.space.length + found.unitLength);
+  const value = 0.5 * factor;
+  if (unitKind(found.unit) === "count") {
+    const text = `${before}${formatCount(value)} ${found.unit}${scaleTail(after, factor)}`;
+    return withCountNote(line, [value], text);
+  }
+  const scaled = scaleMeasureToken(value, found.unit);
+  const text = `${before}${scaled.text} ${found.unit}${scaleTail(after, factor)}`;
+  return { status: "scaled", text, reason: "", note: "", noteKind: "", noteGrams: "" };
 }
 
 function findQuantity(line) {
@@ -475,8 +524,11 @@ export function scaleLine(rawLine, factor) {
   if (!leading) {
     const found = findQuantity(line);
     if (found) return scaleFound(line, found, factor);
+    const half = findHalf(line);
+    if (half) return scaleHalf(line, half, factor);
     if (hasPinch(line)) return kept(line, "pinch");
-    if (/\d/.test(line) && /°\s*[fc]|℉|℃/i.test(line)) return kept(line, "temperature");
+    const skipped = skippedKind(line);
+    if (skipped) return kept(line, skipped);
     if (/to taste/i.test(line)) return kept(line, "taste");
     return kept(line, "quantity");
   }

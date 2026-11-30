@@ -88,8 +88,8 @@ export function quickLines(lang) {
   const six = formatFactor(round6to13());
   if (lang === "zh-cn") {
     return [
-      `9 吋圆模缩放到 13×9 烤模，本页系数是 ${nine}。`,
-      `ATK 对照表写 1.8；6 吋圆模缩放到 13×9 是 ${six}，不是 4.0。`,
+      `9 英寸圆模缩放到 13×9 烤模，本页系数是 ${nine}。`,
+      `ATK 对照表写 1.8；6 英寸圆模缩放到 13×9 是 ${six}，不是 4.0。`,
       "烘烤时间和温度不会缩放。",
       "你贴上的内容只留在这个浏览器里，不会发送出去。",
     ];
@@ -117,7 +117,7 @@ export function exampleRows(lang) {
     const rows = sampleText.split("\n").map((line, index) => [line, sample[index].text]);
     const eggRaw = lang === "zh-tw" ? "雞蛋 2 顆" : "鸡蛋 2 颗";
     const eggs = scaleLine(eggRaw, 0.75);
-    const pan = lang === "zh-tw" ? "9 吋圓模 → 13×9" : "9 吋圆模 → 13×9";
+    const pan = lang === "zh-tw" ? "9 吋圓模 → 13×9" : "9 英寸圆模 → 13×9";
     return [...rows, [pan, `×${formatFactor(round9to13())}`], [`${eggRaw} ×0.75`, `${eggs.text} ${noteText(eggs, lang)}`]];
   }
   const butter = scaleLine("1/2 cup (113 g) butter, softened", 2);
@@ -129,7 +129,7 @@ export function exampleRows(lang) {
       ["2 1/4 cups（×1.5）", sample[0].text],
       ["1/2 cup 黄油（×2）", butter.text],
       ["1 (14-ounce) can（×2）", can.text],
-      ["9 吋圆模 → 13×9", `×${factor}`],
+      ["9 英寸圆模 → 13×9", `×${factor}`],
       ["2 large eggs（×0.75）", `${eggs.text} ${noteText(eggs, lang)}`],
     ];
   }
@@ -167,7 +167,7 @@ export function faqEntries(lang) {
   const nine = formatFactor(round9to13());
   if (lang === "zh-cn") {
     return [
-      ["怎么按烤模缩放？", `用两个烤模的面积比，深度要一样。9 吋圆模到 13×9 是 ${nine}，不是 ATK 对照表的 1.8。`],
+      ["怎么按烤模缩放？", `用两个烤模的面积比，深度要一样。9 英寸圆模到 13×9 是 ${nine}，不是 ATK 对照表的 1.8。`],
       ["为什么温度和烘烤时间没变？", "它们不缩放。King Arthur 说时间可能短 5% 到 50%；食谱减半时，从原来时间的一半开始检查，看表面来判断。"],
       ["鸡蛋怎么办？", "1 个大鸡蛋约 50 克打散的蛋液。蛋黄约 14 克，蛋白约 35 克。ATK 说一个大鸡蛋大约 4 汤匙。"],
       ["为什么 113 克乘 2 是 226 克，不是 227 克？", "这里按食谱自己写的克数缩放，不用黄油换算页的一杯 227 克。"],
@@ -195,8 +195,8 @@ export function faqEntries(lang) {
 export function sourceParagraphs(lang) {
   if (lang === "zh-cn") {
     return [
-      "烤模系数是新烤模面积除以原来烤模面积，1 吋 = 2.54 厘米。显示到小数点后三位。",
-      "ATK 蛋糕烤模对照表是另一份来源，本页不用它的一位小数。9 吋圆模到 13×9，ATK 写 1.8，本页是精确的 1.839；6 吋圆模到 13×9，ATK 写 4.0，本页是 4.138。",
+      "烤模系数是新烤模面积除以原来烤模面积，1 英寸 = 2.54 厘米。显示到小数点后三位。",
+      "ATK 蛋糕烤模对照表是另一份来源，本页不用它的一位小数。9 英寸圆模到 13×9，ATK 写 1.8，本页是精确的 1.839；6 英寸圆模到 13×9，ATK 写 4.0，本页是 4.138。",
       "鸡蛋重量（50 克、14 克、35 克）来自 King Arthur 食材重量表。烘烤时间的 5% 到 50%，以及减半时从一半时间开始检查，也来自 King Arthur。",
       "分数就近取整，以及这一行怎么判断要不要缩放，是本站自己的规则。",
     ];
@@ -304,7 +304,7 @@ export const scaleCopy = {
   },
   "zh-cn": {
     privacy: "你输入的内容只留在这个浏览器里，不会发送出去。",
-    limits: "倍数 0.1 到 20。份数 1 到 1,000。烤模 2 到 40 吋（5 到 100 厘米）。最多 200 行或 20,000 字。",
+    limits: "倍数 0.1 到 20。份数 1 到 1,000。烤模 2 到 40 英寸（5 到 100 厘米）。最多 200 行或 20,000 字。",
     depth: "两个烤模的深度要一样。",
     bake: "烘烤时间不会缩放。King Arthur 提到时间可能短 5% 到 50%；食谱减半时，他们建议从原来时间的一半开始检查。看表面来判断。",
     yeast: "酵母面团在小份量里可能发酵得更快。看面团本身，不要只看时钟。",
@@ -322,7 +322,7 @@ export const scaleCopy = {
       ["rect", "长方"],
     ],
     units: [
-      ["in", "吋"],
+      ["in", "英寸"],
       ["cm", "厘米"],
     ],
     recipe: "食谱",
@@ -341,13 +341,13 @@ export const scaleCopy = {
     errors: {
       multiplier: "倍数请填 0.1 到 20，例如 1.5。",
       servings: "份数请填 1 到 1,000，例如 12。",
-      pan: "烤模请填 2 到 40 吋（5 到 100 厘米），例如 9。",
+      pan: "烤模请填 2 到 40 英寸（5 到 100 厘米），例如 9。",
       recipe: "最多贴 200 行或 20,000 字。",
     },
     chartTitle: "烤模系数",
     chartHead: ["烤模", "本页", "ATK 对照表"],
     chartNote: "ATK 的一位小数写在精确系数旁边。本页不用那个数。",
-    vanillaTitle: "香草蛋糕，9 吋圆模到 13×9",
+    vanillaTitle: "香草蛋糕，9 英寸圆模到 13×9",
     howtoTitle: "怎么用",
     steps: [
       "先选倍数、份数或烤模。本页一开始是倍数 ×1.5。",
