@@ -155,9 +155,9 @@ export function vanillaRows(lang = "en") {
   return scaleRecipe(vanillaFor(lang), round9to13()).lines;
 }
 
-export function panTable() {
+export function panTable(lang = "en") {
   return PAN_ROWS.map((row) => ({
-    label: row.label,
+    label: lang === "en" ? row.label : row[lang],
     factor: formatFactor(panFactor(row.from, row.to)),
     atk: row.atk,
   }));

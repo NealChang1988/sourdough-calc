@@ -21,18 +21,22 @@ export function sugarName(id, lang) {
   return sugarCopy[lang].types.find((item) => item[0] === id)[1];
 }
 
+function cupWord(result, lang, singular) {
+  return lang === "en" && result.cupsExact > 1.005 ? "cups" : singular;
+}
+
 export function presentSugar(result, lang) {
   const copy = sugarCopy[lang];
   const cups = cupsCopy[lang];
   const grams = heroGrams(result);
   const gramsBit = lang === "en" ? `${grams} g` : `${grams} ${copy.g}`;
-  const cupsBit = `${cupAnswer(result)} ${copy.cup}`;
+  const cupsBit = `${cupAnswer(result)} ${cupWord(result, lang, copy.cup)}`;
   const forward = result.hero === "grams" || (result.hero !== "cups" && result.direction !== "grams");
   const unit = lang === "en" ? "g" : copy.g;
   const compared = compareSugars(result)
     .map((row) => {
       const name = sugarName(row.ingredient, lang);
-      const value = forward ? `${heroGrams(row)} ${unit}` : `${cupAnswer(row)} ${copy.cup}`;
+      const value = forward ? `${heroGrams(row)} ${unit}` : `${cupAnswer(row)} ${cupWord(row, lang, copy.cup)}`;
       return { id: row.ingredient, name, value, ka: KA_GRAMS[row.ingredient] };
     });
   return {
