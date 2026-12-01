@@ -1,3 +1,5 @@
+import { toHalfWidth } from "./formula.mjs";
+
 export const G_PER_OZ = 28.35;
 export const CM_PER_IN = 2.54;
 export const MAX_ROWS = 6;
@@ -58,8 +60,11 @@ const COUNT_RE = /^(\d+)\s*(?:pizzas?|張|张)?$/i;
 
 const en = {
   h2: "Dough ball weight by pizza size",
+  lede: "Enter a pizza size to get the dough-ball weight in grams and ounces.",
   explain:
     "A thickness factor is ounces of dough per square inch of pizza (also called dough loading). A dough ball is the divided, rounded piece that is later stretched into one pizza.",
+  oneStyle: "This calculation uses one style at a time.",
+  colon: ": ",
   style: "Style",
   thickness: "Thickness",
   unit: "Unit",
@@ -90,11 +95,13 @@ const en = {
   customSentence:
     "Custom thickness factor. Ounces of dough per square inch of pizza; this replaces the thinner, standard, and thicker choices.",
   ownExplain: "Ounces of dough per square inch of the pizza you measured.",
-  middle: "middle",
-  lowEnd: "low end",
-  highEnd: "high end",
+  middle: "the middle of",
+  lowEnd: "the low end of",
+  highEnd: "the high end of",
+  towardLow: "toward the low end of",
+  towardHigh: "toward the high end of",
   rangeSentence:
-    "Ounces of dough per square inch of pizza; this is the {place} of the usual range {range} for this style.",
+    "Ounces of dough per square inch of pizza; this is {place} the usual range {range} for this style.",
   in: "in",
   cm: "cm",
   unitName: { in: "in", cm: "cm" },
@@ -136,11 +143,12 @@ const en = {
     cap: "Each dough ball must be 6000 g or less.",
     rect: "That size is a rectangle. Choose Sicilian pan.",
     "need-rect": "Enter a length and a width, such as 9x13.",
+    decimal: "Use a decimal point, for example 12.5.",
   },
   widgetSummary: "Not sure how many grams per ball? Set it from pizza size",
   widgetLink: "Other sizes, pans, or mixed batches →",
   guideBefore: "Not sure how many grams per ball?",
-  guideLink: "Use the dough ball weight guide",
+  guideLink: "Dough ball weight by pizza size",
   oven: "Oven",
   chartTitle: "Pizza dough ball size by pizza diameter",
   chartNote:
@@ -161,8 +169,11 @@ const en = {
 
 const zhCn = {
   h2: "按披萨尺寸算面团球重量",
+  lede: "输入披萨尺寸，算出面团球的克数和盎司。",
   explain:
     "厚度系数是每一平方英寸披萨用多少盎司面团，也叫铺面量。面团球是先分成一份、搓圆，之后再拉开成一张披萨的面团。",
+  oneStyle: "这一次只按一种风格来算。",
+  colon: "：",
   style: "风格",
   thickness: "厚薄",
   unit: "单位",
@@ -194,6 +205,8 @@ const zhCn = {
   middle: "中间",
   lowEnd: "偏低的一端",
   highEnd: "偏高的一端",
+  towardLow: "偏低一侧",
+  towardHigh: "偏高一侧",
   rangeSentence: "每一平方英寸披萨用多少盎司面团；这是这种风格常见范围 {range} 的{place}。",
   in: "英寸",
   cm: "厘米",
@@ -236,11 +249,12 @@ const zhCn = {
     cap: "每个面团球不能超过 6000 克。",
     rect: "这是长宽尺寸。请改选西西里盘烤。",
     "need-rect": "请输入长和宽，例如 9x13。",
+    decimal: "小数请用点，例如 12.5。",
   },
   widgetSummary: "不确定每球几克？按披萨尺寸来设定",
   widgetLink: "其他尺寸、烤盘或混合批次 →",
   guideBefore: "不确定每球几克？",
-  guideLink: "看面团球重量说明",
+  guideLink: "按披萨尺寸算面团球重量",
   oven: "烤箱",
   chartTitle: "按披萨直径看面团球大小",
   chartNote:
@@ -261,8 +275,11 @@ const zhCn = {
 
 const zhTw = {
   h2: "依披薩尺寸算麵團球重量",
+  lede: "輸入披薩尺寸，算出麵團球的克數和盎司。",
   explain:
     "厚度係數是每一平方英吋披薩用多少盎司麵團，也叫鋪麵量。麵團球是先分成一份、搓圓，之後再拉開成一張披薩的麵團。",
+  oneStyle: "這一次只按一種風格來算。",
+  colon: "：",
   style: "風格",
   thickness: "厚薄",
   unit: "單位",
@@ -270,7 +287,7 @@ const zhTw = {
   length: "長度",
   width: "寬度",
   count: "披薩張數",
-  addRow: "加一行",
+  addRow: "新增一列",
   remove: "移除",
   quick: "常用尺寸",
   advanced: "厚度係數（oz/in²）",
@@ -283,17 +300,19 @@ const zhTw = {
   totalDough: "麵團總重",
   factorUsed: "使用的厚度係數",
   custom: "自訂厚度係數",
-  seeRows: "見上面各行",
+  seeRows: "見上面各列",
   copy: "複製",
   copied: "已複製",
-  copyFail: "請選中文字再複製",
+  copyFail: "請選取文字再複製",
   useSicilian: "改用西西里盤烤",
-  mixedNote: "尺寸不一樣時，配方用的是平均每顆克數；請照上面各行把實際的球分開。",
+  mixedNote: "尺寸不一樣時，配方用的是平均每顆克數；請照上面各列把實際的球分開。",
   customSentence: "自訂厚度係數。這是每一平方英吋披薩用多少盎司麵團，用來代替偏薄、標準和偏厚。",
   ownExplain: "這是你量過的那張披薩，每一平方英吋用多少盎司麵團。",
   middle: "中間",
   lowEnd: "偏低的一端",
   highEnd: "偏高的一端",
+  towardLow: "偏低一側",
+  towardHigh: "偏高一側",
   rangeSentence: "每一平方英吋披薩用多少盎司麵團；這是這種風格常見範圍 {range} 的{place}。",
   in: "吋",
   cm: "公分",
@@ -336,11 +355,12 @@ const zhTw = {
     cap: "每顆麵團球不能超過 6000 克。",
     rect: "這是長寬尺寸。請改選西西里盤烤。",
     "need-rect": "請輸入長和寬，例如 9x13。",
+    decimal: "小數請用點，例如 12.5。",
   },
   widgetSummary: "不確定每顆幾克？依披薩尺寸來設定",
   widgetLink: "其他尺寸、烤盤或混合批次 →",
   guideBefore: "不確定每顆幾克？",
-  guideLink: "看麵團球重量說明",
+  guideLink: "依披薩尺寸算麵團球重量",
   oven: "烤箱",
   chartTitle: "依披薩直徑看麵團球大小",
   chartNote:
@@ -353,7 +373,7 @@ const zhTw = {
   sourceLinks: [
     "Pizza Today：麵團球重量",
     "Pizza Today：麵團球該多重",
-    "Pizza Making 論壇，話題 39674",
+    "Pizza Making 論壇，討論串 39674",
     "Pizza Making 論壇，話題 16216",
     "Pizza Making 論壇，話題 23401",
   ],
@@ -427,11 +447,24 @@ export function twelveInch() {
   };
 }
 
-function clean(raw) {
-  return String(raw ?? "")
-    .replace(/,/g, "")
+function normalize(raw) {
+  return toHalfWidth(String(raw ?? ""))
+    .replaceAll("\uFF58", "x")
+    .replaceAll("\uFF38", "x")
     .replace(/\s+/g, " ")
     .trim();
+}
+
+function stripThousands(text) {
+  return text.replace(/(\d),(?=\d{3}(?:\D|$))/g, "$1");
+}
+
+function clean(raw) {
+  return stripThousands(normalize(raw));
+}
+
+function decimalComma(text) {
+  return /\d,\d/.test(text) && !/\d,\d{3}(?:\D|$)/.test(text);
 }
 
 function unitFamily(token) {
@@ -456,6 +489,12 @@ function inRange(inches) {
   return inches >= 4 - 1e-9 && inches <= 36 + 1e-9;
 }
 
+function inchHint(size, unitToggle) {
+  if (size.explicit || unitToggle === "cm" || size.unit !== "in") return false;
+  const sides = size.shape === "rect" ? [size.a, size.b] : [size.a];
+  return sides.some((side) => side >= 25 && side <= 36);
+}
+
 function finishSize(size, unitToggle) {
   if (
     size.shape === "round" &&
@@ -471,12 +510,14 @@ function finishSize(size, unitToggle) {
     const inches = size.unit === "cm" ? side / CM_PER_IN : side;
     if (!inRange(inches)) return { ok: false, error: "range" };
   }
-  return { ok: true, ...size };
+  return { ok: true, ...size, hint: inchHint(size, unitToggle) };
 }
 
 export function parseSize(raw, unitToggle = "in") {
-  const text = clean(raw);
-  if (!text) return { ok: false, error: "empty" };
+  const original = normalize(raw);
+  if (!original) return { ok: false, error: "empty" };
+  if (decimalComma(original)) return { ok: false, error: "decimal" };
+  const text = stripThousands(original);
   const rect = text.match(RECT_RE);
   if (rect) {
     const unit = resolveUnit([rect[2], rect[4], rect[5]], unitToggle, true);
@@ -540,14 +581,21 @@ function isRectText(text) {
   return /(?:x|×|\*|by)/i.test(text);
 }
 
+function panIfNeeded(result, style) {
+  if (style === "sicilian" && result && !result.ok && (result.error === "parse" || result.error === "empty")) {
+    return { ok: false, error: "need-rect" };
+  }
+  return result;
+}
+
 function sizeOfRow(row, style, unitToggle) {
   const sizeText = clean(row.size);
   const widthText = clean(row.width);
   if (style === "sicilian" && widthText && sizeText && !isRectText(sizeText)) {
     const length = parseSize(sizeText, unitToggle);
     const width = parseSize(widthText, unitToggle);
-    if (!length.ok) return length;
-    if (!width.ok) return width;
+    if (!length.ok) return panIfNeeded(length, style);
+    if (!width.ok) return panIfNeeded(width, style);
     if (length.shape !== "round" || width.shape !== "round" || length.unit !== width.unit) {
       return { ok: false, error: "parse" };
     }
@@ -562,9 +610,9 @@ function sizeOfRow(row, style, unitToggle) {
       unitToggle,
     );
   }
-  if (!sizeText) return { ok: false, error: "empty" };
+  if (!sizeText) return panIfNeeded({ ok: false, error: "empty" }, style);
   const size = parseSize(sizeText, unitToggle);
-  if (!size.ok) return size;
+  if (!size.ok) return panIfNeeded(size, style);
   if (style === "sicilian" && size.shape === "round") return { ok: false, error: "need-rect" };
   if (size.shape === "rect" && style !== "sicilian") return { ok: false, error: "rect" };
   return size;
@@ -614,12 +662,33 @@ function factorRange(style) {
   return `${formatStyleFactor(factor.thinner)}–${formatStyleFactor(factor.thicker)}`;
 }
 
+function standardPlace(style) {
+  const factor = FACTORS[style];
+  const mid = (factor.thinner + factor.thicker) / 2;
+  if (Math.abs(factor.standard - mid) < 1e-9) return "middle";
+  return factor.standard > mid ? "towardHigh" : "towardLow";
+}
+
 function sentenceFor(lang, style, kind, tf) {
   const copy = TEXT[lang];
   if (kind === "custom") return copy.customSentence;
-  if (kind === "own") return `${copy.yourFactor}: ${tf.toFixed(4)} oz/in². ${copy.ownExplain}`;
-  const place = kind === "thinner" ? copy.lowEnd : kind === "thicker" ? copy.highEnd : copy.middle;
-  return copy.rangeSentence.replace("{place}", place).replace("{range}", factorRange(style));
+  if (kind === "own") return `${copy.yourFactor}${copy.colon}${tf.toFixed(4)} oz/in². ${copy.ownExplain}`;
+  const placeKey = kind === "thinner" ? "lowEnd" : kind === "thicker" ? "highEnd" : standardPlace(style);
+  return copy.rangeSentence.replace("{place}", copy[placeKey]).replace("{range}", factorRange(style));
+}
+
+export function fieldLabel(lang, kind, unit) {
+  const copy = TEXT[lang] || TEXT.en;
+  const name = unit === "cm" ? copy.unitName.cm : copy.unitName.in;
+  if ((lang || "en") === "en") return `${copy[kind]} (${name})`;
+  return `${copy[kind]}（${name}）`;
+}
+
+function weightPair(lang, grams, ounces) {
+  const shownGrams = formatGrams(grams);
+  const shownOz = Number(ounces).toFixed(1);
+  if (lang === "en") return `${shownGrams} g (${shownOz} oz)`;
+  return `${shownGrams} 克（${shownOz} 盎司）`;
 }
 
 function message(lang, error) {
@@ -674,7 +743,7 @@ function finishPlan(lang, style, kind, tf, rowsIn, unit, previews) {
       subtotalOz,
     });
   }
-  if (!parsed.length) return failed(lang, "empty", previews);
+  if (!parsed.length) return failed(lang, style === "sicilian" ? "need-rect" : "empty", previews);
   const totalBalls = parsed.reduce((sum, row) => sum + row.count, 0);
   if (totalBalls > 500) return failed(lang, "count-total", previews);
   const totalGrams = parsed.reduce((sum, row) => sum + row.subtotalGrams, 0);
@@ -692,9 +761,8 @@ function finishPlan(lang, style, kind, tf, rowsIn, unit, previews) {
   const handoff = HANDOFF[style];
   const href = `/${lang}/${SLUGS[handoff][lang]}/?balls=${totalBalls}&g=${queryG}`;
   const tfText = kind === "custom" || kind === "own" ? tf.toFixed(4) : formatStyleFactor(tf);
-  const perBallText = mixed
-    ? copy.seeRows
-    : `${formatGrams(rows[0].grams)} g（${rows[0].ounces.toFixed(1)} oz）`;
+  const perBallText = mixed ? copy.seeRows : weightPair(lang, rows[0].grams, rows[0].ounces);
+  const hint = parsed.some((row) => row.size.hint) ? copy.errors["looks-cm"] : "";
   const copyText = [...rows.map((row) => row.line), `Total: ${totalOz.toFixed(1)} oz`].join("\n");
   return {
     ok: true,
@@ -718,6 +786,7 @@ function finishPlan(lang, style, kind, tf, rowsIn, unit, previews) {
     copy: copyText,
     queryG,
     style,
+    hint,
   };
 }
 
@@ -752,31 +821,31 @@ export function computePlan(input) {
   return finishPlan(lang, style, kind, tf, rows, unit, previews);
 }
 
+function factorPair(lang, tfText, metricText) {
+  if (lang === "en") return `${tfText} oz/in² (${metricText} g/cm²)`;
+  return `${tfText} 盎司/in²（${metricText} 克/cm²）`;
+}
+
 export function resultInner(plan) {
   const copy = TEXT[plan.lang] || TEXT.en;
   if (!plan.ok) {
     if (!plan.errorText) return "";
-    const extra =
-      plan.error === "rect"
-        ? `<p><button type="button" class="secondary" id="bw-use-sicilian">${escapeHtml(copy.useSicilian)}</button></p>`
-        : "";
-    return `<p class="error" role="alert">${escapeHtml(plan.errorText)}</p>${extra}`;
+    return `<p class="error" role="alert">${escapeHtml(plan.errorText)}</p>`;
   }
   const rows = plan.rows.map((row) => `<p class="row-line">${escapeHtml(row.line)}</p>`).join("");
   const mixed = plan.mixed ? `<p>${escapeHtml(copy.mixedNote)}</p>` : "";
   const factorLabel = plan.tfKind === "custom" ? copy.custom : copy.factorUsed;
-  return `${rows}
+  const total = weightPair(plan.lang, plan.totalGrams, plan.totalOz);
+  const hint = plan.hint ? `<p class="hint">${escapeHtml(plan.hint)}</p>` : "";
+  return `${hint}${rows}
 <dl>
 <div><dt>${escapeHtml(copy.doughBall)}</dt><dd>${escapeHtml(plan.perBallText)}</dd></div>
 <div><dt>${escapeHtml(copy.ballCount)}</dt><dd>${plan.totalBalls}</dd></div>
-<div><dt>${escapeHtml(copy.totalDough)}</dt><dd>${escapeHtml(formatGrams(plan.totalGrams))} g（${plan.totalOz.toFixed(1)} oz）</dd></div>
-<div><dt>${escapeHtml(factorLabel)}</dt><dd>${escapeHtml(plan.tfText)} oz/in²（${escapeHtml(plan.metricText)} g/cm²）</dd></div>
+<div><dt>${escapeHtml(copy.totalDough)}</dt><dd>${escapeHtml(total)}</dd></div>
+<div><dt>${escapeHtml(factorLabel)}</dt><dd>${escapeHtml(factorPair(plan.lang, plan.tfText, plan.metricText))}</dd></div>
 </dl>
 <p>${escapeHtml(plan.sentence)}</p>
-${mixed}
-<p class="actions"><a id="bw-handoff" href="${escapeHtml(plan.href)}">${escapeHtml(plan.button)}</a></p>
-<p class="actions"><button type="button" id="bw-copy">${escapeHtml(copy.copy)}</button></p>
-<textarea id="bw-copy-text" hidden readonly></textarea>`;
+${mixed}`;
 }
 
 export function readBallQuery(search) {
@@ -813,7 +882,7 @@ export function compactPlan({ styleId, oven, sizeText, unit = "in", lang = "en" 
     rows: [{ size: sizeText, width: "", count: "1" }],
   });
   if (!plan.ok) return plan;
-  return { ok: true, grams: plan.rows[0].grams, ounces: plan.rows[0].ounces };
+  return { ok: true, grams: plan.rows[0].grams, ounces: plan.rows[0].ounces, hint: plan.hint || "" };
 }
 
 export function compactApply(state, sizeText) {
@@ -841,6 +910,7 @@ export function compactApply(state, sizeText) {
     wrote: true,
     error: null,
     errorText: "",
+    hint: plan.hint || "",
   };
 }
 

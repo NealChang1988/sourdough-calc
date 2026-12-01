@@ -31,16 +31,47 @@
 <main id="main">
 <nav class="crumb" aria-label="目前位置"><a href="/zh-tw/">麵團計算器</a></nav>
 <h1>披薩麵團計算</h1>
-<p>每種風格有自己的水合、鹽和酵母。酸種披薩用酸種，不加酵母。每球重量從這種餅常用的大小開始，小的那不勒斯、大一些的紐約風圓餅，或一份盤烤。球數和每球克數都可以改，計算器會按總重量反推麵粉。</p>
+
 <section id="dough-ball-weight" class="ball-weight">
 <h2>依披薩尺寸算麵團球重量</h2>
-<p>厚度係數是每一平方英吋披薩用多少盎司麵團，也叫鋪麵量。麵團球是先分成一份、搓圓，之後再拉開成一張披薩的麵團。</p>
-<section id="twelve-inch-ounces">
-<h3>12 吋盎司速查</h3>
-<div class="chart-scroll"><table class="chart"><thead><tr><th>12 吋餅皮</th><th>盎司（常見範圍）</th><th>大約（克）</th></tr></thead><tbody><tr><td>薄皮</td><td>9–11 盎司</td><td>≈ 255–310 克</td></tr><tr><td>中等</td><td>12–16 盎司</td><td>≈ 340–455 克</td></tr><tr><td>厚餅</td><td>16–20+ 盎司</td><td>≈ 455–570+ 克</td></tr></tbody></table></div>
-<p>這些範圍是 12 吋披薩的常見起點，並沒有鎖死某一種風格。</p><p>本頁的尺寸計算器（依披薩尺寸算麵團球重量）會同時給出克和盎司。12 吋、標準厚薄時，現在大約是那不勒斯 8.8 盎司（250 克）、紐約風 10.2 盎司（289 克）、薄脆皮 7.4 盎司（208 克）。這些數字可以落在上面的常見範圍之外，這沒有問題。</p><p>各個風格的配方計算器按克計算。本站那裡的起步球重是：250 克約 8.8 盎司（那不勒斯和當日；比薄皮常見的 9–11 盎司略少，想進入那一檔就把克數調高），400 克約 14.1 盎司（紐約風，落在中等的 12–16 盎司裡），450 克約 15.9 盎司（西西里）。450 克是給長方形烤盤的，不是 12 吋圓餅。換算用的是尺寸計算器已經在用的每盎司 28.35 克。8.8、14.1 和 15.9 都是大約的數。</p>
+<p class="ball-lede">輸入披薩尺寸，算出麵團球的克數和盎司。</p>
+<form id="ball-weight" data-lang="zh-tw">
+<div class="ball-top">
+<div>
+<fieldset class="modes">
+<legend>單位</legend>
+<label><input type="radio" name="bw-unit" value="in" checked> 吋</label>
+<label><input type="radio" name="bw-unit" value="cm"> 公分</label>
+</fieldset>
+<div id="bw-rows">
+<div class="ball-size-row" data-row>
+<label class="field"><span class="label" data-size-label>披薩直徑（吋）</span><input data-size inputmode="decimal" value="12"></label>
+<label class="field" data-width-field hidden><span class="label" data-width-label>寬度（吋）</span><input data-width inputmode="decimal"></label>
+<label class="field"><span class="label">披薩張數</span><input data-count inputmode="numeric" value="4"></label>
+<button type="button" class="secondary" data-remove disabled>移除</button>
+</div>
+</div>
+</div>
+<section class="card result" id="bw-result" aria-live="polite">
+<div id="bw-result-body"><p class="row-line">紐約風 · 12 吋 · 標準：每顆 289 克（10.2 盎司）× 4 = 1,156 克（40.7 盎司）</p>
+<dl>
+<div><dt>每顆麵團球重量</dt><dd>289 克（10.2 盎司）</dd></div>
+<div><dt>麵團球數量</dt><dd>4</dd></div>
+<div><dt>麵團總重</dt><dd>1,156 克（40.7 盎司）</dd></div>
+<div><dt>使用的厚度係數</dt><dd>0.090 盎司/in²（0.395 克/cm²）</dd></div>
+</dl>
+<p>每一平方英吋披薩用多少盎司麵團；這是這種風格常見範圍 0.075–0.105 的中間。</p>
+</div>
+<div class="actions">
+<a id="bw-handoff" class="go" href="/zh-tw/niuyue-pisa/?balls=4&amp;g=289">帶入紐約風配方</a>
+<button type="button" id="bw-copy" class="secondary">複製</button>
+<button type="button" class="secondary" id="bw-use-sicilian" hidden>改用西西里盤烤</button>
+</div>
+<textarea id="bw-copy-text" hidden readonly></textarea>
 </section>
-<form id="ball-weight" data-lang="zh-tw" autocomplete="off">
+</div>
+<p class="actions ball-add"><button type="button" class="secondary" id="bw-add">新增一列</button></p>
+<p class="hint">這一次只按一種風格來算。</p>
 <fieldset class="modes">
 <legend>風格</legend>
 <label><input type="radio" name="bw-style" value="neo-hot"> 那不勒斯（超高溫爐，約 430°C）</label><label><input type="radio" name="bw-style" value="neo-home"> 那不勒斯（家用烤箱）</label><label><input type="radio" name="bw-style" value="new-york" checked> 紐約風</label><label><input type="radio" name="bw-style" value="thin"> 薄皮（酥脆）</label><label><input type="radio" name="bw-style" value="thick"> 厚圓餅</label><label><input type="radio" name="bw-style" value="sicilian"> 西西里盤烤（長方盤）</label><label><input type="radio" name="bw-style" value="own"> 用我自己的重量</label>
@@ -49,52 +80,31 @@
 <legend>厚薄</legend>
 <label><input type="radio" name="bw-thickness" value="thinner"> <span class="notch"><span>偏薄</span><span class="hint" data-preview="thinner">240 g</span></span></label><label><input type="radio" name="bw-thickness" value="standard" checked> <span class="notch"><span>標準</span><span class="hint" data-preview="standard">289 g</span></span></label><label><input type="radio" name="bw-thickness" value="thicker"> <span class="notch"><span>偏厚</span><span class="hint" data-preview="thicker">337 g</span></span></label>
 </fieldset>
-<fieldset class="modes">
-<legend>單位</legend>
-<label><input type="radio" name="bw-unit" value="in" checked> 吋</label>
-<label><input type="radio" name="bw-unit" value="cm"> 公分</label>
-</fieldset>
-<div id="bw-rows">
-<div class="ball-size-row" data-row>
-<label class="field"><span class="label" data-size-label>披薩直徑</span><input data-size inputmode="decimal" autocomplete="off" value="12"></label>
-<label class="field" data-width-field hidden><span class="label">寬度</span><input data-width inputmode="decimal" autocomplete="off"></label>
-<label class="field"><span class="label">披薩張數</span><input data-count inputmode="numeric" autocomplete="off" value="4"></label>
-<button type="button" class="secondary" data-remove disabled>移除</button>
-</div>
-</div>
-<p class="actions"><button type="button" class="secondary" id="bw-add">加一行</button></p>
 <p class="hint">常用尺寸</p>
 <div class="chips" data-quick-unit="in"><button type="button" data-quick="8">8</button><button type="button" data-quick="10">10</button><button type="button" data-quick="12">12</button><button type="button" data-quick="14">14</button><button type="button" data-quick="16">16</button><button type="button" data-quick="18">18</button></div>
 <div class="chips" data-quick-unit="cm" hidden><button type="button" data-quick="20">20</button><button type="button" data-quick="25">25</button><button type="button" data-quick="30">30</button><button type="button" data-quick="35">35</button><button type="button" data-quick="40">40</button></div>
 <details>
 <summary>厚度係數（oz/in²）</summary>
-<label class="field"><span class="label">厚度係數（oz/in²）</span><input data-custom-tf inputmode="decimal" autocomplete="off"></label>
+<label class="field"><span class="label">厚度係數（oz/in²）</span><input data-custom-tf inputmode="decimal"></label>
 <p class="hint" data-tf-metric>≈ 0.395 g/cm²</p>
 </details>
 <div id="bw-own" hidden>
-<label class="field"><span class="label">已知的麵團球重量</span><input data-known inputmode="decimal" autocomplete="off"></label>
+<label class="field"><span class="label">已知的麵團球重量</span><input data-known inputmode="decimal"></label>
 <fieldset class="modes">
 <legend>重量單位</legend>
 <label><input type="radio" name="bw-weight-unit" value="g" checked> g</label>
 <label><input type="radio" name="bw-weight-unit" value="oz"> oz</label>
 </fieldset>
-<label class="field"><span class="label">這個重量對應的尺寸</span><input data-reference inputmode="decimal" autocomplete="off"></label>
+<label class="field"><span class="label">這個重量對應的尺寸</span><input data-reference inputmode="decimal"></label>
 <p data-own-tf></p>
 </div>
 </form>
-<section class="card result" id="bw-result" aria-live="polite">
-<p class="row-line">紐約風 · 12 吋 · 標準：每顆 289 克（10.2 盎司）× 4 = 1,156 克（40.7 盎司）</p>
-<dl>
-<div><dt>每顆麵團球重量</dt><dd>289 g（10.2 oz）</dd></div>
-<div><dt>麵團球數量</dt><dd>4</dd></div>
-<div><dt>麵團總重</dt><dd>1,156 g（40.7 oz）</dd></div>
-<div><dt>使用的厚度係數</dt><dd>0.090 oz/in²（0.395 g/cm²）</dd></div>
-</dl>
-<p>每一平方英吋披薩用多少盎司麵團；這是這種風格常見範圍 0.075–0.105 的中間。</p>
-
-<p class="actions"><a id="bw-handoff" href="/zh-tw/niuyue-pisa/?balls=4&amp;g=289">帶入紐約風配方</a></p>
-<p class="actions"><button type="button" id="bw-copy">複製</button></p>
-<textarea id="bw-copy-text" hidden readonly></textarea>
+<p>每種風格有自己的水合、鹽和酵母。酸種披薩用酸種，不加酵母。每球重量從這種餅常用的大小開始，小的那不勒斯、大一些的紐約風圓餅，或一份盤烤。球數和每球克數都可以改，計算器會按總重量反推麵粉。</p>
+<p>厚度係數是每一平方英吋披薩用多少盎司麵團，也叫鋪麵量。麵團球是先分成一份、搓圓，之後再拉開成一張披薩的麵團。</p>
+<section id="twelve-inch-ounces">
+<h3>12 吋盎司速查</h3>
+<div class="chart-scroll"><table class="chart"><thead><tr><th>12 吋餅皮</th><th>盎司（常見範圍）</th><th>大約（克）</th></tr></thead><tbody><tr><td>薄皮</td><td>9–11 盎司</td><td>≈ 255–310 克</td></tr><tr><td>中等</td><td>12–16 盎司</td><td>≈ 340–455 克</td></tr><tr><td>厚餅</td><td>16–20+ 盎司</td><td>≈ 455–570+ 克</td></tr></tbody></table></div>
+<p>這些範圍是 12 吋披薩的常見起點，並沒有鎖死某一種風格。</p><p>本頁的尺寸計算器（依披薩尺寸算麵團球重量）會同時給出克和盎司。12 吋、標準厚薄時，現在大約是那不勒斯 8.8 盎司（250 克）、紐約風 10.2 盎司（289 克）、薄脆皮 7.4 盎司（208 克）。這些數字可以落在上面的常見範圍之外，這沒有問題。</p><p>各個風格的配方計算器按克計算。本站那裡的起步球重是：250 克約 8.8 盎司（那不勒斯和當日；比薄皮常見的 9–11 盎司略少，想進入那一檔就把克數調高），400 克約 14.1 盎司（紐約風，落在中等的 12–16 盎司裡），450 克約 15.9 盎司（西西里）。450 克是給長方形烤盤的，不是 12 吋圓餅。換算用的是尺寸計算器已經在用的每盎司 28.35 克。8.8、14.1 和 15.9 都是大約的數。</p>
 </section>
 <h3>12 吋披薩要用多少麵團？</h3>
 <p>一張 12 吋披薩，那不勒斯大約要 250 克（8.8 盎司）麵團，紐約風大約 289 克（10.2 盎司），薄而脆的餅皮大約 208 克（7.4 盎司）。厚一點的盤烤會更多。</p>
@@ -104,10 +114,10 @@
 <p>紐約風 289 克，那不勒斯 250 克，薄脆皮 208 克。</p>
 <section class="faq"><h2>常見問題</h2><h3>這個計算器用盎司還是克？</h3><p>這一頁的尺寸計算器同時顯示克和盎司。紐約風、那不勒斯和其他風格的配方計算器按每個麵團球的克數計算。250 克大約 8.8 盎司；400 克大約 14.1 盎司。</p></section>
 <h2>依披薩直徑看麵團球大小</h2>
-<div class="chart-scroll"><table class="chart"><thead><tr><th>直徑</th><th>那不勒斯（超高溫爐）</th><th>紐約風</th><th>薄皮（酥脆）</th></tr></thead><tbody><tr><td>8 吋（約 20 公分）</td><td>111 g／3.9 oz</td><td>128 g／4.5 oz</td><td>93 g／3.3 oz</td></tr><tr><td>10 吋（約 25 公分）</td><td>174 g／6.1 oz</td><td>200 g／7.1 oz</td><td>145 g／5.1 oz</td></tr><tr><td>12 吋（約 30 公分）</td><td>250 g／8.8 oz</td><td>289 g／10.2 oz</td><td>208 g／7.4 oz</td></tr><tr><td>14 吋（約 36 公分）</td><td>340 g／12.0 oz</td><td>393 g／13.9 oz</td><td>284 g／10.0 oz</td></tr><tr><td>16 吋（約 41 公分）</td><td>445 g／15.7 oz</td><td>513 g／18.1 oz</td><td>371 g／13.1 oz</td></tr><tr><td>18 吋（約 46 公分）</td><td>563 g／19.8 oz</td><td>649 g／22.9 oz</td><td>469 g／16.5 oz</td></tr></tbody></table></div>
+<div class="chart-scroll"><table class="chart"><thead><tr><th>直徑</th><th>那不勒斯（超高溫爐）</th><th>紐約風</th><th>薄皮（酥脆）</th></tr></thead><tbody><tr><td>8 吋（約 20 公分）</td><td>111 g / 3.9 oz</td><td>128 g / 4.5 oz</td><td>93 g / 3.3 oz</td></tr><tr><td>10 吋（約 25 公分）</td><td>174 g / 6.1 oz</td><td>200 g / 7.1 oz</td><td>145 g / 5.1 oz</td></tr><tr><td>12 吋（約 30 公分）</td><td>250 g / 8.8 oz</td><td>289 g / 10.2 oz</td><td>208 g / 7.4 oz</td></tr><tr><td>14 吋（約 36 公分）</td><td>340 g / 12.0 oz</td><td>393 g / 13.9 oz</td><td>284 g / 10.0 oz</td></tr><tr><td>16 吋（約 41 公分）</td><td>445 g / 15.7 oz</td><td>513 g / 18.1 oz</td><td>371 g / 13.1 oz</td></tr><tr><td>18 吋（約 46 公分）</td><td>563 g / 19.8 oz</td><td>649 g / 22.9 oz</td><td>469 g / 16.5 oz</td></tr></tbody></table></div>
 <p>8、10、12、14、16、18 吋大約是 20、25、30、36、41、46 公分。表裡的克數是按英吋尺寸算的。</p>
 <h2>數字從哪來</h2>
-<p>麵團球的盎司＝披薩面積（平方英吋）× 厚度係數（每平方英吋幾盎司）。克數＝盎司 × 28.35。</p><p>每個標準係數，是公開範圍的中間值，或是來源給出的單一數字。</p><p>數字來自 Pizza Today 和 Pizza Making 論壇：<a href="https://pizzatoday.com/news/dough-ball-weights/130504/">Pizza Today：麵團球重量</a>、<a href="https://pizzatoday.com/news/the-perfect-pizza-dough-ball-weight-knead-to-know/614869/">Pizza Today：麵團球該多重</a>、<a href="https://www.pizzamaking.com/forum/index.php/topic,39674.0.html">Pizza Making 論壇，話題 39674</a>、<a href="https://www.pizzamaking.com/forum/index.php/topic,16216.0.html">Pizza Making 論壇，話題 16216</a>、<a href="https://www.pizzamaking.com/forum/index.php?topic=23401.0">Pizza Making 論壇，話題 23401</a>。</p><p>這是起點，不是規定。請按你的烤箱和手感再調整。</p><p>紐約風的數字，各來源並不一致。有些店的西西里比 0.12–0.15 oz/in² 更厚。有些師傅做那不勒斯時，寧可直接選一顆球的重量，不用厚度係數。Lehmann 說的「直徑每一英吋 1 盎司」比這些標準更重，這裡不把它當預設。</p>
+<p>麵團球的盎司＝披薩面積（平方英吋）× 厚度係數（每平方英吋幾盎司）。克數＝盎司 × 28.35。</p><p>每個標準係數，是公開範圍的中間值，或是來源給出的單一數字。</p><p>數字來自 Pizza Today 和 Pizza Making 論壇：<a href="https://pizzatoday.com/news/dough-ball-weights/130504/">Pizza Today：麵團球重量</a>、<a href="https://pizzatoday.com/news/the-perfect-pizza-dough-ball-weight-knead-to-know/614869/">Pizza Today：麵團球該多重</a>、<a href="https://www.pizzamaking.com/forum/index.php/topic,39674.0.html">Pizza Making 論壇，討論串 39674</a>、<a href="https://www.pizzamaking.com/forum/index.php/topic,16216.0.html">Pizza Making 論壇，話題 16216</a>、<a href="https://www.pizzamaking.com/forum/index.php?topic=23401.0">Pizza Making 論壇，話題 23401</a>。</p><p>這是起點，不是規定。請按你的烤箱和手感再調整。</p><p>紐約風的數字，各來源並不一致。有些店的西西里比 0.12–0.15 oz/in² 更厚。有些師傅做那不勒斯時，寧可直接選一顆球的重量，不用厚度係數。Lehmann 說的「直徑每一英吋 1 盎司」比這些標準更重，這裡不把它當預設。</p>
 </section>
 <script type="module" src="/assets/ball-weight.js"></script><section class="related"><ul class="link-list"><li><a href="/zh-tw/nabulesi-pisa/">那不勒斯披薩麵團</a></li><li><a href="/zh-tw/niuyue-pisa/">紐約風披薩麵團</a></li><li><a href="/zh-tw/luoma-pan-pisa/">羅馬盤披薩麵團</a></li><li><a href="/zh-tw/xixili-pisa/">西西里披薩麵團</a></li><li><a href="/zh-tw/baopi-pisa/">薄皮披薩麵團</a></li><li><a href="/zh-tw/suanzhong-pisa/">酸種披薩麵團</a></li><li><a href="/zh-tw/dangri-pisa/">當日披薩麵團</a></li><li><a href="/zh-tw/lengcang-pisa/">冷藏發酵披薩麵團</a></li><li><a href="/zh-tw/pisa-miantuan/">披薩麵團烘焙百分比</a></li></ul></section>
 

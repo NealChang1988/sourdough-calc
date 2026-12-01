@@ -639,7 +639,8 @@ export function renderPage(page, lang) {
   const cups = pages.find((item) => item.id === "cups");
   const weigh = { done: page.kind === "convert" || page.kind === "butter" || page.kind === "spoons" || page.kind === "feed" || page.kind === "sugar" || page.kind === "flour" || page.kind === "oven" || page.kind === "scale", href: pagePath(lang, cups.slug[lang]) };
   const guide = LINK_STYLES.has(page.styleId) ? renderBallGuide(lang, ballHubHref(lang)) : "";
-  const introHtml = `${linkedIntro(page, lang, weigh)}${guide}`;
+  const pizzaHub = page.id === "hub-pizza";
+  const introHtml = pizzaHub ? "" : `${linkedIntro(page, lang, weigh)}${guide}`;
   let inner = "";
   if (page.kind === "convert") {
     inner = renderCupsInner(lang);
@@ -665,7 +666,9 @@ export function renderPage(page, lang) {
         return `<section class="related">${heading}${linkList(group.pages, lang)}</section>`;
       })
       .join("");
-    const ball = page.id === "hub-pizza" ? renderBallWeight(lang) : "";
+    const ball = pizzaHub
+      ? renderBallWeight(lang).replace("<!--hub-intro-->", linkedIntro(page, lang, weigh))
+      : "";
     inner = `${ball}${page.preset ? calculator(page, lang) : ""}${groups}${faqSection(page, lang)}`;
   } else {
     inner = `${calculator(page, lang)}${adjustSection(page, lang, weigh)}${methodSection(page, lang, weigh)}${faqSection(page, lang)}`;

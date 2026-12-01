@@ -6,6 +6,7 @@ import {
   chartRows,
   computePlan,
   escapeHtml,
+  fieldLabel,
   formatFactorMetric,
   formatGrams,
   resultInner,
@@ -121,7 +122,7 @@ function chartHtml(lang) {
           : lang === "zh-tw"
             ? `${row.inches} 吋（約 ${row.cmAbout} 公分）`
             : `${row.inches} in (≈${row.cmAbout} cm)`;
-      const cell = (ball) => `${formatGrams(ball.grams)} g／${oz(ball)} oz`;
+      const cell = (ball) => `${formatGrams(ball.grams)} g / ${oz(ball)} oz`;
       return `<tr><td>${escapeHtml(diameter)}</td><td>${cell(row.neo)}</td><td>${cell(row.ny)}</td><td>${cell(row.thin)}</td></tr>`;
     })
     .join("");
@@ -183,9 +184,36 @@ export function renderBallWeight(lang) {
   const spoken = answers(lang);
   return `<section id="dough-ball-weight" class="ball-weight">
 <h2>${escapeHtml(copy.h2)}</h2>
-<p>${escapeHtml(copy.explain)}</p>
-${twelveInchBlock(lang)}
-<form id="ball-weight" data-lang="${lang}" autocomplete="off">
+<p class="ball-lede">${escapeHtml(copy.lede)}</p>
+<form id="ball-weight" data-lang="${lang}">
+<div class="ball-top">
+<div>
+<fieldset class="modes">
+<legend>${escapeHtml(copy.unit)}</legend>
+${radioRow("bw-unit", "in", copy.unitName.in, true)}
+${radioRow("bw-unit", "cm", copy.unitName.cm, false)}
+</fieldset>
+<div id="bw-rows">
+<div class="ball-size-row" data-row>
+<label class="field"><span class="label" data-size-label>${escapeHtml(fieldLabel(lang, "diameter", "in"))}</span><input data-size inputmode="decimal" value="12"></label>
+<label class="field" data-width-field hidden><span class="label" data-width-label>${escapeHtml(fieldLabel(lang, "width", "in"))}</span><input data-width inputmode="decimal"></label>
+<label class="field"><span class="label">${escapeHtml(copy.count)}</span><input data-count inputmode="numeric" value="4"></label>
+<button type="button" class="secondary" data-remove disabled>${escapeHtml(copy.remove)}</button>
+</div>
+</div>
+</div>
+<section class="card result" id="bw-result" aria-live="polite">
+<div id="bw-result-body">${resultInner(plan)}</div>
+<div class="actions">
+<a id="bw-handoff" class="go" href="${escapeHtml(plan.href)}">${escapeHtml(plan.button)}</a>
+<button type="button" id="bw-copy" class="secondary">${escapeHtml(copy.copy)}</button>
+<button type="button" class="secondary" id="bw-use-sicilian" hidden>${escapeHtml(copy.useSicilian)}</button>
+</div>
+<textarea id="bw-copy-text" hidden readonly></textarea>
+</section>
+</div>
+<p class="actions ball-add"><button type="button" class="secondary" id="bw-add">${escapeHtml(copy.addRow)}</button></p>
+<p class="hint">${escapeHtml(copy.oneStyle)}</p>
 <fieldset class="modes">
 <legend>${escapeHtml(copy.style)}</legend>
 ${styles}
@@ -194,42 +222,28 @@ ${styles}
 <legend>${escapeHtml(copy.thickness)}</legend>
 ${notches}
 </fieldset>
-<fieldset class="modes">
-<legend>${escapeHtml(copy.unit)}</legend>
-${radioRow("bw-unit", "in", copy.unitName.in, true)}
-${radioRow("bw-unit", "cm", copy.unitName.cm, false)}
-</fieldset>
-<div id="bw-rows">
-<div class="ball-size-row" data-row>
-<label class="field"><span class="label" data-size-label>${escapeHtml(copy.diameter)}</span><input data-size inputmode="decimal" autocomplete="off" value="12"></label>
-<label class="field" data-width-field hidden><span class="label">${escapeHtml(copy.width)}</span><input data-width inputmode="decimal" autocomplete="off"></label>
-<label class="field"><span class="label">${escapeHtml(copy.count)}</span><input data-count inputmode="numeric" autocomplete="off" value="4"></label>
-<button type="button" class="secondary" data-remove disabled>${escapeHtml(copy.remove)}</button>
-</div>
-</div>
-<p class="actions"><button type="button" class="secondary" id="bw-add">${escapeHtml(copy.addRow)}</button></p>
 <p class="hint">${escapeHtml(copy.quick)}</p>
 <div class="chips" data-quick-unit="in">${[8, 10, 12, 14, 16, 18].map((n) => `<button type="button" data-quick="${n}">${n}</button>`).join("")}</div>
 <div class="chips" data-quick-unit="cm" hidden>${[20, 25, 30, 35, 40].map((n) => `<button type="button" data-quick="${n}">${n}</button>`).join("")}</div>
 <details>
 <summary>${escapeHtml(copy.advanced)}</summary>
-<label class="field"><span class="label">${escapeHtml(copy.advanced)}</span><input data-custom-tf inputmode="decimal" autocomplete="off"></label>
+<label class="field"><span class="label">${escapeHtml(copy.advanced)}</span><input data-custom-tf inputmode="decimal"></label>
 <p class="hint" data-tf-metric>≈ ${formatFactorMetric(FACTORS["new-york"].standard)} g/cm²</p>
 </details>
 <div id="bw-own" hidden>
-<label class="field"><span class="label">${escapeHtml(copy.known)}</span><input data-known inputmode="decimal" autocomplete="off"></label>
+<label class="field"><span class="label">${escapeHtml(copy.known)}</span><input data-known inputmode="decimal"></label>
 <fieldset class="modes">
 <legend>${escapeHtml(copy.weightUnit)}</legend>
 ${radioRow("bw-weight-unit", "g", "g", true)}
 ${radioRow("bw-weight-unit", "oz", "oz", false)}
 </fieldset>
-<label class="field"><span class="label">${escapeHtml(copy.knownSize)}</span><input data-reference inputmode="decimal" autocomplete="off"></label>
+<label class="field"><span class="label">${escapeHtml(copy.knownSize)}</span><input data-reference inputmode="decimal"></label>
 <p data-own-tf></p>
 </div>
 </form>
-<section class="card result" id="bw-result" aria-live="polite">
-${resultInner(plan)}
-</section>
+<!--hub-intro-->
+<p>${escapeHtml(copy.explain)}</p>
+${twelveInchBlock(lang)}
 <h3>${escapeHtml(copy.qDough)}</h3>
 <p>${escapeHtml(spoken.dough)}</p>
 <h3>${escapeHtml(copy.qOz)}</h3>
@@ -251,13 +265,13 @@ export function renderBallWidget(lang, styleId, hubHref) {
     styleId === "neapolitan"
       ? `<fieldset class="modes"><legend>${escapeHtml(copy.oven)}</legend>${radioRow("bw-oven", "hot", copy.styleOption["neo-hot"], true)}${radioRow("bw-oven", "home", copy.styleOption["neo-home"], false)}</fieldset>`
       : "";
-  const sizeLabel = styleId === "sicilian" ? `${copy.length} × ${copy.width}` : copy.diameter;
   return `<details data-ball-widget data-style="${escapeHtml(styleId)}">
 <summary>${escapeHtml(copy.widgetSummary)}</summary>
 <div class="fields">
 ${oven}
-<label class="field"><span class="label">${escapeHtml(sizeLabel)}</span><input data-widget-size inputmode="decimal" autocomplete="off">${styleId === "sicilian" ? `<span class="hint">9x13</span>` : ""}</label>
+<label class="field"><span class="label">${escapeHtml(styleId === "sicilian" ? fieldLabel(lang, "length", "in") : fieldLabel(lang, "diameter", "in"))}</span><input data-widget-size inputmode="decimal">${styleId === "sicilian" ? `<span class="hint">9x13</span>` : ""}</label>
 <p class="error" data-widget-error hidden></p>
+<p class="hint" data-widget-hint hidden></p>
 <p><a href="${escapeHtml(hubHref)}">${escapeHtml(copy.widgetLink)}</a></p>
 </div>
 </details>`;
