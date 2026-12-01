@@ -28,22 +28,87 @@ function answers(lang) {
   if (lang === "zh-cn") {
     return {
       dough: `一张 12 英寸披萨，那不勒斯大约要 ${balls.neo.grams} 克（${oz(balls.neo)} 盎司）面团，纽约风大约 ${balls.ny.grams} 克（${oz(balls.ny)} 盎司），薄而脆的饼皮大约 ${balls.thin.grams} 克（${oz(balls.thin)} 盎司）。厚一点的盘烤会更多。`,
-      ounces: `纽约风约 ${oz(balls.ny)} 盎司，那不勒斯约 ${oz(balls.neo)} 盎司，薄脆皮约 ${oz(balls.thin)} 盎司。`,
+      ounces: `纽约风约 ${oz(balls.ny)} 盎司，那不勒斯约 ${oz(balls.neo)} 盎司，薄脆皮约 ${oz(balls.thin)} 盎司。这些是本页尺寸计算器在 12 英寸、标准厚薄下的结果。12 英寸披萨还有一份常见范围，见上面的表：薄皮 9–11 盎司，中等 12–16 盎司，厚饼 16–20 盎司以上。各风格的配方计算器仍按克计算。`,
       grams: `纽约风 ${balls.ny.grams} 克，那不勒斯 ${balls.neo.grams} 克，薄脆皮 ${balls.thin.grams} 克。`,
     };
   }
   if (lang === "zh-tw") {
     return {
       dough: `一張 12 吋披薩，那不勒斯大約要 ${balls.neo.grams} 克（${oz(balls.neo)} 盎司）麵團，紐約風大約 ${balls.ny.grams} 克（${oz(balls.ny)} 盎司），薄而脆的餅皮大約 ${balls.thin.grams} 克（${oz(balls.thin)} 盎司）。厚一點的盤烤會更多。`,
-      ounces: `紐約風約 ${oz(balls.ny)} 盎司，那不勒斯約 ${oz(balls.neo)} 盎司，薄脆皮約 ${oz(balls.thin)} 盎司。`,
+      ounces: `紐約風約 ${oz(balls.ny)} 盎司，那不勒斯約 ${oz(balls.neo)} 盎司，薄脆皮約 ${oz(balls.thin)} 盎司。這些是本頁尺寸計算器在 12 吋、標準厚薄下的結果。12 吋披薩還有一份常見範圍，見上面的表：薄皮 9–11 盎司，中等 12–16 盎司，厚餅 16–20 盎司以上。各風格的配方計算器仍按克計算。`,
       grams: `紐約風 ${balls.ny.grams} 克，那不勒斯 ${balls.neo.grams} 克，薄脆皮 ${balls.thin.grams} 克。`,
     };
   }
   return {
     dough: `A 12-inch pizza needs about ${balls.neo.grams} g (${oz(balls.neo)} oz) of dough for Neapolitan style, about ${balls.ny.grams} g (${oz(balls.ny)} oz) for New York style, and about ${balls.thin.grams} g (${oz(balls.thin)} oz) for a thin, crispy crust. Thicker pan styles use more.`,
-    ounces: `About ${oz(balls.ny)} oz for New York, ${oz(balls.neo)} oz for Neapolitan, and ${oz(balls.thin)} oz for a thin, crispy crust.`,
+    ounces: `About ${oz(balls.ny)} oz for New York, ${oz(balls.neo)} oz for Neapolitan, and ${oz(balls.thin)} oz for a thin, crispy crust. Those figures come from this page's size calculator at 12 inch and Standard thickness. A common range for a 12-inch pizza is in the table above (9–11 oz thin, 12–16 oz medium, 16–20+ oz thick). Style recipe calculators stay in grams.`,
     grams: `About ${balls.ny.grams} g for New York, ${balls.neo.grams} g for Neapolitan, and ${balls.thin.grams} g for a thin, crispy crust.`,
   };
+}
+
+function twelveInchBlock(lang) {
+  const rows =
+    lang === "zh-cn"
+      ? [
+          ["薄皮", "9–11 盎司", "≈ 255–310 克"],
+          ["中等", "12–16 盎司", "≈ 340–455 克"],
+          ["厚饼", "16–20+ 盎司", "≈ 455–570+ 克"],
+        ]
+      : lang === "zh-tw"
+        ? [
+            ["薄皮", "9–11 盎司", "≈ 255–310 克"],
+            ["中等", "12–16 盎司", "≈ 340–455 克"],
+            ["厚餅", "16–20+ 盎司", "≈ 455–570+ 克"],
+          ]
+        : [
+            ["Thin", "9–11 oz", "≈ 255–310 g"],
+            ["Medium", "12–16 oz", "≈ 340–455 g"],
+            ["Thick", "16–20+ oz", "≈ 455–570+ g"],
+          ];
+  const heads =
+    lang === "zh-cn"
+      ? ["12 英寸饼皮", "盎司（常见范围）", "大约（克）"]
+      : lang === "zh-tw"
+        ? ["12 吋餅皮", "盎司（常見範圍）", "大約（克）"]
+        : ["12-inch crust", "Ounces (common range)", "About (grams)"];
+  const title =
+    lang === "zh-cn" ? "12 英寸盎司速查" : lang === "zh-tw" ? "12 吋盎司速查" : "12-inch ounce quick answer";
+  const notes =
+    lang === "zh-cn"
+      ? [
+          "这些范围是 12 英寸披萨的常见起点，并没有锁死某一种风格。",
+          "本页的尺寸计算器（按披萨尺寸算面团球重量）会同时给出克和盎司。12 英寸、标准厚薄时，现在大约是那不勒斯 8.8 盎司（250 克）、纽约风 10.2 盎司（289 克）、薄脆皮 7.4 盎司（208 克）。这些数字可以落在上面的常见范围之外，这没有问题。",
+          "各个风格的配方计算器按克计算。本站那里的起步球重是：250 克约 8.8 盎司（那不勒斯和当日；比薄皮常见的 9–11 盎司略少，想进入那一档就把克数调高），400 克约 14.1 盎司（纽约风，落在中等的 12–16 盎司里），450 克约 15.9 盎司（西西里）。450 克是给长方形烤盘的，不是 12 英寸圆饼。换算用的是尺寸计算器已经在用的每盎司 28.35 克。8.8、14.1 和 15.9 都是大约的数。",
+        ]
+      : lang === "zh-tw"
+        ? [
+            "這些範圍是 12 吋披薩的常見起點，並沒有鎖死某一種風格。",
+            "本頁的尺寸計算器（依披薩尺寸算麵團球重量）會同時給出克和盎司。12 吋、標準厚薄時，現在大約是那不勒斯 8.8 盎司（250 克）、紐約風 10.2 盎司（289 克）、薄脆皮 7.4 盎司（208 克）。這些數字可以落在上面的常見範圍之外，這沒有問題。",
+            "各個風格的配方計算器按克計算。本站那裡的起步球重是：250 克約 8.8 盎司（那不勒斯和當日；比薄皮常見的 9–11 盎司略少，想進入那一檔就把克數調高），400 克約 14.1 盎司（紐約風，落在中等的 12–16 盎司裡），450 克約 15.9 盎司（西西里）。450 克是給長方形烤盤的，不是 12 吋圓餅。換算用的是尺寸計算器已經在用的每盎司 28.35 克。8.8、14.1 和 15.9 都是大約的數。",
+          ]
+        : [
+            "These ranges are a common starting guide for a 12-inch pizza, not a lock to one style.",
+            "This page's size calculator already outputs both grams and ounces for the size and style you pick. At 12 inch and Standard thickness it currently gives about 8.8 oz (250 g) Neapolitan, 10.2 oz (289 g) New York, and 7.4 oz (208 g) thin crust — which can sit outside those common ranges, and that is all right.",
+            "The individual style recipe calculators use grams. This site's starting ball weights there are 250 g ≈ 8.8 oz (Neapolitan and Same-Day; a bit under the thin 9–11 oz range — raise the grams if you want to land in that band), 400 g ≈ 14.1 oz (New York, in the medium 12–16 oz range), and 450 g ≈ 15.9 oz (Sicilian), which is for a rectangular pan, not a 12-inch round. Conversion uses the same 28.35 g per ounce the size tool already uses. The figures 8.8, 14.1, and 15.9 are about.",
+          ];
+  const body = rows
+    .map((cells) => `<tr>${cells.map((cell) => `<td>${escapeHtml(cell)}</td>`).join("")}</tr>`)
+    .join("");
+  return `<section id="twelve-inch-ounces">
+<h3>${escapeHtml(title)}</h3>
+<div class="chart-scroll"><table class="chart"><thead><tr>${heads.map((head) => `<th>${escapeHtml(head)}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div>
+${notes.map((note) => `<p>${escapeHtml(note)}</p>`).join("")}
+</section>`;
+}
+
+function ounceFaq(lang) {
+  if (lang === "zh-cn") {
+    return `<section class="faq"><h2>常见问题</h2><h3>这个计算器用盎司还是克？</h3><p>这一页的尺寸计算器同时显示克和盎司。纽约风、那不勒斯和其他风格的配方计算器按每个面团球的克数计算。250 克大约 8.8 盎司；400 克大约 14.1 盎司。</p></section>`;
+  }
+  if (lang === "zh-tw") {
+    return `<section class="faq"><h2>常見問題</h2><h3>這個計算器用盎司還是克？</h3><p>這一頁的尺寸計算器同時顯示克和盎司。紐約風、那不勒斯和其他風格的配方計算器按每個麵團球的克數計算。250 克大約 8.8 盎司；400 克大約 14.1 盎司。</p></section>`;
+  }
+  return `<section class="faq"><h2>Questions</h2><h3>Does this calculator use ounces or grams?</h3><p>The size calculator on this page shows both grams and ounces. The style recipe calculators (New York, Neapolitan, and the others) use grams per dough ball. 250 g is about 8.8 oz; 400 g is about 14.1 oz.</p></section>`;
 }
 
 function chartHtml(lang) {
@@ -119,6 +184,7 @@ export function renderBallWeight(lang) {
   return `<section id="dough-ball-weight" class="ball-weight">
 <h2>${escapeHtml(copy.h2)}</h2>
 <p>${escapeHtml(copy.explain)}</p>
+${twelveInchBlock(lang)}
 <form id="ball-weight" data-lang="${lang}" autocomplete="off">
 <fieldset class="modes">
 <legend>${escapeHtml(copy.style)}</legend>
@@ -170,6 +236,7 @@ ${resultInner(plan)}
 <p>${escapeHtml(spoken.ounces)}</p>
 <h3>${escapeHtml(copy.qG)}</h3>
 <p>${escapeHtml(spoken.grams)}</p>
+${ounceFaq(lang)}
 <h2>${escapeHtml(copy.chartTitle)}</h2>
 ${chartHtml(lang)}
 <h2>${escapeHtml(copy.sourcesTitle)}</h2>

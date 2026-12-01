@@ -451,12 +451,22 @@ test("pizza hub title changes while the H1 and the static chart stay", () => {
   assert.equal(hub.h1.en, "Pizza Dough Calculators");
   assert.equal(hub.h1["zh-cn"], "披萨面团计算器");
   assert.equal(hub.h1["zh-tw"], "披薩麵團計算");
-  assert.equal(hub.title.en, "Pizza Dough Calculators and Dough Ball Weight by Size");
-  assert.equal(hub.title["zh-cn"], "披萨面团计算与面团球重量（按尺寸）");
-  assert.equal(hub.title["zh-tw"], "披薩麵團計算與麵團球重量（依尺寸）");
-  assert.equal(hub.description.en, "How much dough for a 12 inch pizza? Pick a size and style to get dough ball weight in grams and ounces, then open the dough calculator for that style.");
+  assert.equal(hub.title.en, "Pizza Dough Calculators — 12-Inch Weight in Grams and Ounces");
+  assert.equal(hub.title["zh-cn"], "披萨面团计算 — 12 英寸重量（克与盎司）");
+  assert.equal(hub.title["zh-tw"], "披薩麵團計算 — 12 吋重量（克與盎司）");
+  assert.match(hub.description.en, /9–11 oz for thin, 12–16 oz for medium, and 16–20\+ oz for thick/);
+  assert.match(hub.description.en, /Style recipe calculators use grams/);
   const html = renderPage(hub, "en");
-  assert.match(html, /<title>Pizza Dough Calculators and Dough Ball Weight by Size<\/title>/);
+  assert.match(html, /<title>Pizza Dough Calculators — 12-Inch Weight in Grams and Ounces<\/title>/);
+  assert.match(html, /id="twelve-inch-ounces"/);
+  assert.match(html, /9–11 oz/);
+  assert.match(html, /12–16 oz/);
+  assert.match(html, /16–20\+ oz/);
+  assert.match(html, /≈ 255–310 g/);
+  assert.match(html, /≈ 340–455 g/);
+  assert.match(html, /≈ 455–570\+ g/);
+  assert.match(html, /Does this calculator use ounces or grams\?/);
+  assert.match(html, /250 g is about 8\.8 oz; 400 g is about 14\.1 oz/);
   assert.match(html, /<h1>Pizza Dough Calculators<\/h1>/);
   assert.match(html, /<h2>Dough ball weight by pizza size<\/h2>/);
   assert.match(html, /id="dough-ball-weight"/);
@@ -528,4 +538,24 @@ test("style pages get a collapsed widget or a guide link, and the generic page s
     assert.match(html, /value="flour" checked/);
     assert.match(html, /name="gramsPerBall"[^>]*value="250"/);
   }
+  const notes = [
+    ["pizza-new-york", /400 g/, /14\.1 oz/, /12–16 oz/, "400"],
+    ["pizza-neapolitan", /250 g/, /8\.8 oz/, /9–11 oz/, "250"],
+    ["pizza-same-day", /250 g/, /8\.8 oz/, /9–11 oz/, "250"],
+    ["pizza-sicilian", /450 g/, /15\.9 oz/, /rectangular pan/, "450"],
+  ];
+  for (const [id, grams, ounces, extra, preset] of notes) {
+    const style = pages.find((item) => item.id === id);
+    assert.equal(style.h1.en, style.title.en, id);
+    assert.equal(String(style.preset.gramsPerBall), preset, id);
+    const html = renderPage(style, "en");
+    assert.match(html, grams, id);
+    assert.match(html, ounces, id);
+    assert.match(html, extra, id);
+    assert.match(html, /href="\/en\/pizza-dough\/#twelve-inch-ounces"/, id);
+    assert.doesNotMatch(html, /accept ounces|type ounces|enter ounces/i, id);
+    assert.equal(style.title.en.includes("ounce"), false, id);
+  }
+  const sicilian = renderPage(pages.find((item) => item.id === "pizza-sicilian"), "en");
+  assert.match(sicilian, /not a 12-inch round/);
 });

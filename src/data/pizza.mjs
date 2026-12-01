@@ -15,9 +15,9 @@ export const pizzaStyles = [
       "zh-tw": "那不勒斯披薩麵團",
     },
     about: {
-      en: "{{ifYeast}}Soft dough for a small pizza with a thick, puffy rim and a thin center.{{endYeast}} It stretches by hand once the ball has rested, and it is still firm enough to hold that rim.{{ifNoYeast}} Without yeast the dough will not rise.{{endNoYeast}}",
-      "zh-cn": "{{ifYeast}}适合小张披萨的软面团，边缘厚而蓬松，中心薄。{{endYeast}}面团球松弛后可以用手拉开，同时又撑得住厚边。{{ifNoYeast}}没有酵母，面团不会发起。{{endNoYeast}}",
-      "zh-tw": "{{ifYeast}}適合小張披薩的軟麵團，邊緣厚而蓬鬆，中心薄。{{endYeast}}麵團球鬆弛後可以用手拉開，同時又撐得住厚邊。{{ifNoYeast}}沒有酵母，麵團不會發起。{{endNoYeast}}",
+      en: "{{ifYeast}}Soft dough for a small pizza with a thick, puffy rim and a thin center.{{endYeast}} It stretches by hand once the ball has rested, and it is still firm enough to hold that rim.{{ifNoYeast}} Without yeast the dough will not rise.{{endNoYeast}} The page starts at 4 balls of 250 g (about 8.8 oz). That is a little under the common thin 12-inch range (9–11 oz). Raise the grams if you want to land in that band. This recipe calculator uses grams.",
+      "zh-cn": "{{ifYeast}}适合小张披萨的软面团，边缘厚而蓬松，中心薄。{{endYeast}}面团球松弛后可以用手拉开，同时又撑得住厚边。{{ifNoYeast}}没有酵母，面团不会发起。{{endNoYeast}}页面从 4 球、每球 250 克打开，大约 8.8 盎司，比常见的薄皮 12 英寸范围（9–11 盎司）略少。想落到那一档，就把克数调高。这个配方计算器按克计算。",
+      "zh-tw": "{{ifYeast}}適合小張披薩的軟麵團，邊緣厚而蓬鬆，中心薄。{{endYeast}}麵團球鬆弛後可以用手拉開，同時又撐得住厚邊。{{ifNoYeast}}沒有酵母，麵團不會發起。{{endNoYeast}}頁面從 4 球、每球 250 克打開，大約 8.8 盎司，比常見的薄皮 12 吋範圍（9–11 盎司）略少。想落到那一檔，就把克數調高。這個配方計算器按克計算。",
     },
     method: {
       en: "Stretch rested balls by hand so the rim stays thick and the center stays thin.",
@@ -25,9 +25,14 @@ export const pizzaStyles = [
       "zh-tw": "麵團鬆弛後用手拉開，邊緣留厚，中間留薄。",
     },
     ballsNote: {
-      en: "The calculator opens at 4 balls of 250 g, one small pie each. Change the ball count or the weight of each ball and every ingredient updates.",
-      "zh-cn": "计算器先按 4 球、每球 250 克打开，一球一张小饼。改球数或每球重量，面粉和水会一起重算。",
-      "zh-tw": "計算器先按 4 球、每球 250 克打開，一球一張小餅。改球數或每球重量，麵粉和水會一起重算。",
+      en: "The calculator opens at 4 balls of 250 g, one small pie each. Change the ball count or the weight of each ball and every ingredient updates. 250 g is about 8.8 oz, a little under the common thin 12-inch range of 9–11 oz. Raise the grams here if you want that band. Units on this page are grams.",
+      "zh-cn": "计算器先按 4 球、每球 250 克打开，一球一张小饼。改球数或每球重量，面粉和水会一起重算。250 克大约 8.8 盎司，比薄皮 12 英寸常见的 9–11 盎司略少。想进入那一档，就把这里的克数调高。这一页按克计算。",
+      "zh-tw": "計算器先按 4 球、每球 250 克打開，一球一張小餅。改球數或每球重量，麵粉和水會一起重算。250 克大約 8.8 盎司，比薄皮 12 吋常見的 9–11 盎司略少。想進入那一檔，就把這裡的克數調高。這一頁按克計算。",
+    },
+    ounceNote: {
+      en: "Those 12-inch ranges are listed on the {ounceTable}.",
+      "zh-cn": "上面说的 12 英寸常见盎司范围，写在披萨面团页的{ounceTable}里，薄皮、中等和厚饼各有一档。",
+      "zh-tw": "上面說的 12 吋常見盎司範圍，寫在披薩麵團頁的{ounceTable}裡，薄皮、中等和厚餅各有一檔。",
     },
   },
   {
@@ -44,9 +49,9 @@ export const pizzaStyles = [
       "zh-tw": "紐約風披薩麵團",
     },
     about: {
-      en: "A larger, slightly drier round. The center stretches thin, the rim stays modest, and a slice is firm enough to hold. It opens more easily than a wet country loaf.",
-      "zh-cn": "更大、略干的圆饼面团。中间可以拉薄，边缘不会太厚，一片拿得住。比湿的乡村面团更好展开。",
-      "zh-tw": "更大、略乾的圓餅麵團。中間可以拉薄，邊緣不會太厚，一片拿得住。比濕的鄉村麵團更好展開。",
+      en: "A larger, slightly drier round. The center stretches thin, the rim stays modest, and a slice is firm enough to hold. It opens more easily than a wet country loaf. The calculator starts at 4 balls of 400 g (about 14.1 oz each). That sits in the common medium range for a 12-inch pizza (12–16 oz). This recipe calculator uses grams.",
+      "zh-cn": "更大、略干的圆饼面团。中间可以拉薄，边缘不会太厚，一片拿得住。比湿的乡村面团更好展开。计算器从 4 球、每球 400 克打开，大约 14.1 盎司，落在 12 英寸披萨常见的中等范围（12–16 盎司）里。这个配方计算器用的是克。",
+      "zh-tw": "更大、略乾的圓餅麵團。中間可以拉薄，邊緣不會太厚，一片拿得住。比濕的鄉村麵團更好展開。計算器從 4 球、每球 400 克打開，大約 14.1 盎司，落在 12 吋披薩常見的中等範圍（12–16 盎司）裡。這個配方計算器用的是克。",
     },
     method: {
       en: "Stretch a larger ball so the center is thin and the rim is modest. Bake it hot on a stone or steel if you have one.",
@@ -54,9 +59,14 @@ export const pizzaStyles = [
       "zh-tw": "把較大的麵團拉開，中間薄、邊緣不要太厚。有烤石或烤鋼就預熱後使用。",
     },
     ballsNote: {
-      en: "Start with 4 balls at 400 g, a full New York round each. Type a different count when you want more or fewer pies.",
-      "zh-cn": "先按 4 球、每球 400 克，一球一张纽约风圆饼。要多几张或少几张，直接改球数。",
-      "zh-tw": "先按 4 球、每球 400 克，一球一張紐約風圓餅。要多幾張或少幾張，直接改球數。",
+      en: "Start with 4 balls at 400 g, a full New York round each. Type a different count when you want more or fewer pies. Each 400 g ball is about 14.1 oz, in the common medium range for a 12-inch pizza (12–16 oz). This recipe calculator uses grams.",
+      "zh-cn": "先按 4 球、每球 400 克，一球一张纽约风圆饼。要多几张或少几张，直接改球数。每球大约 14.1 盎司，属于 12 英寸披萨常见的中等范围（12–16 盎司）。这里按克来算。",
+      "zh-tw": "先按 4 球、每球 400 克，一球一張紐約風圓餅。要多幾張或少幾張，直接改球數。每球大約 14.1 盎司，屬於 12 吋披薩常見的中等範圍（12–16 盎司）。這裡按克來算。",
+    },
+    ounceNote: {
+      en: "For a 12-inch ounce table, see the {ounceTable}.",
+      "zh-cn": "12 英寸披萨常见的盎司档位，见披萨面团页上的{ounceTable}，薄皮、中等和厚饼分开列。",
+      "zh-tw": "12 吋披薩常見的盎司檔位，見披薩麵團頁上的{ounceTable}，薄皮、中等和厚餅分開列。",
     },
   },
   {
@@ -102,9 +112,9 @@ export const pizzaStyles = [
       "zh-tw": "西西里披薩麵團",
     },
     about: {
-      en: "A thick square pan dough, softer than a Neapolitan ball. The page opens at 4 balls of 450 g.{{ifYeast}} It proofs in oil until it jiggles, then bakes into a tall crumb.{{endYeast}}{{ifNoYeast}} Without yeast the dough will not rise.{{endNoYeast}}",
-      "zh-cn": "厚的方形盘面团，比那不勒斯更软。页面打开是 4 球、每球 450 克。{{ifYeast}}在油里发到轻轻一晃会颤，烤出来组织又高又厚。{{endYeast}}{{ifNoYeast}}没有酵母，面团不会发起。{{endNoYeast}}",
-      "zh-tw": "厚的方形盤麵團，比那不勒斯更軟。頁面打開是 4 球、每球 450 克。{{ifYeast}}在油裡發到輕輕一晃會顫，烤出來組織又高又厚。{{endYeast}}{{ifNoYeast}}沒有酵母，麵團不會發起。{{endNoYeast}}",
+      en: "A thick square pan dough, softer than a Neapolitan ball. The page opens at 4 balls of 450 g.{{ifYeast}} It proofs in oil until it jiggles, then bakes into a tall crumb.{{endYeast}}{{ifNoYeast}} Without yeast the dough will not rise.{{endNoYeast}} Those 450 g balls are about 15.9 oz each and are for a rectangular pan, not a 12-inch round.",
+      "zh-cn": "厚的方形盘面团，比那不勒斯更软。页面打开是 4 球、每球 450 克。{{ifYeast}}在油里发到轻轻一晃会颤，烤出来组织又高又厚。{{endYeast}}{{ifNoYeast}}没有酵母，面团不会发起。{{endNoYeast}}这 450 克大约是 15.9 盎司，给的是长方形烤盘，不是 12 英寸的圆饼。",
+      "zh-tw": "厚的方形盤麵團，比那不勒斯更軟。頁面打開是 4 球、每球 450 克。{{ifYeast}}在油裡發到輕輕一晃會顫，烤出來組織又高又厚。{{endYeast}}{{ifNoYeast}}沒有酵母，麵團不會發起。{{endNoYeast}}這 450 克大約是 15.9 盎司，給的是長方形烤盤，不是 12 吋的圓餅。",
     },
     method: {
       en: "Divide into 4 pieces of 450 g.{{ifYeast}} Press each one into a well-oiled square pan and proof it until it jiggles before you top it.{{endYeast}}",
@@ -112,9 +122,14 @@ export const pizzaStyles = [
       "zh-tw": "分成 4 份，每份 450 克。按進抹足油的方形烤盤{{ifYeast}}，發到輕輕晃會顫，再放配料{{endYeast}}。",
     },
     ballsNote: {
-      en: "Each ball starts at 450 g, one thick square pan. Change the count when you are filling more pans.",
-      "zh-cn": "每一球先按 450 克，一个厚方盘。烤几盘，就把球数改成几。",
-      "zh-tw": "每一球先按 450 克，一個厚方盤。烤幾盤，就把球數改成幾。",
+      en: "Each ball starts at 450 g, one thick square pan. Change the count when you are filling more pans. About 15.9 oz each. That weight is for a rectangular pan, not a 12-inch round.",
+      "zh-cn": "每一球先按 450 克，一个厚方盘。烤几盘，就把球数改成几。大约 15.9 盎司。这个重量是给长方形烤盘的，不是 12 英寸圆饼。",
+      "zh-tw": "每一球先按 450 克，一個厚方盤。烤幾盤，就把球數改成幾。大約 15.9 盎司。這個重量是給長方形烤盤的，不是 12 吋圓餅。",
+    },
+    ounceNote: {
+      en: "The {ounceTable} is for 12-inch rounds, a different shape from this rectangular pan.",
+      "zh-cn": "{ounceTable}说的是 12 英寸圆饼的常见盎司范围，和这个长方形烤盘不是同一种饼。",
+      "zh-tw": "{ounceTable}說的是 12 吋圓餅的常見盎司範圍，和這個長方形烤盤不是同一種餅。",
     },
   },
   {
@@ -189,9 +204,9 @@ export const pizzaStyles = [
       "zh-tw": "當日披薩麵團",
     },
     about: {
-      en: "A straightforward dough for pies you mix and bake a few hours later. Extra yeast keeps the schedule short, and the dough is smooth enough to stretch the same day.",
-      "zh-cn": "当天拌、几小时后就烤的面团。酵母多一些，时间短；面团光滑，当天拉得开。",
-      "zh-tw": "當天拌、幾小時後就烤的麵團。酵母多一些，時間短；麵團光滑，當天拉得開。",
+      en: "A straightforward dough for pies you mix and bake a few hours later. Extra yeast keeps the schedule short, and the dough is smooth enough to stretch the same day. It starts at 4 balls of 250 g, about 8.8 oz each, a bit under the common thin 12-inch range of 9–11 oz. Raise the grams if you want that band. Units on this page are grams.",
+      "zh-cn": "当天拌、几小时后就烤的面团。酵母多一些，时间短；面团光滑，当天拉得开。一开始是 4 球、每球 250 克，大约 8.8 盎司，比薄皮 12 英寸常见的 9–11 盎司少一点。需要的话把克数加大。这一页的单位是克。",
+      "zh-tw": "當天拌、幾小時後就烤的麵團。酵母多一些，時間短；麵團光滑，當天拉得開。一開始是 4 球、每球 250 克，大約 8.8 盎司，比薄皮 12 吋常見的 9–11 盎司少一點。需要的話把克數加大。這一頁的單位是克。",
     },
     method: {
       en: "The higher yeast amount is for a dough you mix and bake a few hours later at room temperature.",
@@ -199,9 +214,14 @@ export const pizzaStyles = [
       "zh-tw": "酵母偏多，適合室溫發酵幾小時後就烤。",
     },
     ballsNote: {
-      en: "{{ifOne}}Bake one ball of {{piece}} g this afternoon.{{endOne}}{{ifMany}}Bake {{balls}} balls of {{piece}} g each this afternoon.{{endMany}} Change the count to match how many pies you want today.",
-      "zh-cn": "今天下午烤 {{balls}} 张，每张 {{piece}} 克。张数变了，就改球数。",
-      "zh-tw": "今天下午烤 {{balls}} 張，每張 {{piece}} 克。張數變了，就改球數。",
+      en: "{{ifOne}}Bake one ball of {{piece}} g this afternoon.{{endOne}}{{ifMany}}Bake {{balls}} balls of {{piece}} g each this afternoon.{{endMany}} Change the count to match how many pies you want today. The starting ball is 250 g, about 8.8 oz, a bit under 9–11 oz for a thin 12-inch pizza. Add grams if you want to land in that band. This calculator uses grams.",
+      "zh-cn": "今天下午烤 {{balls}} 张，每张 {{piece}} 克。张数变了，就改球数。当天这份面团比薄皮 12 英寸常说的 9–11 盎司轻一点，250 克大约合 8.8 盎司。想靠近那一档，就在克数栏往上加。配方栏只收克。",
+      "zh-tw": "今天下午烤 {{balls}} 張，每張 {{piece}} 克。張數變了，就改球數。當天這份麵團比薄皮 12 吋常說的 9–11 盎司輕一點，250 克大約合 8.8 盎司。想靠近那一檔，就在克數欄往上加。配方欄只收克。",
+    },
+    ounceNote: {
+      en: "The common 12-inch ounce bands are on the {ounceTable}.",
+      "zh-cn": "对照不在这一页。到披萨面团分类页打开{ounceTable}，薄、中、厚是分开写的。",
+      "zh-tw": "對照不在這一頁。到披薩麵團分類頁打開{ounceTable}，薄、中、厚是分開寫的。",
     },
   },
   {

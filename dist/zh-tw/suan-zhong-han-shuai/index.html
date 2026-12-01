@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>酸種水合計算</title>
-<meta name="description" content="水合 65%、70%、75% 和 80% 的酸種計算。都以 500 克麵粉、20% 酸種、2% 鹽為起點，水合一欄可以再改。">
+<title>酸種水合比例計算機（線上）</title>
+<meta name="description" content="免費的線上酸種水合計算機。輸入麵粉、水和酸種，就能看到烘焙水合，以及把酸種算進去的有效水合（500 克麵粉 + 350 克水 + 100 克 100% 水合的酸種 = 72.7%）。常見起點是 65–72%；75–85% 以上是更濕的麵團。">
 <link rel="canonical" href="https://doughcalc.app/zh-tw/suan-zhong-han-shuai/">
 <link rel="alternate" hreflang="en" href="https://doughcalc.app/en/sourdough-hydration/"><link rel="alternate" hreflang="zh-CN" href="https://doughcalc.app/zh-cn/suanzhong-shuihe/"><link rel="alternate" hreflang="zh-TW" href="https://doughcalc.app/zh-tw/suan-zhong-han-shuai/"><link rel="alternate" hreflang="x-default" href="https://doughcalc.app/en/sourdough-hydration/">
-<meta property="og:title" content="酸種水合計算">
-<meta property="og:description" content="水合 65%、70%、75% 和 80% 的酸種計算。都以 500 克麵粉、20% 酸種、2% 鹽為起點，水合一欄可以再改。">
+<meta property="og:title" content="酸種水合比例計算機（線上）">
+<meta property="og:description" content="免費的線上酸種水合計算機。輸入麵粉、水和酸種，就能看到烘焙水合，以及把酸種算進去的有效水合（500 克麵粉 + 350 克水 + 100 克 100% 水合的酸種 = 72.7%）。常見起點是 65–72%；75–85% 以上是更濕的麵團。">
 <meta property="og:url" content="https://doughcalc.app/zh-tw/suan-zhong-han-shuai/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">
@@ -30,9 +30,43 @@
 </header>
 <main id="main">
 <nav class="crumb" aria-label="目前位置"><a href="/zh-tw/">麵團計算器</a></nav>
-<h1>酸種水合計算</h1>
-<p>水合是水的重量除以你<a href="/zh-tw/ke-zhuan-bei-huansuan/">秤出</a>的麵粉。65% 柔軟，適合整成切片整齊的吐司。70% 和 75% 會略微塌，前期摺疊後容易做出鄉村麵包那種敞開的組織。80% 很濕，更接近恰巴塔，筋力靠摺疊，不靠在檯面上揉。先選一個百分比，想要別的軟硬再改水合。</p>
-<section class="related"><ul class="link-list"><li><a href="/zh-tw/65-shuihe-suan-zhong-jisuan/">65% 水合酸種計算</a></li><li><a href="/zh-tw/70-shuihe-suan-zhong-jisuan/">70% 水合酸種計算</a></li><li><a href="/zh-tw/75-shuihe-suan-zhong-jisuan/">75% 水合酸種計算</a></li><li><a href="/zh-tw/80-shuihe-suan-zhong-jisuan/">80% 水合酸種計算</a></li></ul></section>
+<h1>酸種水合計算機</h1>
+<p>水合是水的重量除以你<a href="/zh-tw/ke-zhuan-bei-huansuan/">秤出</a>的麵粉。65% 柔軟，適合整成切片整齊的吐司。70% 和 75% 會略微塌，前期摺疊後容易做出鄉村麵包那種敞開的組織。80% 很濕，更接近恰巴塔，筋力靠摺疊，不靠在檯面上揉。</p><p>這一頁就是計算機。打開時是麵粉 500 克、水合 70%、酸種 20%、鹽 2%，把酸種算進去之後有效水合是 72.7%。每一欄都可以改。65%、70%、75% 和 80% 的頁面列在下面。</p>
+<form id="calc" autocomplete="off">
+<fieldset class="modes">
+<legend>怎麼算</legend>
+<label><input type="radio" name="mode" value="flour" checked> 按麵粉重量</label>
+<label><input type="radio" name="mode" value="balls"> 按麵團球</label>
+</fieldset>
+<div class="fields" data-panel="flour">
+<label class="field"><span class="label">麵粉 <span class="unit">克</span></span><input name="flour" inputmode="decimal" min="0" step="any" value="500"></label>
+</div>
+<div class="fields grid-2" data-panel="balls" hidden>
+<label class="field"><span class="label">麵團球數</span><input name="balls" inputmode="decimal" min="0" step="any" value="4"></label>
+<label class="field"><span class="label">每球克數 <span class="unit">克</span></span><input name="gramsPerBall" inputmode="decimal" min="0" step="any" value="250"></label>
+</div>
+<div class="fields grid-2">
+<label class="field"><span class="label">水合 <span class="unit">%</span></span><input name="hydration" inputmode="decimal" min="0" step="any" value="70"></label>
+<label class="field"><span class="label">酸種 <span class="unit">%</span></span><input name="starter" inputmode="decimal" min="0" step="any" value="20"></label>
+<label class="field"><span class="label">鹽 <span class="unit">%</span></span><input name="salt" inputmode="decimal" min="0" step="any" value="2"></label>
+<label class="field"><span class="label">酵母 <span class="unit">%</span></span><input name="yeast" inputmode="decimal" min="0" step="any" value="0"><span class="hint">可選。不加酵母就填 0。</span></label>
+</div>
+</form>
+<section class="card result" aria-live="polite">
+<h2>配方</h2>
+<span id="form-error" class="error" role="alert" hidden>請只填數字，例如 3000，不要加單位</span>
+<dl><div><dt>麵粉</dt><dd id="out-flour">500 克</dd></div><div><dt>水</dt><dd id="out-water">350 克</dd></div><div><dt>酸種</dt><dd id="out-starter">100 克</dd></div><div><dt>鹽</dt><dd id="out-salt">10 克</dd></div><div><dt>酵母</dt><dd id="out-yeast">0 克</dd></div><div><dt>麵團總重</dt><dd id="out-total">960 克</dd></div></dl>
+<p class="effective">有效水合 <strong id="out-effective">72.7%</strong></p>
+<p class="convention">百分比以你秤出的麵粉為基準，有效水合則把本身為 100% 水合的酸種裡的麵粉和水也算進去。</p>
+<div class="actions">
+<button type="button" id="copy">複製配方</button>
+<button type="button" id="print" class="secondary">列印</button>
+</div>
+<textarea id="recipe-text" hidden readonly></textarea>
+</section>
+<script type="application/json" id="labels">{"title":"酸種水合計算機","flour":"麵粉","water":"水","starter":"酸種","salt":"鹽","yeast":"酵母","total":"麵團總重","grams":"克","effective":"有效水合","copied":"已複製","copyFail":"請選中配方文字再複製"}</script>
+<script type="module" src="/assets/calc.js"></script><section class="related"><ul class="link-list"><li><a href="/zh-tw/65-shuihe-suan-zhong-jisuan/">65% 水合酸種計算</a></li><li><a href="/zh-tw/70-shuihe-suan-zhong-jisuan/">70% 水合酸種計算</a></li><li><a href="/zh-tw/75-shuihe-suan-zhong-jisuan/">75% 酸種水合計算機 — 可改比例、線上計算</a></li><li><a href="/zh-tw/80-shuihe-suan-zhong-jisuan/">80% 水合酸種計算</a></li></ul></section>
+<section class="faq"><h2>常見問題</h2><h3>什麼是酸種水合？</h3><p>烘焙水合是你另外加入的水，除以你秤出的麵粉，寫成百分比。它不會自動把酸種裡已經有的麵粉和水算進去。</p><h3>酸種裡的水和麵粉算進去了嗎？</h3><p>水合那一欄是烘焙水合，也就是你另外加的水。有效水合那一行會把酸種裡的麵粉和水也算上，酸種按 100% 水合來計。預設是麵粉 500 克、水 350 克、100% 水合的酸種 100 克，烘焙水合是 70%，有效水合是 72.7%。</p><h3>水合從多少開始比較合適？</h3><p>常見起點是 65–72%。75–85% 以上更濕，要多摺疊。可以打開下面的 65%、70%、75% 或 80%，也可以直接在水合欄裡填別的數字。</p></section>
 <section class="related"><h2>相關計算</h2><ul class="link-list"><li><a href="/zh-tw/suan-zhong-weiyang-jisuan/">酸種餵養計算器</a></li></ul></section>
 </main>
 <footer>

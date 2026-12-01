@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sourdough Hydration Calculators</title>
-<meta name="description" content="Sourdough calculators at 65%, 70%, 75%, and 80% hydration. Each starts from 500 g of flour with 20% starter and 2% salt, and the hydration field stays editable.">
+<title>Sourdough Hydration Ratio Calculator (Online)</title>
+<meta name="description" content="Free online sourdough hydration calculator. Enter flour, water, and starter to see baker's hydration and effective hydration that includes the starter (500 g flour + 350 g water + 100 g of 100% starter = 72.7%). A common starting range is 65–72%; 75–85%+ is a wetter dough.">
 <link rel="canonical" href="https://doughcalc.app/en/sourdough-hydration/">
 <link rel="alternate" hreflang="en" href="https://doughcalc.app/en/sourdough-hydration/"><link rel="alternate" hreflang="zh-CN" href="https://doughcalc.app/zh-cn/suanzhong-shuihe/"><link rel="alternate" hreflang="zh-TW" href="https://doughcalc.app/zh-tw/suan-zhong-han-shuai/"><link rel="alternate" hreflang="x-default" href="https://doughcalc.app/en/sourdough-hydration/">
-<meta property="og:title" content="Sourdough Hydration Calculators">
-<meta property="og:description" content="Sourdough calculators at 65%, 70%, 75%, and 80% hydration. Each starts from 500 g of flour with 20% starter and 2% salt, and the hydration field stays editable.">
+<meta property="og:title" content="Sourdough Hydration Ratio Calculator (Online)">
+<meta property="og:description" content="Free online sourdough hydration calculator. Enter flour, water, and starter to see baker's hydration and effective hydration that includes the starter (500 g flour + 350 g water + 100 g of 100% starter = 72.7%). A common starting range is 65–72%; 75–85%+ is a wetter dough.">
 <meta property="og:url" content="https://doughcalc.app/en/sourdough-hydration/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
@@ -30,9 +30,43 @@
 </header>
 <main id="main">
 <nav class="crumb" aria-label="Breadcrumb"><a href="/en/">Dough calculator</a></nav>
-<h1>Sourdough Hydration Calculators</h1>
-<p>Hydration is water weight divided by the flour you <a href="/en/grams-to-cups-converter/">weigh out</a>. At 65% the dough is soft and shapes into an even sandwich loaf. At 70% and 75% it slumps and opens into a country crumb if you fold it early. At 80% it is wet, closer to ciabatta, and strength comes from folds rather than kneading. Open a percentage, then change the hydration field if you want a different dough.</p>
-<section class="related"><ul class="link-list"><li><a href="/en/65-hydration-sourdough-calculator/">65% Hydration Sourdough Calculator</a></li><li><a href="/en/70-hydration-sourdough-calculator/">70% Hydration Sourdough Calculator</a></li><li><a href="/en/75-hydration-sourdough-calculator/">75% Hydration Sourdough Calculator</a></li><li><a href="/en/80-hydration-sourdough-calculator/">80% Hydration Sourdough Calculator</a></li></ul></section>
+<h1>Sourdough Hydration Calculator</h1>
+<p>Hydration is water weight divided by the flour you <a href="/en/grams-to-cups-converter/">weigh out</a>. At 65% the dough is soft and shapes into an even sandwich loaf. At 70% and 75% it slumps and opens into a country crumb if you fold it early. At 80% it is wet, closer to ciabatta, and strength comes from folds rather than kneading.</p><p>This page is the calculator. It opens at 500 g flour, 70% water, 20% starter, and 2% salt, and the effective hydration is 72.7% once the starter is included. Change any field. The 65%, 70%, 75%, and 80% pages stay linked below.</p>
+<form id="calc" autocomplete="off">
+<fieldset class="modes">
+<legend>How to scale</legend>
+<label><input type="radio" name="mode" value="flour" checked> From flour weight</label>
+<label><input type="radio" name="mode" value="balls"> From dough balls</label>
+</fieldset>
+<div class="fields" data-panel="flour">
+<label class="field"><span class="label">Flour <span class="unit">g</span></span><input name="flour" inputmode="decimal" min="0" step="any" value="500"></label>
+</div>
+<div class="fields grid-2" data-panel="balls" hidden>
+<label class="field"><span class="label">Dough balls</span><input name="balls" inputmode="decimal" min="0" step="any" value="4"></label>
+<label class="field"><span class="label">Grams per ball <span class="unit">g</span></span><input name="gramsPerBall" inputmode="decimal" min="0" step="any" value="250"></label>
+</div>
+<div class="fields grid-2">
+<label class="field"><span class="label">Hydration <span class="unit">%</span></span><input name="hydration" inputmode="decimal" min="0" step="any" value="70"></label>
+<label class="field"><span class="label">Starter <span class="unit">%</span></span><input name="starter" inputmode="decimal" min="0" step="any" value="20"></label>
+<label class="field"><span class="label">Salt <span class="unit">%</span></span><input name="salt" inputmode="decimal" min="0" step="any" value="2"></label>
+<label class="field"><span class="label">Yeast <span class="unit">%</span></span><input name="yeast" inputmode="decimal" min="0" step="any" value="0"><span class="hint">Optional. Use 0 when the dough has no added yeast.</span></label>
+</div>
+</form>
+<section class="card result" aria-live="polite">
+<h2>Recipe</h2>
+<span id="form-error" class="error" role="alert" hidden>Enter a number only, for example 3000, without units</span>
+<dl><div><dt>Flour</dt><dd id="out-flour">500 g</dd></div><div><dt>Water</dt><dd id="out-water">350 g</dd></div><div><dt>Starter</dt><dd id="out-starter">100 g</dd></div><div><dt>Salt</dt><dd id="out-salt">10 g</dd></div><div><dt>Yeast</dt><dd id="out-yeast">0 g</dd></div><div><dt>Total dough</dt><dd id="out-total">960 g</dd></div></dl>
+<p class="effective">Effective hydration <strong id="out-effective">72.7%</strong></p>
+<p class="convention">Percentages are of the flour you weigh out, and effective hydration also counts the flour and water inside a starter that is itself 100% hydration.</p>
+<div class="actions">
+<button type="button" id="copy">Copy recipe</button>
+<button type="button" id="print" class="secondary">Print</button>
+</div>
+<textarea id="recipe-text" hidden readonly></textarea>
+</section>
+<script type="application/json" id="labels">{"title":"Sourdough Hydration Calculator","flour":"Flour","water":"Water","starter":"Starter","salt":"Salt","yeast":"Yeast","total":"Total dough","grams":"g","effective":"Effective hydration","copied":"Copied","copyFail":"Select the recipe text and copy it"}</script>
+<script type="module" src="/assets/calc.js"></script><section class="related"><ul class="link-list"><li><a href="/en/65-hydration-sourdough-calculator/">65% Hydration Sourdough Calculator</a></li><li><a href="/en/70-hydration-sourdough-calculator/">70% Hydration Sourdough Calculator</a></li><li><a href="/en/75-hydration-sourdough-calculator/">75% Sourdough Hydration Calculator — Editable Ratio, Online</a></li><li><a href="/en/80-hydration-sourdough-calculator/">80% Hydration Sourdough Calculator</a></li></ul></section>
+<section class="faq"><h2>Questions</h2><h3>What is sourdough hydration?</h3><p>Baker's hydration is the water you add divided by the flour you weigh, as a percent. It does not automatically include the flour and water already in the starter.</p><h3>Does this include the water and flour in the starter?</h3><p>The hydration field is baker's hydration (the water you add). The effective hydration line includes the flour and water in the starter, treated as 100% hydration. At the default 500 g flour, 350 g water, and 100 g of 100% starter, baker's hydration is 70% and effective hydration is 72.7%.</p><h3>What hydration should I start with?</h3><p>A common starting range is 65–72%. 75–85%+ is a wetter dough and needs more folds. Open 65%, 70%, 75%, or 80% below, or type another value in the hydration field.</p></section>
 <section class="related"><h2>Related calculators</h2><ul class="link-list"><li><a href="/en/sourdough-starter-feeding-calculator/">Sourdough Starter Feeding Calculator</a></li></ul></section>
 </main>
 <footer>
