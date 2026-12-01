@@ -287,18 +287,62 @@ button.secondary[aria-pressed="true"] { background: var(--accent); color: var(--
   .sugar .chart td:not(:first-child), .sugar .chart th:not(:first-child) { white-space: nowrap; }
   .feed .roles, .feed #out-total, .feed #out-ratio { margin: 0.1rem 0; }
 }
-.ball-weight { margin: 1rem 0 1.25rem; }
+.ball-weight { margin: 0.4rem 0 1.25rem; }
+.ball-weight h2 { margin-bottom: 0.25rem; }
+.ball-lede { margin: 0 0 0.45rem; }
+.ball-weight form { margin-top: 0; }
+.ball-add { margin: 0.35rem 0; }
 .ball-weight .chips { flex-wrap: wrap; overflow: visible; }
 .ball-weight .notch { display: grid; }
-.ball-weight .row-line { margin: 0.35rem 0; }
-.ball-size-row { display: grid; gap: 0.75rem; margin-bottom: 0.75rem; }
-.ball-widget summary, .ball-weight summary, details[data-ball-widget] summary {
+.ball-weight .row-line { margin: 0.2rem 0; }
+.ball-size-row { display: grid; gap: 0.45rem; margin-bottom: 0.45rem; }
+.ball-size-row button[disabled] { display: none; }
+.ball-top { display: grid; gap: 0.6rem; align-items: start; }
+.ball-top .modes { margin-bottom: 0.35rem; padding: 0.25rem 0.65rem 0.35rem; }
+.ball-top .modes label { display: inline-flex; width: auto; min-height: 2.25rem; margin: 0 0.8rem 0 0; }
+.ball-weight .card.result { margin: 0; }
+.ball-weight a.go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  flex: 1 1 9rem;
+  border-radius: 0.7rem;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  text-decoration: none;
+  font-weight: 650;
+  padding: 0.35rem 0.7rem;
+  text-align: center;
+}
+details[data-ball-widget] summary {
   cursor: pointer;
   min-height: 2.75rem;
   display: flex;
   align-items: center;
+  gap: 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  background: var(--card);
+  padding: 0.35rem 0.7rem;
+}
+details[data-ball-widget] summary::before { content: "▸"; }
+details[data-ball-widget][open] summary::before { content: "▾"; }
+@media (max-width: 35.99rem) {
+  .ball-lede { margin-bottom: 0.25rem; }
+  .ball-top { gap: 0.4rem; }
+  .ball-top .modes { margin-bottom: 0.15rem; padding: 0.1rem 0.5rem 0.15rem; }
+  .ball-size-row { grid-template-columns: 1fr 1fr; align-items: end; gap: 0.35rem; margin-bottom: 0; }
+  .ball-size-row:has([data-width-field]:not([hidden])) { grid-template-columns: 1fr 1fr; }
+  .ball-weight .card.result { padding: 0.5rem 0.6rem; }
+  .ball-weight .card.result p { margin: 0.1rem 0; }
+  .ball-weight .card.result dl { gap: 0.12rem; }
+  .ball-weight .card.result dl div { padding-bottom: 0.1rem; }
+  .ball-weight .card.result .actions { margin-top: 0.25rem; }
 }
 @media (min-width: 36rem) {
+  .ball-top { grid-template-columns: 1fr 1fr; }
   .ball-size-row { grid-template-columns: 1.3fr 0.8fr auto; align-items: end; }
   .ball-size-row:has([data-width-field]:not([hidden])) { grid-template-columns: 1fr 1fr 0.7fr auto; }
 }

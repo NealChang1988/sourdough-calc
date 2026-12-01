@@ -4,6 +4,7 @@ import {
   TEXT,
   compactApply,
   computePlan,
+  fieldLabel,
   formatFactorMetric,
   formatGrams,
   ownFactor,
@@ -22,6 +23,7 @@ function initWidget(widget) {
   const form = widget.closest("form");
   const size = widget.querySelector("[data-widget-size]");
   const error = widget.querySelector("[data-widget-error]");
+  const hint = widget.querySelector("[data-widget-hint]");
   if (!form || !size) return;
 
   function apply() {
@@ -36,6 +38,10 @@ function initWidget(widget) {
       },
       size.value,
     );
+    if (hint) {
+      hint.hidden = !next.hint;
+      hint.textContent = next.hint || "";
+    }
     if (!next.wrote) {
       error.hidden = !next.errorText;
       error.textContent = next.errorText || "";
@@ -49,13 +55,20 @@ function initWidget(widget) {
   }
 
   widget.addEventListener("input", apply);
-  widget.addEventListener("change", apply);
+  widget.addEventListener("change", (event) => {
+    if (event.target.matches('input[type="radio"]')) apply();
+  });
 }
 
 function initTool(form) {
   const result = document.querySelector("#bw-result");
+  const body = document.querySelector("#bw-result-body");
+  const handoff = document.querySelector("#bw-handoff");
+  const copyButton = document.querySelector("#bw-copy");
+  const sicilianButton = document.querySelector("#bw-use-sicilian");
   let focused = null;
   let last = null;
+  const storeKey = `ball-weight:${form.dataset.lang || "en"}`;
 
   function read() {
     return {
@@ -75,6 +88,41 @@ function initTool(form) {
     };
   }
 
+  function restore() {
+    let data = null;
+    try {
+      data = JSON.parse(sessionStorage.getItem(storeKey) || "null");
+    } catch {
+      data = null;
+    }
+    if (!data || !Array.isArray(data.rows) || !data.rows.length) return;
+    for (const [name, value] of [
+      ["bw-style", data.style],
+      ["bw-thickness", data.thickness],
+      ["bw-unit", data.unit],
+      ["bw-weight-unit", data.knownUnit],
+    ]) {
+      const radio = form.querySelector(`input[name="${name}"][value="${value}"]`);
+      if (radio) radio.checked = true;
+    }
+    const custom = form.querySelector("[data-custom-tf]");
+    const known = form.querySelector("[data-known]");
+    const reference = form.querySelector("[data-reference]");
+    if (custom) custom.value = data.customTf || "";
+    if (known) known.value = data.knownWeight || "";
+    if (reference) reference.value = data.referenceSize || "";
+    const host = form.querySelector("#bw-rows");
+    const proto = host.querySelector("[data-row]");
+    host.replaceChildren();
+    for (const row of data.rows) {
+      const clone = proto.cloneNode(true);
+      clone.querySelector("[data-size]").value = row.size || "";
+      clone.querySelector("[data-width]").value = row.width || "";
+      clone.querySelector("[data-count]").value = row.count || "";
+      host.appendChild(clone);
+    }
+  }
+
   function sync(input, plan) {
     const copy = TEXT[input.lang];
     const sicilian = input.style === "sicilian";
@@ -85,7 +133,9 @@ function initTool(form) {
     form.querySelector('[data-quick-unit="cm"]').hidden = input.unit !== "cm";
     for (const row of form.querySelectorAll("[data-row]")) {
       row.querySelector("[data-width-field]").hidden = !sicilian;
-      row.querySelector("[data-size-label]").textContent = sicilian ? copy.length : copy.diameter;
+      row.querySelector("[data-size-label]").textContent = fieldLabel(input.lang, sicilian ? "length" : "diameter", input.unit);
+      const widthLabel = row.querySelector("[data-width-label]");
+      if (widthLabel) widthLabel.textContent = fieldLabel(input.lang, "width", input.unit);
     }
     const removes = [...form.querySelectorAll("[data-remove]")];
     for (const button of removes) button.disabled = removes.length <= 1;
@@ -102,26 +152,41 @@ function initTool(form) {
     const ownLine = form.querySelector("[data-own-tf]");
     if (!own) {
       ownLine.textContent = "";
-      return;
+    } else {
+      const factor = ownFactor(input.knownWeight, input.knownUnit, input.referenceSize, input.unit);
+      ownLine.textContent = factor.ok ? `${copy.yourFactor}${copy.colon}${factor.tf.toFixed(4)} oz/in²` : "";
     }
-    const factor = ownFactor(input.knownWeight, input.knownUnit, input.referenceSize, input.unit);
-    ownLine.textContent = factor.ok ? `${copy.yourFactor}: ${factor.tf.toFixed(4)} oz/in²` : "";
+    const hide = plan.error === "own-empty";
+    result.hidden = hide;
+    body.innerHTML = hide ? "" : resultInner(plan);
+    const showUse = Boolean(plan.ok);
+    handoff.hidden = !showUse;
+    copyButton.hidden = !showUse;
+    if (plan.ok) {
+      handoff.href = plan.href;
+      handoff.textContent = plan.button;
+    }
+    sicilianButton.hidden = plan.error !== "rect";
   }
 
   function render() {
     const input = read();
     last = computePlan(input);
     sync(input, last);
-    const hide = last.error === "own-empty";
-    result.hidden = hide;
-    result.innerHTML = hide ? "" : resultInner(last);
+    try {
+      sessionStorage.setItem(storeKey, JSON.stringify(input));
+    } catch {
+      /* storage can be unavailable */
+    }
   }
 
   form.addEventListener("focusin", (event) => {
     if (event.target.matches("[data-size], [data-width], [data-reference]")) focused = event.target;
   });
   form.addEventListener("input", render);
-  form.addEventListener("change", render);
+  form.addEventListener("change", (event) => {
+    if (event.target.matches('input[type="radio"]')) render();
+  });
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     render();
@@ -188,6 +253,7 @@ function initTool(form) {
       }, 1600);
     }
   });
+  restore();
   render();
 }
 

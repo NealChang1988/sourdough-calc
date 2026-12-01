@@ -1,10 +1,14 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import {
   compactApply,
   computePlan,
   formatFactorMetric,
+  parseCount,
+  parseSize,
+  parseTf,
   readBallQuery,
   resultInner,
   twelveInch,
@@ -471,9 +475,18 @@ test("pizza hub title changes while the H1 and the static chart stay", () => {
   assert.match(html, /<h2>Dough ball weight by pizza size<\/h2>/);
   assert.match(html, /id="dough-ball-weight"/);
   assert.match(html, /A 12-inch pizza needs about 250 g \(8\.8 oz\) of dough for Neapolitan style, about 289 g \(10\.2 oz\) for New York style, and about 208 g \(7\.4 oz\) for a thin, crispy crust\. Thicker pan styles use more\./);
-  assert.match(html, /111 g／3\.9 oz/);
-  assert.match(html, /289 g／10\.2 oz/);
-  assert.match(html, /649 g／22\.9 oz/);
+  assert.match(html, /111 g \/ 3\.9 oz/);
+  assert.match(html, /289 g \/ 10\.2 oz/);
+  assert.match(html, /649 g \/ 22\.9 oz/);
+  assert.match(html, /Pizza diameter \(in\)/);
+  assert.match(html, /id="bw-result-body"/);
+  assert.match(html, /id="bw-handoff" class="go"/);
+  assert.ok(html.indexOf('class="ball-lede"') < html.indexOf('id="ball-weight"'));
+  assert.ok(html.indexOf('id="bw-result-body"') < html.indexOf('id="bw-handoff"'));
+  assert.ok(html.indexOf('id="bw-result"') < html.indexOf('id="twelve-inch-ounces"'));
+  assert.match(html, /Enter a pizza size to get the dough-ball weight in grams and ounces\./);
+  assert.match(html, /This calculation uses one style at a time\./);
+  assert.doesNotMatch(html, /id="ball-weight"[^>]*autocomplete/);
   assert.match(html, /href="\/en\/new-york-pizza-dough\/\?balls=4&amp;g=289"/);
   assert.match(html, /https:\/\/pizzatoday\.com\/news\/dough-ball-weights\/130504\//);
   assert.doesNotMatch(html, />Calculate</);
@@ -482,6 +495,9 @@ test("pizza hub title changes while the H1 and the static chart stay", () => {
   const tw = renderPage(hub, "zh-tw");
   assert.match(zh, /<h2>按披萨尺寸算面团球重量<\/h2>/);
   assert.match(tw, /<h2>依披薩尺寸算麵團球重量<\/h2>/);
+  assert.match(tw, /新增一列/);
+  assert.match(tw, /討論串 39674/);
+  assert.doesNotMatch(tw, /請選中文字再複製/);
   assert.match(zh, /带入纽约风配方/);
   assert.match(tw, /帶入紐約風配方/);
   assert.match(html, /Where the numbers come from/);
@@ -513,7 +529,7 @@ test("style pages get a collapsed widget or a guide link, and the generic page s
   for (const id of ["pizza-roman-pan", "pizza-sourdough", "pizza-same-day", "pizza-cold-ferment"]) {
     const html = renderPage(pages.find((page) => page.id === id), "en");
     assert.match(html, /Not sure how many grams per ball\?/);
-    assert.match(html, /Use the dough ball weight guide/);
+    assert.match(html, /Dough ball weight by pizza size/);
     assert.match(html, /href="\/en\/pizza-dough\/#dough-ball-weight"/);
     assert.doesNotMatch(html, /data-ball-widget/);
   }
@@ -558,4 +574,48 @@ test("style pages get a collapsed widget or a guide link, and the generic page s
   }
   const sicilian = renderPage(pages.find((item) => item.id === "pizza-sicilian"), "en");
   assert.match(sicilian, /not a 12-inch round/);
+});
+
+test("result actions stay outside the replaced result body", () => {
+  const script = readFileSync(new URL("./ball-weight.js", import.meta.url), "utf8");
+  assert.match(script, /body\.innerHTML = hide \? "" : resultInner\(plan\)/);
+  assert.doesNotMatch(script, /result\.innerHTML/);
+  assert.match(script, /input\[type="radio"\]/);
+});
+
+test("full-width sizes, decimal commas, and the centimetre hint", () => {
+  assert.equal(parseSize("１２").a, 12);
+  assert.equal(parseSize("１２．５").a, 12.5);
+  const wideRect = parseSize("９ｘ１３");
+  assert.equal(wideRect.shape, "rect");
+  assert.equal(wideRect.a, 9);
+  assert.equal(wideRect.b, 13);
+  assert.equal(parseSize("９x１３").b, 13);
+  assert.equal(parseCount("１").count, 1);
+  assert.equal(parseTf("０.１").value, 0.1);
+  assert.equal(parseSize("12,5").error, "decimal");
+  const thirty = gramsOf({ rows: [{ size: "30", count: "1" }] });
+  assert.equal(thirty.hint.includes("Looks like cm"), true);
+  assert.notEqual(thirty.rows[0].grams, 280);
+  const twentyFive = gramsOf({ rows: [{ size: "25", count: "1" }] });
+  assert.match(twentyFive.hint, /Looks like cm/);
+  const metric = gramsOf({ rows: [{ size: "30cm", count: "1" }] });
+  assert.equal(metric.rows[0].grams, 280);
+  assert.equal(metric.hint, "");
+  assert.equal(plan({ rows: [{ size: "37", count: "1" }] }).error, "looks-cm");
+  const pan = plan({ style: "sicilian", rows: [{ size: "9x", count: "1" }] });
+  assert.equal(pan.error, "need-rect");
+  assert.match(pan.errorText, /9x13/);
+  const hot = gramsOf({ style: "neo-hot" });
+  assert.match(hot.sentence, /toward the high end of the usual range 0\.070–0\.080/);
+  assert.doesNotMatch(hot.sentence, /middle/);
+  const square = gramsOf({ style: "sicilian", rows: [{ size: "9x13", count: "1" }] });
+  assert.match(square.sentence, /toward the low end of the usual range 0\.120–0\.150/);
+  const wide = compactApply({ mode: "balls", balls: 4, gramsPerBall: 400, styleId: "new-york" }, "３０");
+  assert.equal(wide.wrote, true);
+  assert.match(wide.hint, /Looks like cm/);
+  const card = resultInner(gramsOf({}));
+  assert.match(card, /289 g \(10\.2 oz\)/);
+  assert.doesNotMatch(card, /g（/);
+  assert.doesNotMatch(card, /id="bw-handoff"/);
 });
