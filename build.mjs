@@ -32,6 +32,8 @@ export async function writeSite(distDir) {
   await mkdir(assets, { recursive: true });
   await writeFile(path.join(assets, "site.css"), await readFile(path.join(root, "src", "site.css")));
   await writeFile(path.join(assets, "calc.js"), await readFile(path.join(root, "src", "calc.js")));
+  await writeFile(path.join(assets, "ball-weight.js"), await readFile(path.join(root, "src", "ball-weight.js")));
+  await writeFile(path.join(assets, "ball-weight.mjs"), await readFile(path.join(root, "src", "ball-weight.mjs")));
   for (const name of [
     "country-sourdough.webp",
     "neapolitan-pizza.webp",

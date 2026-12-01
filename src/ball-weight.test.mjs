@@ -1,0 +1,531 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import test from "node:test";
+import {
+  compactApply,
+  computePlan,
+  formatFactorMetric,
+  readBallQuery,
+  resultInner,
+  twelveInch,
+} from "./ball-weight.mjs";
+import { pages, toolCount } from "./catalog.mjs";
+import { formatAmount, recipeFor } from "./formula.mjs";
+import { renderPage, renderSitemap } from "./render.mjs";
+
+function plan(partial) {
+  return computePlan({
+    lang: "en",
+    style: "new-york",
+    thickness: "standard",
+    unit: "in",
+    rows: [{ size: "12", count: "4" }],
+    ...partial,
+  });
+}
+
+function gramsOf(partial) {
+  const result = plan(partial);
+  assert.equal(result.ok, true, result.errorText || result.error);
+  return result;
+}
+
+test("default New York 12 in ball is 289 g and hands off at 698.7 g flour", () => {
+  const result = gramsOf({});
+  assert.equal(result.rows[0].grams, 289);
+  assert.equal(result.rows[0].ounces, 10.2);
+  assert.equal(result.totalGrams, 1156);
+  assert.equal(result.totalOz, 40.7);
+  assert.deepEqual(result.previews, { thinner: 240, standard: 289, thicker: 337 });
+  assert.equal(result.href, "/en/new-york-pizza-dough/?balls=4&g=289");
+  assert.match(result.sentence, /middle of the usual range 0\.075–0\.105/);
+  assert.match(result.copy, /New York/);
+  assert.match(result.copy, /12 in/);
+  assert.match(result.copy, /289 g/);
+  assert.match(result.copy, /10\.2 oz/);
+  assert.match(result.copy, /× 4/);
+  assert.match(result.copy, /1,156 g/);
+  assert.match(result.copy, /Total: 40\.7 oz/);
+  const recipe = recipeFor({
+    mode: "balls",
+    flour: 500,
+    hydration: 63,
+    starter: 0,
+    salt: 2.2,
+    yeast: 0.25,
+    balls: 4,
+    gramsPerBall: 289,
+  });
+  assert.equal(formatAmount(recipe.flour), "698.7");
+  assert.equal(formatAmount(recipe.water), "440.2");
+  assert.equal(formatAmount(recipe.salt), "15.4");
+  assert.equal(formatAmount(recipe.yeast), "1.7");
+  assert.equal(formatAmount(recipe.total), "1156");
+});
+
+test("style examples B through G and the Sicilian ounce display", () => {
+  const neo = gramsOf({ style: "neo-hot" });
+  assert.equal(neo.rows[0].grams, 250);
+  assert.equal(neo.rows[0].ounces, 8.8);
+  assert.equal(neo.totalGrams, 1000);
+  assert.equal(neo.totalOz, 35.3);
+  assert.deepEqual(neo.previews, { thinner: 224, standard: 250, thicker: 257 });
+  assert.equal(neo.href, "/en/neapolitan-pizza-dough/?balls=4&g=250");
+  const neoRecipe = recipeFor({
+    mode: "balls",
+    flour: 500,
+    hydration: 65,
+    starter: 0,
+    salt: 2.8,
+    yeast: 0.2,
+    balls: 4,
+    gramsPerBall: 250,
+  });
+  assert.equal(formatAmount(neoRecipe.flour), "595.2");
+
+  const cm = gramsOf({ style: "neo-hot", unit: "cm", rows: [{ size: "30", count: "4" }] });
+  assert.equal(cm.rows[0].grams, 242);
+  assert.equal(cm.rows[0].ounces, 8.5);
+  assert.equal(cm.totalGrams, 968);
+  assert.equal(cm.totalOz, 34.2);
+  const nyCm = gramsOf({ rows: [{ size: "30cm", count: "1" }] });
+  assert.equal(nyCm.rows[0].grams, 280);
+  assert.equal(nyCm.rows[0].ounces, 9.9);
+
+  const thin = gramsOf({ style: "thin", rows: [{ size: "16", count: "2" }] });
+  assert.equal(thin.rows[0].grams, 371);
+  assert.equal(thin.rows[0].ounces, 13.1);
+  assert.equal(thin.totalGrams, 742);
+  assert.equal(thin.totalOz, 26.1);
+  assert.equal(thin.href, "/en/thin-crust-pizza-dough/?balls=2&g=371");
+  const thinRecipe = recipeFor({
+    mode: "balls",
+    flour: 500,
+    hydration: 55,
+    starter: 0,
+    salt: 2,
+    yeast: 0.4,
+    balls: 2,
+    gramsPerBall: 371,
+  });
+  assert.equal(formatAmount(thinRecipe.flour), "471.4");
+  assert.equal(formatAmount(thinRecipe.water), "259.3");
+  assert.equal(formatAmount(thinRecipe.salt), "9.4");
+  assert.equal(formatAmount(thinRecipe.yeast), "1.9");
+  assert.equal(formatAmount(thinRecipe.total), "742");
+
+  const thick = gramsOf({ style: "thick", rows: [{ size: "12", count: "3" }] });
+  assert.equal(thick.rows[0].grams, 401);
+  assert.equal(thick.rows[0].ounces, 14.1);
+  assert.equal(thick.totalGrams, 1203);
+  assert.equal(thick.totalOz, 42.4);
+  assert.equal(thick.href, "/en/pizza-dough-bakers-percentage/?balls=3&g=401");
+  const thickZh = computePlan({
+    lang: "zh-tw",
+    style: "thick",
+    thickness: "standard",
+    unit: "in",
+    rows: [{ size: "12", count: "3" }],
+  });
+  assert.equal(thickZh.href, "/zh-tw/pisa-miantuan/?balls=3&g=401");
+  const thickRecipe = recipeFor({
+    mode: "balls",
+    flour: 500,
+    hydration: 65,
+    starter: 0,
+    salt: 2.5,
+    yeast: 0.3,
+    balls: 3,
+    gramsPerBall: 401,
+  });
+  assert.equal(formatAmount(thickRecipe.flour), "716.9");
+  assert.equal(formatAmount(thickRecipe.water), "466");
+  assert.equal(formatAmount(thickRecipe.salt), "17.9");
+  assert.equal(formatAmount(thickRecipe.yeast), "2.2");
+  assert.equal(formatAmount(thickRecipe.total), "1203");
+
+  const home = gramsOf({ style: "neo-home", rows: [{ size: "12", count: "1" }] });
+  assert.equal(home.rows[0].grams, 329);
+  assert.equal(home.rows[0].ounces, 11.6);
+  assert.equal(home.href, "/en/neapolitan-pizza-dough/?balls=1&g=329");
+
+  const sicilian = gramsOf({ style: "sicilian", rows: [{ size: "9x13", count: "2" }] });
+  assert.equal(sicilian.rows[0].grams, 415);
+  assert.equal(sicilian.rows[0].ounces, 14.6);
+  assert.equal(sicilian.totalGrams, 830);
+  assert.equal(sicilian.totalOz, 29.3);
+  assert.deepEqual(sicilian.previews, { thinner: 398, standard: 415, thicker: 498 });
+  assert.equal(sicilian.href, "/en/sicilian-pizza-dough/?balls=2&g=415");
+  const sicilianRecipe = recipeFor({
+    mode: "balls",
+    flour: 500,
+    hydration: 70,
+    starter: 0,
+    salt: 2.2,
+    yeast: 0.5,
+    balls: 2,
+    gramsPerBall: 415,
+  });
+  assert.equal(formatAmount(sicilianRecipe.flour), "480.6");
+  assert.equal(formatAmount(sicilianRecipe.water), "336.4");
+  assert.equal(formatAmount(sicilianRecipe.salt), "10.6");
+  assert.equal(formatAmount(sicilianRecipe.yeast), "2.4");
+  assert.equal(formatAmount(sicilianRecipe.total), "830");
+  const panCm = gramsOf({ style: "sicilian", rows: [{ size: "23x33cm", count: "1" }] });
+  assert.equal(panCm.rows[0].grams, 417);
+  assert.equal(panCm.rows[0].ounces, 14.7);
+
+  const mixed = gramsOf({ rows: [{ size: "12", count: "4" }, { size: "16", count: "2" }] });
+  assert.deepEqual(mixed.rows.map((row) => row.grams), [289, 513]);
+  assert.deepEqual(mixed.rows.map((row) => row.subtotalGrams), [1156, 1026]);
+  assert.equal(mixed.totalBalls, 6);
+  assert.equal(mixed.totalGrams, 2182);
+  assert.equal(mixed.totalOz, 76.9);
+  assert.equal(mixed.queryG, "363.67");
+  assert.equal(mixed.mixed, true);
+  assert.match(resultInner(mixed), /When sizes are mixed, the recipe uses the average grams per ball/);
+  assert.match(resultText(mixed), /see the rows above/);
+  assert.equal(mixed.href, "/en/new-york-pizza-dough/?balls=6&g=363.67");
+  const mixedRecipe = recipeFor({
+    mode: "balls",
+    flour: 500,
+    hydration: 63,
+    starter: 0,
+    salt: 2.2,
+    yeast: 0.25,
+    balls: 6,
+    gramsPerBall: 363.67,
+  });
+  assert.equal(formatAmount(mixedRecipe.flour), "1318.8");
+  assert.equal(formatAmount(mixedRecipe.water), "830.9");
+  assert.equal(formatAmount(mixedRecipe.salt), "29");
+  assert.equal(formatAmount(mixedRecipe.yeast), "3.3");
+  assert.equal(formatAmount(mixedRecipe.total), "2182");
+
+  const own = computePlan({
+    lang: "en",
+    style: "own",
+    unit: "in",
+    knownWeight: "10 oz",
+    knownUnit: "g",
+    referenceSize: "12",
+    rows: [{ size: "16", count: "1" }],
+  });
+  assert.equal(own.tfText, "0.0884");
+  assert.equal(own.rows[0].grams, 504);
+  assert.equal(own.rows[0].ounces, 17.8);
+  assert.equal(own.href, "/en/pizza-dough-bakers-percentage/?balls=1&g=504");
+  const ownTen = computePlan({
+    lang: "en",
+    style: "own",
+    unit: "in",
+    knownWeight: "10 oz",
+    referenceSize: "12",
+    rows: [{ size: "10", count: "1" }],
+  });
+  assert.equal(ownTen.rows[0].grams, 197);
+  assert.equal(ownTen.rows[0].ounces, 6.9);
+  const ownGrams = computePlan({
+    lang: "en",
+    style: "own",
+    unit: "in",
+    knownWeight: "283 g",
+    referenceSize: "12",
+    rows: [{ size: "16", count: "1" }],
+  });
+  assert.equal(ownGrams.tfText, "0.0883");
+  assert.equal(ownGrams.rows[0].grams, 503);
+  assert.equal(ownGrams.rows[0].ounces, 17.7);
+  const ownRecipe = recipeFor({
+    mode: "balls",
+    flour: 500,
+    hydration: 65,
+    starter: 0,
+    salt: 2.5,
+    yeast: 0.3,
+    balls: 1,
+    gramsPerBall: 504,
+  });
+  assert.equal(formatAmount(ownRecipe.flour), "300.4");
+  assert.equal(formatAmount(ownRecipe.water), "195.2");
+  assert.equal(formatAmount(ownRecipe.salt), "7.5");
+  assert.equal(formatAmount(ownRecipe.yeast), "0.9");
+  assert.equal(formatAmount(ownRecipe.total), "504");
+  const emptyOwn = computePlan({
+    lang: "en",
+    style: "own",
+    knownWeight: "",
+    referenceSize: "12",
+    rows: [{ size: "16", count: "1" }],
+  });
+  assert.equal(emptyOwn.ok, false);
+  assert.equal(emptyOwn.error, "own-empty");
+  assert.equal(emptyOwn.rows.length, 0);
+});
+
+function resultText(result) {
+  return `${result.perBallText}\n${result.copy}\n${result.sentence}`;
+}
+
+test("size strings keep an explicit unit and rectangles ask for Sicilian on a round style", () => {
+  const inches = ["12", '12"', "12 in", "12-inch", "12 inch", "12inches", "12吋", "12 英吋", "12英寸", "12寸"];
+  for (const size of inches) {
+    assert.equal(gramsOf({ rows: [{ size, count: "1" }] }).rows[0].grams, 289, size);
+  }
+  for (const size of inches.slice(1)) {
+    assert.equal(gramsOf({ unit: "cm", rows: [{ size, count: "1" }] }).rows[0].grams, 289, size);
+  }
+  assert.notEqual(gramsOf({ unit: "cm", rows: [{ size: "12", count: "1" }] }).rows[0].grams, 289);
+  for (const size of ["30cm", "30 cm", "30公分", "30厘米", "30 centimeters"]) {
+    for (const unit of ["in", "cm"]) {
+      assert.equal(gramsOf({ unit, rows: [{ size, count: "1" }] }).rows[0].grams, 280, `${size} ${unit}`);
+    }
+  }
+  for (const size of ["9x13", "9 x 13", "9×13", "9*13", "9 by 13", '9"x13"', "9x13 in"]) {
+    for (const unit of ["in", "cm"]) {
+      assert.equal(
+        gramsOf({ style: "sicilian", unit, rows: [{ size, count: "1" }] }).rows[0].grams,
+        415,
+        `${size} ${unit}`,
+      );
+    }
+  }
+  for (const count of ["4", "4 pizzas", "4張", "4张"]) {
+    assert.equal(gramsOf({ rows: [{ size: "12", count }] }).totalBalls, 4, count);
+  }
+  const rectangular = plan({ rows: [{ size: "9x13", count: "1" }] });
+  assert.equal(rectangular.ok, false);
+  assert.equal(rectangular.error, "rect");
+  assert.match(rectangular.errorText, /Sicilian pan/);
+});
+
+test("size, count, factor, and weight limits reject bad input without a fake zero", () => {
+  assert.equal(gramsOf({ rows: [{ size: "4", count: "1" }] }).rows[0].grams, 32);
+  assert.equal(gramsOf({ rows: [{ size: "4", count: "1" }] }).rows[0].ounces, 1.1);
+  assert.equal(plan({ rows: [{ size: "3", count: "1" }] }).errorText, "Size must be 4–36 in (10–91 cm)");
+  assert.equal(gramsOf({ rows: [{ size: "36", count: "1" }] }).rows[0].grams, 2597);
+  assert.equal(gramsOf({ rows: [{ size: "36", count: "1" }] }).rows[0].ounces, 91.6);
+  assert.equal(plan({ rows: [{ size: "37", count: "1" }] }).errorText, "Looks like cm? Add cm, for example 30cm");
+  const cm37 = gramsOf({ rows: [{ size: "37cm", count: "1" }] });
+  assert.equal(cm37.rows[0].grams, 425);
+  assert.equal(cm37.rows[0].ounces, 15);
+  for (const count of ["0", "-2", "2.5", "abc", ""]) {
+    const result = plan({ rows: [{ size: "12", count }] });
+    assert.equal(result.ok, false, count);
+    assert.equal(result.errorText, "Enter a whole number of pizzas");
+    assert.equal(JSON.stringify(result).includes("NaN"), false);
+  }
+  for (const size of ["0", "-12", "abc", ""]) {
+    const result = plan({ rows: [{ size, count: "1" }] });
+    assert.equal(result.ok, false, size);
+    assert.equal(result.rows.length, 0);
+    assert.equal(JSON.stringify(result).includes("NaN"), false);
+    assert.equal(JSON.stringify(result).includes("Infinity"), false);
+    assert.doesNotMatch(result.errorText, /0 g/);
+  }
+  for (const tf of ["0.5", "0.029", "0.31"]) {
+    const result = plan({ customTf: tf });
+    assert.equal(result.ok, false, tf);
+    assert.match(result.errorText, /0\.03–0\.30/);
+  }
+  assert.equal(gramsOf({ customTf: "0.03" }).ok, true);
+  assert.equal(gramsOf({ customTf: "0.30" }).ok, true);
+  for (const weight of ["10 g", "6000 g", "0.35 oz", "211 oz"]) {
+    const result = computePlan({
+      style: "own",
+      knownWeight: weight,
+      referenceSize: "12",
+      unit: "in",
+      rows: [{ size: "12", count: "1" }],
+    });
+    assert.equal(result.ok, true, weight);
+  }
+  for (const weight of ["9 g", "6001 g", "0.34 oz", "212 oz"]) {
+    const result = computePlan({
+      style: "own",
+      knownWeight: weight,
+      referenceSize: "12",
+      unit: "in",
+      rows: [{ size: "12", count: "1" }],
+    });
+    assert.equal(result.ok, false, weight);
+    assert.equal(result.error, "weight");
+  }
+  assert.equal(plan({ unit: "cm", rows: [{ size: "10", count: "1" }] }).error, "range");
+  const barely = gramsOf({ unit: "cm", rows: [{ size: "10.2", count: "1" }] });
+  assert.equal(barely.rows[0].grams, 32);
+  assert.equal(barely.rows[0].ounces, 1.1);
+  assert.equal(gramsOf({ rows: [{ size: "12", count: "500" }] }).totalBalls, 500);
+  assert.equal(plan({ rows: [{ size: "12", count: "250" }, { size: "12", count: "251" }] }).error, "count-total");
+  const pan = gramsOf({ style: "sicilian", thickness: "thicker", rows: [{ size: "36x36", count: "1" }] });
+  assert.equal(pan.rows[0].grams, 5511);
+  assert.equal(pan.rows[0].ounces, 194.4);
+  const half = gramsOf({ rows: [{ size: "12.5", count: "1" }] });
+  assert.equal(half.rows[0].grams, 313);
+  assert.equal(half.rows[0].ounces, 11);
+});
+
+test("published chart and 12 inch triples come from the same factors", () => {
+  const balls = twelveInch();
+  assert.deepEqual([balls.neo.grams, balls.ny.grams, balls.thin.grams], [250, 289, 208]);
+  assert.deepEqual([balls.neo.ounces, balls.ny.ounces, balls.thin.ounces], [8.8, 10.2, 7.4]);
+  const triples = {
+    "neo-hot": [224, 250, 257],
+    "neo-home": [305, 329, 353],
+    "new-york": [240, 289, 337],
+    thin: [160, 208, 257],
+    thick: [353, 401, 449],
+  };
+  for (const [style, expected] of Object.entries(triples)) {
+    const result = gramsOf({ style, rows: [{ size: "12", count: "1" }] });
+    assert.deepEqual([result.previews.thinner, result.previews.standard, result.previews.thicker], expected, style);
+  }
+  const sicilian = gramsOf({ style: "sicilian", rows: [{ size: "9x13", count: "1" }] });
+  assert.deepEqual(
+    [sicilian.previews.thinner, sicilian.previews.standard, sicilian.previews.thicker],
+    [398, 415, 498],
+  );
+  const chart = [
+    [8, 111, 3.9, 128, 4.5, 93, 3.3],
+    [10, 174, 6.1, 200, 7.1, 145, 5.1],
+    [12, 250, 8.8, 289, 10.2, 208, 7.4],
+    [14, 340, 12, 393, 13.9, 284, 10],
+    [16, 445, 15.7, 513, 18.1, 371, 13.1],
+    [18, 563, 19.8, 649, 22.9, 469, 16.5],
+  ];
+  for (const [diameter, neoG, neoOz, nyG, nyOz, thinG, thinOz] of chart) {
+    const neo = gramsOf({ style: "neo-hot", rows: [{ size: String(diameter), count: "1" }] }).rows[0];
+    const ny = gramsOf({ rows: [{ size: String(diameter), count: "1" }] }).rows[0];
+    const thin = gramsOf({ style: "thin", rows: [{ size: String(diameter), count: "1" }] }).rows[0];
+    assert.deepEqual([neo.grams, neo.ounces, ny.grams, ny.ounces, thin.grams, thin.ounces], [neoG, neoOz, nyG, nyOz, thinG, thinOz], String(diameter));
+  }
+  const cm = [20, 25, 30, 35, 40];
+  const neoCm = [108, 168, 242, 330, 431];
+  const nyCm = [124, 194, 280, 380, 497];
+  cm.forEach((size, index) => {
+    assert.equal(gramsOf({ style: "neo-hot", unit: "cm", rows: [{ size: String(size), count: "1" }] }).rows[0].grams, neoCm[index], String(size));
+    assert.equal(gramsOf({ unit: "cm", rows: [{ size: String(size), count: "1" }] }).rows[0].grams, nyCm[index], String(size));
+  });
+  const custom = gramsOf({ customTf: "0.0884" });
+  assert.equal(custom.rows[0].grams, 283);
+  assert.equal(custom.rows[0].ounces, 10);
+  assert.equal(custom.tfKind, "custom");
+  assert.equal(custom.metricText, "0.388");
+  assert.equal(formatFactorMetric(0.09), "0.395");
+  assert.match(custom.sentence, /Custom thickness factor/);
+});
+
+test("ball query is applied only inside the stated limits", () => {
+  const accepted = ["?balls=4&g=289", "?balls=6&g=363.67", "?balls=4&g=250", "?balls=3&g=401", "?balls=1000&g=6000"];
+  for (const search of accepted) assert.ok(readBallQuery(search), search);
+  assert.equal(readBallQuery("?balls=6&g=363.67").gramsText, "363.67");
+  const ignored = ["?balls=0&g=289", "?balls=4&g=abc", "?balls=4&g=9999", "?balls=1001&g=289", "?balls=-1&g=289", "?g=289", "?balls=4", "?balls=&g=289"];
+  for (const search of ignored) assert.equal(readBallQuery(search), null, search);
+  const source = readFile(new URL("./calc.js", import.meta.url), "utf8");
+  return source.then((code) => {
+    assert.match(code, /readBallQuery/);
+    assert.match(code, /applyBallQuery\(\);\s*update\(\);/);
+  });
+});
+
+test("compact widget keeps the page defaults until a size is entered", () => {
+  const untouched = compactApply({ mode: "balls", balls: 4, gramsPerBall: 400, styleId: "new-york" }, "");
+  assert.equal(untouched.wrote, false);
+  assert.equal(untouched.gramsPerBall, 400);
+  assert.equal(untouched.balls, 4);
+  const ny = compactApply({ mode: "flour", balls: 4, gramsPerBall: 400, styleId: "new-york" }, "14");
+  assert.equal(ny.mode, "balls");
+  assert.equal(ny.balls, 4);
+  assert.equal(ny.gramsPerBall, 393);
+  assert.equal(compactApply({ mode: "balls", balls: 4, gramsPerBall: 200, styleId: "thin-crust" }, "12").gramsPerBall, 208);
+  assert.equal(compactApply({ mode: "balls", balls: 4, gramsPerBall: 450, styleId: "sicilian" }, "9x13").gramsPerBall, 415);
+  assert.equal(compactApply({ mode: "balls", balls: 4, gramsPerBall: 250, styleId: "neapolitan", oven: "hot" }, "12").gramsPerBall, 250);
+  assert.equal(compactApply({ mode: "balls", balls: 4, gramsPerBall: 250, styleId: "neapolitan", oven: "home" }, "12").gramsPerBall, 329);
+});
+
+test("pizza hub title changes while the H1 and the static chart stay", () => {
+  assert.equal(pages.length, 86);
+  assert.equal(toolCount(), 72);
+  assert.equal(renderSitemap().split("<loc>").length - 1, 258);
+  const hub = pages.find((page) => page.id === "hub-pizza");
+  assert.equal(hub.h1.en, "Pizza Dough Calculators");
+  assert.equal(hub.h1["zh-cn"], "披萨面团计算器");
+  assert.equal(hub.h1["zh-tw"], "披薩麵團計算");
+  assert.equal(hub.title.en, "Pizza Dough Calculators and Dough Ball Weight by Size");
+  assert.equal(hub.title["zh-cn"], "披萨面团计算与面团球重量（按尺寸）");
+  assert.equal(hub.title["zh-tw"], "披薩麵團計算與麵團球重量（依尺寸）");
+  assert.equal(hub.description.en, "How much dough for a 12 inch pizza? Pick a size and style to get dough ball weight in grams and ounces, then open the dough calculator for that style.");
+  const html = renderPage(hub, "en");
+  assert.match(html, /<title>Pizza Dough Calculators and Dough Ball Weight by Size<\/title>/);
+  assert.match(html, /<h1>Pizza Dough Calculators<\/h1>/);
+  assert.match(html, /<h2>Dough ball weight by pizza size<\/h2>/);
+  assert.match(html, /id="dough-ball-weight"/);
+  assert.match(html, /A 12-inch pizza needs about 250 g \(8\.8 oz\) of dough for Neapolitan style, about 289 g \(10\.2 oz\) for New York style, and about 208 g \(7\.4 oz\) for a thin, crispy crust\. Thicker pan styles use more\./);
+  assert.match(html, /111 g／3\.9 oz/);
+  assert.match(html, /289 g／10\.2 oz/);
+  assert.match(html, /649 g／22\.9 oz/);
+  assert.match(html, /href="\/en\/new-york-pizza-dough\/\?balls=4&amp;g=289"/);
+  assert.match(html, /https:\/\/pizzatoday\.com\/news\/dough-ball-weights\/130504\//);
+  assert.doesNotMatch(html, />Calculate</);
+  assert.match(html, /hreflang="x-default"/);
+  const zh = renderPage(hub, "zh-cn");
+  const tw = renderPage(hub, "zh-tw");
+  assert.match(zh, /<h2>按披萨尺寸算面团球重量<\/h2>/);
+  assert.match(tw, /<h2>依披薩尺寸算麵團球重量<\/h2>/);
+  assert.match(zh, /带入纽约风配方/);
+  assert.match(tw, /帶入紐約風配方/);
+  assert.match(html, /Where the numbers come from/);
+  assert.match(zh, /数字从哪来/);
+  assert.match(tw, /數字從哪來/);
+});
+
+test("style pages get a collapsed widget or a guide link, and the generic page stays as it was", () => {
+  const widgets = [
+    ["pizza-neapolitan", "250", "Not sure how many grams per ball? Set it from pizza size"],
+    ["pizza-new-york", "400", "Not sure how many grams per ball? Set it from pizza size"],
+    ["pizza-thin-crust", "200", "Not sure how many grams per ball? Set it from pizza size"],
+    ["pizza-sicilian", "450", "Not sure how many grams per ball? Set it from pizza size"],
+  ];
+  for (const [id, grams] of widgets) {
+    for (const lang of ["en", "zh-cn", "zh-tw"]) {
+      const html = renderPage(pages.find((page) => page.id === id), lang);
+      const details = html.slice(html.indexOf("<details"), html.indexOf("</details>") + 10);
+      assert.equal(/\sopen(?:=|\s|>)/.test(details), false, `${id} ${lang}`);
+      assert.match(html, new RegExp(`name="gramsPerBall"[^>]*value="${grams}"`), `${id} ${lang}`);
+      assert.match(html, /name="balls"[^>]*value="4"/, `${id} ${lang}`);
+      assert.ok(html.indexOf('name="gramsPerBall"') < html.indexOf("data-ball-widget"), `${id} ${lang}`);
+      assert.match(html, /#dough-ball-weight/, `${id} ${lang}`);
+    }
+  }
+  const neo = renderPage(pages.find((page) => page.id === "pizza-neapolitan"), "en");
+  assert.match(neo, /value="hot" checked/);
+  assert.match(neo, /Neapolitan, home oven/);
+  for (const id of ["pizza-roman-pan", "pizza-sourdough", "pizza-same-day", "pizza-cold-ferment"]) {
+    const html = renderPage(pages.find((page) => page.id === id), "en");
+    assert.match(html, /Not sure how many grams per ball\?/);
+    assert.match(html, /Use the dough ball weight guide/);
+    assert.match(html, /href="\/en\/pizza-dough\/#dough-ball-weight"/);
+    assert.doesNotMatch(html, /data-ball-widget/);
+  }
+  const generic = pages.find((page) => page.id === "bread-pizza-dough");
+  assert.equal(generic.category, "pizza");
+  assert.equal(generic.slug.en, "pizza-dough-bakers-percentage");
+  assert.equal(generic.slug["zh-cn"], "pisa-miantuan");
+  assert.equal(generic.title.en, "Pizza Dough Baker's Percentage");
+  assert.equal(generic.title["zh-cn"], "披萨面团烘焙百分比");
+  assert.equal(generic.title["zh-tw"], "披薩麵團烘焙百分比");
+  assert.equal(generic.preset.mode, "flour");
+  assert.equal(generic.preset.flour, 500);
+  assert.equal(generic.preset.hydration, 65);
+  assert.equal(generic.preset.salt, 2.5);
+  assert.equal(generic.preset.yeast, 0.3);
+  assert.equal(generic.preset.balls, 4);
+  assert.equal(generic.preset.gramsPerBall, 250);
+  for (const lang of ["en", "zh-cn", "zh-tw"]) {
+    const html = renderPage(generic, lang);
+    assert.doesNotMatch(html, /data-ball-widget/);
+    assert.match(html, /name="flour"[^>]*value="500"/);
+    assert.match(html, /value="flour" checked/);
+    assert.match(html, /name="gramsPerBall"[^>]*value="250"/);
+  }
+});

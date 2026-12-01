@@ -1,3 +1,4 @@
+import { readBallQuery } from "./ball-weight.mjs";
 import { effectiveHydration, fillAmounts, formatAmount, parseInputs, recipeFor } from "./formula.mjs";
 
 const form = document.querySelector("#calc");
@@ -201,4 +202,17 @@ if (pdfButton) {
   }
 }
 
+function applyBallQuery() {
+  const query = readBallQuery(window.location.search);
+  if (!query) return;
+  const ballsMode = form.querySelector('input[name="mode"][value="balls"]');
+  const ballsInput = form.querySelector("[name=balls]");
+  const gramsInput = form.querySelector("[name=gramsPerBall]");
+  if (!ballsMode || !ballsInput || !gramsInput) return;
+  ballsMode.checked = true;
+  ballsInput.value = query.ballsText;
+  gramsInput.value = query.gramsText;
+}
+
+applyBallQuery();
 update();

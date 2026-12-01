@@ -263,7 +263,7 @@ function breadPages() {
     return {
       id: `bread-${item.id}`,
       kind: "tool",
-      category: "bread",
+      category: item.id === "pizza-dough" ? "pizza" : "bread",
       family: item.family,
       slug: {
         en: item.slug.en,
@@ -581,6 +581,7 @@ function assertPages(list) {
       if (
         page.kind !== "hub" &&
         page.category !== "bread" &&
+        page.id !== "bread-pizza-dough" &&
         page.description[lang] === page.intro[lang].join(" ")
       ) {
         throw new Error(`description copies intro ${page.id} ${lang}`);
