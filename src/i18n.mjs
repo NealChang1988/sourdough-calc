@@ -92,10 +92,10 @@ const en = {
     },
     pizza: {
       slug: "pizza-dough",
-      title: "Pizza Dough Calculators",
+      title: "Pizza Dough Calculators and Dough Ball Weight by Size",
       h1: "Pizza Dough Calculators",
       description:
-        "Pizza dough calculators for Neapolitan, New York, pan, Sicilian, thin crust, sourdough, same-day, and cold-fermented dough. Set the number of balls on each page.",
+        "How much dough for a 12 inch pizza? Pick a size and style to get dough ball weight in grams and ounces, then open the dough calculator for that style.",
       intro:
         "Each style has its own hydration, salt, and yeast, and sourdough pizza uses starter instead of yeast. Ball weight starts at the size that style usually uses, from a small Neapolitan pie to a larger New York round or a pan portion. Change the ball count and the grams per ball on the page. The calculator solves the flour from that total.",
     },
@@ -200,9 +200,10 @@ const zhCn = {
     },
     pizza: {
       slug: "pisa-fenlei",
-      title: "披萨面团计算器",
+      title: "披萨面团计算与面团球重量（按尺寸）",
       h1: "披萨面团计算器",
-      description: "那不勒斯、纽约风、盘烤、西西里、薄皮、酸种、当日和冷藏发酵披萨面团各有一个计算器。球数在页面上改。",
+      description:
+        "12 英寸披萨要用多少面团？选好尺寸和风格，算出每个面团球的克数和盎司，再接到对应风格的面团计算器。",
       intro: "每种风格有自己的水合、盐和酵母。酸种披萨用酸种，不加酵母。每球重量从这种饼常用的大小开始，小的那不勒斯、大一些的纽约风圆饼，或一份盘烤。球数和每球克数都可以改，计算器会按总重量反推面粉。",
     },
     bread: {
@@ -300,9 +301,10 @@ const zhTw = {
     },
     pizza: {
       slug: "pisa-fenlei",
-      title: "披薩麵團計算",
+      title: "披薩麵團計算與麵團球重量（依尺寸）",
       h1: "披薩麵團計算",
-      description: "那不勒斯、紐約風、盤烤、西西里、薄皮、酸種、當日和冷藏發酵披薩麵團各有一個計算器。球數在頁面上改。",
+      description:
+        "12 吋披薩要用多少麵團？選好尺寸和風格，算出每顆麵團球的克數和盎司，再接到對應風格的麵團計算器。",
       intro: "每種風格有自己的水合、鹽和酵母。酸種披薩用酸種，不加酵母。每球重量從這種餅常用的大小開始，小的那不勒斯、大一些的紐約風圓餅，或一份盤烤。球數和每球克數都可以改，計算器會按總重量反推麵粉。",
     },
     bread: {

@@ -19,7 +19,7 @@ test("long-tail calculators are the kept hydration, pizza, and bread pages", () 
     pages.filter((page) => page.category === "hydration" && page.kind === "tool").map((page) => page.preset.hydration),
     [65, 70, 75, 80],
   );
-  assert.equal(pages.filter((page) => page.category === "pizza" && page.kind === "tool").length, 8);
+  assert.equal(pages.filter((page) => page.category === "pizza" && page.kind === "tool").length, 9);
   assert.equal(pages.some((page) => page.kind === "tool" && (page.category === "salt" || page.category === "starter")), false);
 });
 
@@ -103,7 +103,7 @@ test("kept pages describe different doughs and category pages calculate", () => 
     const hydration = [65, 70, 75, 80].map((n) => pages.find((page) => page.id === `hydration-${n}`).description[lang]);
     assert.equal(new Set(hydration).size, 4);
     const pizza = pages.filter((page) => page.category === "pizza" && page.kind === "tool").map((page) => page.description[lang]);
-    assert.equal(new Set(pizza).size, 8);
+    assert.equal(new Set(pizza).size, 9);
   }
   const salt = renderPage(pages.find((page) => page.id === "hub-salt"), "en");
   const starter = renderPage(pages.find((page) => page.id === "hub-starter"), "zh-cn");

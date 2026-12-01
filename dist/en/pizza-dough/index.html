@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pizza Dough Calculators</title>
-<meta name="description" content="Pizza dough calculators for Neapolitan, New York, pan, Sicilian, thin crust, sourdough, same-day, and cold-fermented dough. Set the number of balls on each page.">
+<title>Pizza Dough Calculators and Dough Ball Weight by Size</title>
+<meta name="description" content="How much dough for a 12 inch pizza? Pick a size and style to get dough ball weight in grams and ounces, then open the dough calculator for that style.">
 <link rel="canonical" href="https://doughcalc.app/en/pizza-dough/">
 <link rel="alternate" hreflang="en" href="https://doughcalc.app/en/pizza-dough/"><link rel="alternate" hreflang="zh-CN" href="https://doughcalc.app/zh-cn/pisa-fenlei/"><link rel="alternate" hreflang="zh-TW" href="https://doughcalc.app/zh-tw/pisa-fenlei/"><link rel="alternate" hreflang="x-default" href="https://doughcalc.app/en/pizza-dough/">
-<meta property="og:title" content="Pizza Dough Calculators">
-<meta property="og:description" content="Pizza dough calculators for Neapolitan, New York, pan, Sicilian, thin crust, sourdough, same-day, and cold-fermented dough. Set the number of balls on each page.">
+<meta property="og:title" content="Pizza Dough Calculators and Dough Ball Weight by Size">
+<meta property="og:description" content="How much dough for a 12 inch pizza? Pick a size and style to get dough ball weight in grams and ounces, then open the dough calculator for that style.">
 <meta property="og:url" content="https://doughcalc.app/en/pizza-dough/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
@@ -32,7 +32,78 @@
 <nav class="crumb" aria-label="Breadcrumb"><a href="/en/">Dough calculator</a></nav>
 <h1>Pizza Dough Calculators</h1>
 <p>Each style has its own hydration, salt, and yeast, and sourdough pizza uses starter instead of yeast. Ball weight starts at the size that style usually uses, from a small Neapolitan pie to a larger New York round or a pan portion. Change the ball count and the grams per ball on the page. The calculator solves the flour from that total.</p>
-<section class="related"><ul class="link-list"><li><a href="/en/neapolitan-pizza-dough/">Neapolitan Pizza Dough</a></li><li><a href="/en/new-york-pizza-dough/">New York Pizza Dough</a></li><li><a href="/en/roman-pan-pizza-dough/">Roman Pan Pizza Dough</a></li><li><a href="/en/sicilian-pizza-dough/">Sicilian Pizza Dough</a></li><li><a href="/en/thin-crust-pizza-dough/">Thin-Crust Pizza Dough</a></li><li><a href="/en/sourdough-pizza-dough/">Sourdough Pizza Dough</a></li><li><a href="/en/same-day-pizza-dough/">Same-Day Pizza Dough</a></li><li><a href="/en/cold-ferment-pizza-dough/">Cold-Fermented Pizza Dough</a></li></ul></section>
+<section id="dough-ball-weight" class="ball-weight">
+<h2>Dough ball weight by pizza size</h2>
+<p>A thickness factor is ounces of dough per square inch of pizza (also called dough loading). A dough ball is the divided, rounded piece that is later stretched into one pizza.</p>
+<form id="ball-weight" data-lang="en" autocomplete="off">
+<fieldset class="modes">
+<legend>Style</legend>
+<label><input type="radio" name="bw-style" value="neo-hot"> Neapolitan, very hot oven (about 430°C / 800°F)</label><label><input type="radio" name="bw-style" value="neo-home"> Neapolitan, home oven</label><label><input type="radio" name="bw-style" value="new-york" checked> New York</label><label><input type="radio" name="bw-style" value="thin"> Thin-crust (crispy)</label><label><input type="radio" name="bw-style" value="thick"> Thick round</label><label><input type="radio" name="bw-style" value="sicilian"> Sicilian pan</label><label><input type="radio" name="bw-style" value="own"> My own dough ball weight</label>
+</fieldset>
+<fieldset class="modes" id="bw-thickness">
+<legend>Thickness</legend>
+<label><input type="radio" name="bw-thickness" value="thinner"> <span class="notch"><span>Thinner</span><span class="hint" data-preview="thinner">240 g</span></span></label><label><input type="radio" name="bw-thickness" value="standard" checked> <span class="notch"><span>Standard</span><span class="hint" data-preview="standard">289 g</span></span></label><label><input type="radio" name="bw-thickness" value="thicker"> <span class="notch"><span>Thicker</span><span class="hint" data-preview="thicker">337 g</span></span></label>
+</fieldset>
+<fieldset class="modes">
+<legend>Unit</legend>
+<label><input type="radio" name="bw-unit" value="in" checked> in</label>
+<label><input type="radio" name="bw-unit" value="cm"> cm</label>
+</fieldset>
+<div id="bw-rows">
+<div class="ball-size-row" data-row>
+<label class="field"><span class="label" data-size-label>Pizza diameter</span><input data-size inputmode="decimal" autocomplete="off" value="12"></label>
+<label class="field" data-width-field hidden><span class="label">Width</span><input data-width inputmode="decimal" autocomplete="off"></label>
+<label class="field"><span class="label">Number of pizzas</span><input data-count inputmode="numeric" autocomplete="off" value="4"></label>
+<button type="button" class="secondary" data-remove disabled>Remove</button>
+</div>
+</div>
+<p class="actions"><button type="button" class="secondary" id="bw-add">Add a row</button></p>
+<p class="hint">Quick sizes</p>
+<div class="chips" data-quick-unit="in"><button type="button" data-quick="8">8</button><button type="button" data-quick="10">10</button><button type="button" data-quick="12">12</button><button type="button" data-quick="14">14</button><button type="button" data-quick="16">16</button><button type="button" data-quick="18">18</button></div>
+<div class="chips" data-quick-unit="cm" hidden><button type="button" data-quick="20">20</button><button type="button" data-quick="25">25</button><button type="button" data-quick="30">30</button><button type="button" data-quick="35">35</button><button type="button" data-quick="40">40</button></div>
+<details>
+<summary>Thickness factor (oz/in²)</summary>
+<label class="field"><span class="label">Thickness factor (oz/in²)</span><input data-custom-tf inputmode="decimal" autocomplete="off"></label>
+<p class="hint" data-tf-metric>≈ 0.395 g/cm²</p>
+</details>
+<div id="bw-own" hidden>
+<label class="field"><span class="label">Known ball weight</span><input data-known inputmode="decimal" autocomplete="off"></label>
+<fieldset class="modes">
+<legend>Weight unit</legend>
+<label><input type="radio" name="bw-weight-unit" value="g" checked> g</label>
+<label><input type="radio" name="bw-weight-unit" value="oz"> oz</label>
+</fieldset>
+<label class="field"><span class="label">Size that weight was for</span><input data-reference inputmode="decimal" autocomplete="off"></label>
+<p data-own-tf></p>
+</div>
+</form>
+<section class="card result" id="bw-result" aria-live="polite">
+<p class="row-line">New York · 12 in · Standard: 289 g (10.2 oz) per ball × 4 = 1,156 g (40.7 oz)</p>
+<dl>
+<div><dt>Dough ball weight</dt><dd>289 g（10.2 oz）</dd></div>
+<div><dt>Number of dough balls</dt><dd>4</dd></div>
+<div><dt>Total dough</dt><dd>1,156 g（40.7 oz）</dd></div>
+<div><dt>Thickness factor used</dt><dd>0.090 oz/in²（0.395 g/cm²）</dd></div>
+</dl>
+<p>Ounces of dough per square inch of pizza; this is the middle of the usual range 0.075–0.105 for this style.</p>
+
+<p class="actions"><a id="bw-handoff" href="/en/new-york-pizza-dough/?balls=4&amp;g=289">Use in the New York recipe</a></p>
+<p class="actions"><button type="button" id="bw-copy">Copy</button></p>
+<textarea id="bw-copy-text" hidden readonly></textarea>
+</section>
+<h3>How much dough for a 12 inch pizza?</h3>
+<p>A 12-inch pizza needs about 250 g (8.8 oz) of dough for Neapolitan style, about 289 g (10.2 oz) for New York style, and about 208 g (7.4 oz) for a thin, crispy crust. Thicker pan styles use more.</p>
+<h3>How many ounces of dough for a 12 inch pizza?</h3>
+<p>About 10.2 oz for New York, 8.8 oz for Neapolitan, and 7.4 oz for a thin, crispy crust.</p>
+<h3>How many grams of dough for a 12 inch pizza?</h3>
+<p>About 289 g for New York, 250 g for Neapolitan, and 208 g for a thin, crispy crust.</p>
+<h2>Pizza dough ball size by pizza diameter</h2>
+<div class="chart-scroll"><table class="chart"><thead><tr><th>Diameter</th><th>Neapolitan (very hot oven)</th><th>New York</th><th>Thin-crust (crispy)</th></tr></thead><tbody><tr><td>8 in (≈20 cm)</td><td>111 g／3.9 oz</td><td>128 g／4.5 oz</td><td>93 g／3.3 oz</td></tr><tr><td>10 in (≈25 cm)</td><td>174 g／6.1 oz</td><td>200 g／7.1 oz</td><td>145 g／5.1 oz</td></tr><tr><td>12 in (≈30 cm)</td><td>250 g／8.8 oz</td><td>289 g／10.2 oz</td><td>208 g／7.4 oz</td></tr><tr><td>14 in (≈36 cm)</td><td>340 g／12.0 oz</td><td>393 g／13.9 oz</td><td>284 g／10.0 oz</td></tr><tr><td>16 in (≈41 cm)</td><td>445 g／15.7 oz</td><td>513 g／18.1 oz</td><td>371 g／13.1 oz</td></tr><tr><td>18 in (≈46 cm)</td><td>563 g／19.8 oz</td><td>649 g／22.9 oz</td><td>469 g／16.5 oz</td></tr></tbody></table></div>
+<p>8, 10, 12, 14, 16, and 18 inches are about 20, 25, 30, 36, 41, and 46 cm. The grams in this table are computed from the inch sizes.</p>
+<h2>Where the numbers come from</h2>
+<p>Dough-ball ounces equal the pizza area in square inches times a thickness factor, in ounces per square inch. Grams equal those ounces times 28.35.</p><p>Each standard factor is the published mid-point of a range, or the single value a source gives.</p><p>The figures come from Pizza Today and the Pizza Making forum: <a href="https://pizzatoday.com/news/dough-ball-weights/130504/">Pizza Today, dough ball weights</a>, <a href="https://pizzatoday.com/news/the-perfect-pizza-dough-ball-weight-knead-to-know/614869/">Pizza Today, dough ball weight</a>, <a href="https://www.pizzamaking.com/forum/index.php/topic,39674.0.html">Pizza Making forum, topic 39674</a>, <a href="https://www.pizzamaking.com/forum/index.php/topic,16216.0.html">Pizza Making forum, topic 16216</a>, <a href="https://www.pizzamaking.com/forum/index.php?topic=23401.0">Pizza Making forum, topic 23401</a>.</p><p>This is a starting point, not a rule. Adjust for your oven and how the dough feels.</p><p>New York figures disagree across sources. Some shops' Sicilian is thicker than 0.12–0.15 oz/in². Some bakers prefer a ball weight over a thickness factor for Neapolitan. Lehmann's “1 ounce per inch of diameter” is heavier than these standards and is not the default.</p>
+</section>
+<script type="module" src="/assets/ball-weight.js"></script><section class="related"><ul class="link-list"><li><a href="/en/neapolitan-pizza-dough/">Neapolitan Pizza Dough</a></li><li><a href="/en/new-york-pizza-dough/">New York Pizza Dough</a></li><li><a href="/en/roman-pan-pizza-dough/">Roman Pan Pizza Dough</a></li><li><a href="/en/sicilian-pizza-dough/">Sicilian Pizza Dough</a></li><li><a href="/en/thin-crust-pizza-dough/">Thin-Crust Pizza Dough</a></li><li><a href="/en/sourdough-pizza-dough/">Sourdough Pizza Dough</a></li><li><a href="/en/same-day-pizza-dough/">Same-Day Pizza Dough</a></li><li><a href="/en/cold-ferment-pizza-dough/">Cold-Fermented Pizza Dough</a></li><li><a href="/en/pizza-dough-bakers-percentage/">Pizza Dough Baker's Percentage</a></li></ul></section>
 
 </main>
 <footer>

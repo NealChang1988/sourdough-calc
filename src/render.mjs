@@ -11,6 +11,8 @@ import { renderCupsInner } from "./cups-page.mjs";
 import { doughGuides } from "./data/dough-guides.mjs";
 import { effectiveHydration, fillAmounts, formatAmount, recipeFor } from "./formula.mjs";
 import { HTML_LANG, HREFLANG, LANGS, OG_LOCALE, ui } from "./i18n.mjs";
+import { LINK_STYLES, WIDGET_STYLES } from "./ball-weight.mjs";
+import { renderBallGuide, renderBallWeight, renderBallWidget } from "./ball-weight-page.mjs";
 
 export function escapeHtml(value) {
   return String(value)
@@ -180,6 +182,8 @@ function calculator(page, lang) {
     copyFail: copy.copyFail,
   };
   const json = JSON.stringify(labels).replaceAll("<", "\\u003c");
+  const widget = WIDGET_STYLES.has(page.styleId) ? renderBallWidget(lang, page.styleId, ballHubHref(lang)) : "";
+  const widgetScript = widget ? `\n<script type="module" src="/assets/ball-weight.js"></script>` : "";
   return `<form id="calc" autocomplete="off">
 <fieldset class="modes">
 <legend>${escapeHtml(copy.modeLabel)}</legend>
@@ -192,7 +196,7 @@ ${field("flour", copy.flour, copy.grams, flourShown)}
 <div class="fields grid-2" data-panel="balls"${preset.mode === "balls" ? "" : " hidden"}>
 ${field("balls", copy.balls, "", String(preset.balls))}
 ${field("gramsPerBall", copy.perBall, copy.grams, String(preset.gramsPerBall))}
-</div>
+</div>${widget ? `\n${widget}` : ""}
 <div class="fields grid-2">
 ${field("hydration", copy.hydration, "%", String(preset.hydration))}
 ${field("starter", copy.starter, "%", String(preset.starter))}
@@ -213,7 +217,12 @@ ${field("yeast", copy.yeast, "%", String(preset.yeast), copy.yeastHint)}
 <textarea id="recipe-text" hidden readonly></textarea>
 </section>
 <script type="application/json" id="labels">${json}</script>${pdfMeta(page, lang)}
-<script type="module" src="/assets/calc.js"></script>`;
+<script type="module" src="/assets/calc.js"></script>${widgetScript}`;
+}
+
+function ballHubHref(lang) {
+  const hub = pages.find((item) => item.id === "hub-pizza");
+  return `${pagePath(lang, hub.slug[lang])}#dough-ball-weight`;
 }
 
 const PDF_FONT = {
@@ -603,7 +612,8 @@ export function renderPage(page, lang) {
   const alts = alternates(page);
   const cups = pages.find((item) => item.id === "cups");
   const weigh = { done: page.kind === "convert" || page.kind === "butter" || page.kind === "spoons" || page.kind === "feed" || page.kind === "sugar" || page.kind === "flour" || page.kind === "oven" || page.kind === "scale", href: pagePath(lang, cups.slug[lang]) };
-  const introHtml = linkedIntro(page, lang, weigh);
+  const guide = LINK_STYLES.has(page.styleId) ? renderBallGuide(lang, ballHubHref(lang)) : "";
+  const introHtml = `${linkedIntro(page, lang, weigh)}${guide}`;
   let inner = "";
   if (page.kind === "convert") {
     inner = renderCupsInner(lang);
@@ -629,7 +639,8 @@ export function renderPage(page, lang) {
         return `<section class="related">${heading}${linkList(group.pages, lang)}</section>`;
       })
       .join("");
-    inner = `${page.preset ? calculator(page, lang) : ""}${groups}`;
+    const ball = page.id === "hub-pizza" ? renderBallWeight(lang) : "";
+    inner = `${ball}${page.preset ? calculator(page, lang) : ""}${groups}`;
   } else {
     inner = `${calculator(page, lang)}${adjustSection(page, lang, weigh)}${methodSection(page, lang, weigh)}`;
   }
