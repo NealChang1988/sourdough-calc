@@ -15,26 +15,102 @@ export const hydrationCopy = {
   },
   70: {
     description: {
-      en: "A common target for an open crumb in a country loaf. The dough slumps a little after mixing, so the early folds do more than a long knead.",
-      "zh-cn": "很多人用水合 70% 做组织敞开的乡村面包。拌完会略微塌，前几轮折叠比长时间揉面更有用。",
-      "zh-tw": "很多人用水合 70% 做組織敞開的鄉村麵包。拌完會略微塌，前幾輪摺疊比長時間揉麵更有用。",
+      en: "A 70% hydration sourdough calculator. It opens at 500 g flour, 350 g water, and 100 g of 100% starter (baker's hydration 70%, effective hydration 72.7% once the starter is included). Change the hydration field if you want a different ratio.",
+      "zh-cn": "70% 水合的酸种计算器。打开时是面粉 500 克、水 350 克、100% 水合的酸种 100 克（烘焙水合 70%，把酸种算进去之后有效水合是 72.7%）。想换比例，就改水合那一栏。",
+      "zh-tw": "70% 水合的酸種計算機。打開時是麵粉 500 克、水 350 克、100% 水合的酸種 100 克（烘焙水合 70%，把酸種算進去之後有效水合是 72.7%）。想換比例，就改水合那一欄。",
     },
     intro: {
-      en: "The fields start at 500 g of flour, 70% water, 20% starter, and 2% salt. Type another hydration whenever you want. At 70% the dough spreads, then stands taller once those first folds have tightened it.",
-      "zh-cn": "数字从 500 克面粉、水 70%、酸种 20%、盐 2% 开始。想换水合就直接改。70% 的面团会摊开，前几轮折叠把筋力建立起来之后，它在盆里会立得更高。",
-      "zh-tw": "數字從 500 克麵粉、水 70%、酸種 20%、鹽 2% 開始。想換水合就直接改。70% 的麵團會攤開，前幾輪摺疊把筋力建立起來之後，它在盆裡會立得更高。",
+      en: "The fields start at 500 g of flour, 70% water, 20% starter, and 2% salt. That is 350 g of water you add and 100 g of 100% starter. Baker's hydration stays 70%, and effective hydration is 72.7% once the starter's flour and water are counted. Type another hydration whenever you want. At 70% the dough spreads, then stands taller once those first folds have tightened it. This is still a common target for an open crumb in a country loaf.",
+      "zh-cn": "数字从 500 克面粉、水 70%、酸种 20%、盐 2% 开始。也就是另外加入 350 克水，加上 100 克 100% 水合的酸种。烘焙水合仍是 70%，把酸种里的面粉和水算进去之后，有效水合是 72.7%。想换水合就直接改。70% 的面团会摊开，前几轮折叠把筋力建立起来之后，它在盆里会立得更高。这仍是做组织敞开的乡村面包时很常用的目标。",
+      "zh-tw": "數字從 500 克麵粉、水 70%、酸種 20%、鹽 2% 開始。也就是另外加入 350 克水，加上 100 克 100% 水合的酸種。烘焙水合仍是 70%，把酸種裡的麵粉和水算進去之後，有效水合是 72.7%。想換水合就直接改。70% 的麵團會攤開，前幾輪摺疊把筋力建立起來之後，它在盆裡會立得更高。這仍是做組織敞開的鄉村麵包時很常用的目標。",
+    },
+    faq: {
+      en: [
+        {
+          q: "Where does 72.7% come from?",
+          a: "This page opens at 500 g flour, 350 g water, and 100 g of 100% starter. Baker's hydration is 70%. Effective hydration is 72.7% once the starter's flour and water are included. The {hub} starts at the same example.",
+        },
+      ],
+      "zh-cn": [
+        {
+          q: "72.7% 是怎么来的？",
+          a: "这一页打开时是面粉 500 克、水 350 克、100% 水合的酸种 100 克。烘焙水合是 70%。把酸种里的面粉和水算进去，有效水合是 72.7%。{hub}用的是同一个例子。",
+        },
+      ],
+      "zh-tw": [
+        {
+          q: "72.7% 是怎麼來的？",
+          a: "這一頁打開時是麵粉 500 克、水 350 克、100% 水合的酸種 100 克。烘焙水合是 70%。把酸種裡的麵粉和水算進去，有效水合是 72.7%。{hub}用的是同一個例子。",
+        },
+      ],
     },
   },
   75: {
     description: {
-      en: "The usual hydration for a country boule. The dough is sticky, the crumb opens, and the loaf needs a taut skin when you shape it.",
-      "zh-cn": "乡村圆面包很常见的水合。手感粘，气孔容易敞开，整形时要把表面绷紧。",
-      "zh-tw": "鄉村圓麵包很常見的水合。手感黏，氣孔容易敞開，整形時要把表面繃緊。",
+      en: "Online 75% sourdough hydration calculator with an editable ratio. It also shows effective hydration, which includes the flour and water in the starter. A 500 g country loaf often starts here; change the hydration field if you want a stiffer or wetter dough.",
+      "zh-cn": "在线的 75% 酸种水合计算器，比例可以改。它也会显示有效水合，把酸种里的面粉和水算进去。500 克的乡村面包常常从这里开始；想要更硬或更湿，就改水合那一栏。",
+      "zh-tw": "線上的 75% 酸種水合計算機，比例可以改。它也會顯示有效水合，把酸種裡的麵粉和水算進去。500 克的鄉村麵包常常從這裡開始；想要更硬或更濕，就改水合那一欄。",
     },
     intro: {
-      en: "A 500 g country loaf starts here at 75% hydration, 20% starter, and 2% salt. Change hydration if this feels too wet or too stiff. Wet your hands before you shape, and pull the skin tight so the round holds.",
-      "zh-cn": "500 克的乡村面包从水合 75%、酸种 20%、盐 2% 开始。觉得太湿或太硬，就改水合。整形前把手沾湿，把表面拉紧，圆面包才站得住。",
-      "zh-tw": "500 克的鄉村麵包從水合 75%、酸種 20%、鹽 2% 開始。覺得太濕或太硬，就改水合。整形前把手沾濕，把表面拉緊，圓麵包才站得住。",
+      en: "A 500 g country loaf starts here at 75% hydration, 20% starter, and 2% salt. This is an online calculator, and the hydration field is not locked. Change hydration if this feels too wet or too stiff. Wet your hands before you shape, and pull the skin tight so the round holds.",
+      "zh-cn": "500 克的乡村面包从水合 75%、酸种 20%、盐 2% 开始。这是在线计算器，水合栏没有锁死。觉得太湿或太硬，就改水合。整形前把手沾湿，把表面拉紧，圆面包才站得住。",
+      "zh-tw": "500 克的鄉村麵包從水合 75%、酸種 20%、鹽 2% 開始。這是線上計算機，水合欄沒有鎖死。覺得太濕或太硬，就改水合。整形前把手沾濕，把表面拉緊，圓麵包才站得住。",
+    },
+    faq: {
+      en: [
+        {
+          q: "What is a hydration ratio?",
+          a: "A hydration ratio is the water you add divided by the flour you weigh, written as a percent. 75% on this page means 75 g of added water for every 100 g of flour you weigh out.",
+        },
+        {
+          q: "Does effective hydration include the starter?",
+          a: "Yes. Baker's hydration is only the water you add. Effective hydration also counts the flour and water inside the starter, treated as 100% hydration.",
+        },
+        {
+          q: "How do I get 72.7% from 500 g flour, 350 g water, and 100 g starter?",
+          a: "That example is baker's hydration 70% and effective hydration 72.7%. Set the hydration field to 70, or open the {seventy}, which already starts there. The {hub} uses the same default.",
+        },
+        {
+          q: "What hydration range should I use?",
+          a: "50–60% is firmer and more sandwich-like. 65–72% is a common start. 75–85%+ is a wetter dough and needs more folds. This page starts at 75%.",
+        },
+      ],
+      "zh-cn": [
+        {
+          q: "什么是水合比例？",
+          a: "水合比例是你另外加入的水，除以你称出的面粉，写成百分比。这一页的 75% 就是每称出 100 克面粉，另外加 75 克水。",
+        },
+        {
+          q: "有效水合把酸种算进去了吗？",
+          a: "算进去了。烘焙水合只算你另外加的水。有效水合还会把酸种里的面粉和水算上，酸种按 100% 水合来计。",
+        },
+        {
+          q: "500 克面粉、350 克水和 100 克酸种，怎么得出 72.7%？",
+          a: "这个例子的烘焙水合是 70%，有效水合是 72.7%。把水合栏改成 70，或打开{seventy}，那一页本来就从这里开始。{hub}用的也是同一组默认数字。",
+        },
+        {
+          q: "水合该用哪个范围？",
+          a: "50–60% 更紧，更接近吐司。65–72% 是常见起点。75–85% 以上更湿，要多折叠。这一页从 75% 开始。",
+        },
+      ],
+      "zh-tw": [
+        {
+          q: "什麼是水合比例？",
+          a: "水合比例是你另外加入的水，除以你秤出的麵粉，寫成百分比。這一頁的 75% 就是每秤出 100 克麵粉，另外加 75 克水。",
+        },
+        {
+          q: "有效水合把酸種算進去了嗎？",
+          a: "算進去了。烘焙水合只算你另外加的水。有效水合還會把酸種裡的麵粉和水算上，酸種按 100% 水合來計。",
+        },
+        {
+          q: "500 克麵粉、350 克水和 100 克酸種，怎麼得出 72.7%？",
+          a: "這個例子的烘焙水合是 70%，有效水合是 72.7%。把水合欄改成 70，或打開{seventy}，那一頁本來就從這裡開始。{hub}用的也是同一組預設數字。",
+        },
+        {
+          q: "水合該用哪個範圍？",
+          a: "50–60% 更緊，更接近吐司。65–72% 是常見起點。75–85% 以上更濕，要多摺疊。這一頁從 75% 開始。",
+        },
+      ],
     },
     adjust: {
       heading: {
@@ -70,9 +146,9 @@ export const hydrationCopy = {
       "zh-tw": "適合恰巴塔或很濕的鄉村麵包。在檯面上揉不起來，筋力靠摺疊。用烤模或撒了粉的發酵籃，它才站得住。",
     },
     intro: {
-      en: "Start from 500 g of flour at 80% hydration, with 20% starter and 2% salt. The hydration input still moves. Expect a shaggy mix that smooths out only after folds, closer to a flat ciabatta than to a tight sandwich loaf.",
-      "zh-cn": "从 500 克面粉、水合 80%、酸种 20%、盐 2% 出发。水合仍然可以改。刚拌完是粗糙的，折叠之后才会变光滑，更接近摊开的恰巴塔，而不是紧实的吐司。",
-      "zh-tw": "從 500 克麵粉、水合 80%、酸種 20%、鹽 2% 出發。水合仍然可以改。剛拌完是粗糙的，摺疊之後才會變光滑，更接近攤開的恰巴塔，而不是緊實的吐司。",
+      en: "Start from 500 g of flour at 80% hydration, with 20% starter and 2% salt. The hydration input still moves. Expect a shaggy mix that smooths out only after folds, closer to a flat ciabatta than to a tight sandwich loaf. This 80% calculator sits in the wetter 75–85%+ range.",
+      "zh-cn": "从 500 克面粉、水合 80%、酸种 20%、盐 2% 出发。水合仍然可以改。刚拌完是粗糙的，折叠之后才会变光滑，更接近摊开的恰巴塔，而不是紧实的吐司。这个 80% 计算器落在更湿的 75–85% 以上那一档。",
+      "zh-tw": "從 500 克麵粉、水合 80%、酸種 20%、鹽 2% 出發。水合仍然可以改。剛拌完是粗糙的，摺疊之後才會變光滑，更接近攤開的恰巴塔，而不是緊實的吐司。這個 80% 計算機落在更濕的 75–85% 以上那一檔。",
     },
   },
 };

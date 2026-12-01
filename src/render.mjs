@@ -566,15 +566,41 @@ function described(page, lang) {
   return fillAmounts(text, recipeFor(page.preset), page.preset);
 }
 
+function ounceTableAnchor(lang) {
+  const hub = pages.find((item) => item.id === "hub-pizza");
+  const href = `${pagePath(lang, hub.slug[lang])}#twelve-inch-ounces`;
+  const label = lang === "zh-cn" ? "12 英寸盎司对照表" : lang === "zh-tw" ? "12 吋盎司對照表" : "12-inch ounce table";
+  return `<a href="${href}">${escapeHtml(label)}</a>`;
+}
+
 function linkedIntro(page, lang, weigh) {
   const recipe = page.preset ? recipeFor(page.preset) : null;
+  const table = ounceTableAnchor(lang);
   return page.intro[lang].map((paragraph) => {
     const live = recipe && paragraph.includes("{{");
     const text = live ? fillAmounts(paragraph, recipe, page.preset) : paragraph;
-    const inner = linkWeigh(escapeHtml(text), lang, weigh);
+    const inner = linkWeigh(escapeHtml(text), lang, weigh).replaceAll("{ounceTable}", table);
     const body = live ? `<span data-template="${escapeHtml(paragraph)}">${inner}</span>` : inner;
     return `<p>${body}</p>`;
   }).join("");
+}
+
+const FAQ_HEADING = { en: "Questions", "zh-cn": "常见问题", "zh-tw": "常見問題" };
+
+function faqSection(page, lang) {
+  const entries = page.faq?.[lang];
+  if (!entries?.length) return "";
+  const seventy = pages.find((item) => item.id === "hydration-70");
+  const hub = pages.find((item) => item.id === "hub-hydration");
+  const seventyLink = `<a href="${pagePath(lang, seventy.slug[lang])}">${escapeHtml(seventy.h1[lang])}</a>`;
+  const hubLink = `<a href="${pagePath(lang, hub.slug[lang])}">${escapeHtml(hub.h1[lang])}</a>`;
+  const body = entries
+    .map(({ q, a }) => {
+      const answer = escapeHtml(a).replaceAll("{seventy}", seventyLink).replaceAll("{hub}", hubLink);
+      return `<h3>${escapeHtml(q)}</h3><p>${answer}</p>`;
+    })
+    .join("");
+  return `\n<section class="faq"><h2>${escapeHtml(FAQ_HEADING[lang])}</h2>${body}</section>`;
 }
 
 function article(page, lang, inner, introHtml) {
@@ -640,9 +666,9 @@ export function renderPage(page, lang) {
       })
       .join("");
     const ball = page.id === "hub-pizza" ? renderBallWeight(lang) : "";
-    inner = `${ball}${page.preset ? calculator(page, lang) : ""}${groups}`;
+    inner = `${ball}${page.preset ? calculator(page, lang) : ""}${groups}${faqSection(page, lang)}`;
   } else {
-    inner = `${calculator(page, lang)}${adjustSection(page, lang, weigh)}${methodSection(page, lang, weigh)}`;
+    inner = `${calculator(page, lang)}${adjustSection(page, lang, weigh)}${methodSection(page, lang, weigh)}${faqSection(page, lang)}`;
   }
   const html = `${head({
     lang,

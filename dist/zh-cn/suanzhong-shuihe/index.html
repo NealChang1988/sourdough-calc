@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>酸种水合计算器</title>
-<meta name="description" content="水合 65%、70%、75% 和 80% 的酸种计算器。都以 500 克面粉、20% 酸种、2% 盐为起点，水合一栏可以再改。">
+<title>酸种水合比例计算器（在线）</title>
+<meta name="description" content="免费的在线酸种水合计算器。输入面粉、水和酸种，就能看到烘焙水合，以及把酸种算进去的有效水合（500 克面粉 + 350 克水 + 100 克 100% 水合的酸种 = 72.7%）。常见起点是 65–72%；75–85% 以上是更湿的面团。">
 <link rel="canonical" href="https://doughcalc.app/zh-cn/suanzhong-shuihe/">
 <link rel="alternate" hreflang="en" href="https://doughcalc.app/en/sourdough-hydration/"><link rel="alternate" hreflang="zh-CN" href="https://doughcalc.app/zh-cn/suanzhong-shuihe/"><link rel="alternate" hreflang="zh-TW" href="https://doughcalc.app/zh-tw/suan-zhong-han-shuai/"><link rel="alternate" hreflang="x-default" href="https://doughcalc.app/en/sourdough-hydration/">
-<meta property="og:title" content="酸种水合计算器">
-<meta property="og:description" content="水合 65%、70%、75% 和 80% 的酸种计算器。都以 500 克面粉、20% 酸种、2% 盐为起点，水合一栏可以再改。">
+<meta property="og:title" content="酸种水合比例计算器（在线）">
+<meta property="og:description" content="免费的在线酸种水合计算器。输入面粉、水和酸种，就能看到烘焙水合，以及把酸种算进去的有效水合（500 克面粉 + 350 克水 + 100 克 100% 水合的酸种 = 72.7%）。常见起点是 65–72%；75–85% 以上是更湿的面团。">
 <meta property="og:url" content="https://doughcalc.app/zh-cn/suanzhong-shuihe/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
@@ -31,8 +31,42 @@
 <main id="main">
 <nav class="crumb" aria-label="当前位置"><a href="/zh-cn/">面团计算器</a></nav>
 <h1>酸种水合计算器</h1>
-<p>水合是水的重量除以你<a href="/zh-cn/ke-zhuan-bei-huansuanqi/">称出</a>的面粉。65% 柔软，适合整成切片整齐的吐司。70% 和 75% 会略微塌，前期折叠后容易做出乡村面包那种敞开的组织。80% 很湿，更接近恰巴塔，筋力靠折叠，不靠在台面上揉。先选一个百分比，想要别的软硬再改水合。</p>
-<section class="related"><ul class="link-list"><li><a href="/zh-cn/65-shuihe-suanzhong-jisuanqi/">65% 水合酸种计算器</a></li><li><a href="/zh-cn/70-shuihe-suanzhong-jisuanqi/">70% 水合酸种计算器</a></li><li><a href="/zh-cn/75-shuihe-suanzhong-jisuanqi/">75% 水合酸种计算器</a></li><li><a href="/zh-cn/80-shuihe-suanzhong-jisuanqi/">80% 水合酸种计算器</a></li></ul></section>
+<p>水合是水的重量除以你<a href="/zh-cn/ke-zhuan-bei-huansuanqi/">称出</a>的面粉。65% 柔软，适合整成切片整齐的吐司。70% 和 75% 会略微塌，前期折叠后容易做出乡村面包那种敞开的组织。80% 很湿，更接近恰巴塔，筋力靠折叠，不靠在台面上揉。</p><p>这一页就是计算器。打开时是面粉 500 克、水合 70%、酸种 20%、盐 2%，把酸种算进去之后有效水合是 72.7%。每一栏都可以改。65%、70%、75% 和 80% 的页面列在下面。</p>
+<form id="calc" autocomplete="off">
+<fieldset class="modes">
+<legend>怎么算</legend>
+<label><input type="radio" name="mode" value="flour" checked> 按面粉重量</label>
+<label><input type="radio" name="mode" value="balls"> 按面团球</label>
+</fieldset>
+<div class="fields" data-panel="flour">
+<label class="field"><span class="label">面粉 <span class="unit">克</span></span><input name="flour" inputmode="decimal" min="0" step="any" value="500"></label>
+</div>
+<div class="fields grid-2" data-panel="balls" hidden>
+<label class="field"><span class="label">面团球数</span><input name="balls" inputmode="decimal" min="0" step="any" value="4"></label>
+<label class="field"><span class="label">每球克数 <span class="unit">克</span></span><input name="gramsPerBall" inputmode="decimal" min="0" step="any" value="250"></label>
+</div>
+<div class="fields grid-2">
+<label class="field"><span class="label">水合 <span class="unit">%</span></span><input name="hydration" inputmode="decimal" min="0" step="any" value="70"></label>
+<label class="field"><span class="label">酸种 <span class="unit">%</span></span><input name="starter" inputmode="decimal" min="0" step="any" value="20"></label>
+<label class="field"><span class="label">盐 <span class="unit">%</span></span><input name="salt" inputmode="decimal" min="0" step="any" value="2"></label>
+<label class="field"><span class="label">酵母 <span class="unit">%</span></span><input name="yeast" inputmode="decimal" min="0" step="any" value="0"><span class="hint">可选。不加酵母就填 0。</span></label>
+</div>
+</form>
+<section class="card result" aria-live="polite">
+<h2>配方</h2>
+<span id="form-error" class="error" role="alert" hidden>请只填数字，例如 3000，不要加单位</span>
+<dl><div><dt>面粉</dt><dd id="out-flour">500 克</dd></div><div><dt>水</dt><dd id="out-water">350 克</dd></div><div><dt>酸种</dt><dd id="out-starter">100 克</dd></div><div><dt>盐</dt><dd id="out-salt">10 克</dd></div><div><dt>酵母</dt><dd id="out-yeast">0 克</dd></div><div><dt>面团总重</dt><dd id="out-total">960 克</dd></div></dl>
+<p class="effective">有效水合 <strong id="out-effective">72.7%</strong></p>
+<p class="convention">百分比以你称出的面粉为基准，有效水合则把本身为 100% 水合的酸种里的面粉和水也算进去。</p>
+<div class="actions">
+<button type="button" id="copy">复制配方</button>
+<button type="button" id="print" class="secondary">打印</button>
+</div>
+<textarea id="recipe-text" hidden readonly></textarea>
+</section>
+<script type="application/json" id="labels">{"title":"酸种水合计算器","flour":"面粉","water":"水","starter":"酸种","salt":"盐","yeast":"酵母","total":"面团总重","grams":"克","effective":"有效水合","copied":"已复制","copyFail":"请选中配方文字再复制"}</script>
+<script type="module" src="/assets/calc.js"></script><section class="related"><ul class="link-list"><li><a href="/zh-cn/65-shuihe-suanzhong-jisuanqi/">65% 水合酸种计算器</a></li><li><a href="/zh-cn/70-shuihe-suanzhong-jisuanqi/">70% 水合酸种计算器</a></li><li><a href="/zh-cn/75-shuihe-suanzhong-jisuanqi/">75% 酸种水合计算器 — 可改比例、在线计算</a></li><li><a href="/zh-cn/80-shuihe-suanzhong-jisuanqi/">80% 水合酸种计算器</a></li></ul></section>
+<section class="faq"><h2>常见问题</h2><h3>什么是酸种水合？</h3><p>烘焙水合是你另外加入的水，除以你称出的面粉，写成百分比。它不会自动把酸种里已经有的面粉和水算进去。</p><h3>酸种里的水和面粉算进去了吗？</h3><p>水合那一栏是烘焙水合，也就是你另外加的水。有效水合那一行会把酸种里的面粉和水也算上，酸种按 100% 水合来计。默认是面粉 500 克、水 350 克、100% 水合的酸种 100 克，烘焙水合是 70%，有效水合是 72.7%。</p><h3>水合从多少开始比较合适？</h3><p>常见起点是 65–72%。75–85% 以上更湿，要多折叠。可以打开下面的 65%、70%、75% 或 80%，也可以直接在水合栏里填别的数字。</p></section>
 <section class="related"><h2>相关计算</h2><ul class="link-list"><li><a href="/zh-cn/suanzhong-weiyang-jisuanqi/">酸种喂养计算器</a></li></ul></section>
 </main>
 <footer>

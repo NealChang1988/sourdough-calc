@@ -53,13 +53,15 @@ function hubPages() {
     const h1 = {};
     const description = {};
     const intro = {};
+    const faq = {};
     for (const lang of LANGS) {
       const hub = ui[lang].hubs[category];
       slug[lang] = hub.slug;
       title[lang] = hub.title;
       h1[lang] = hub.h1;
       description[lang] = hub.description;
-      intro[lang] = [hub.intro];
+      intro[lang] = Array.isArray(hub.intro) ? hub.intro : [hub.intro];
+      if (hub.faq) faq[lang] = hub.faq;
     }
     return {
       id: `hub-${category}`,
@@ -70,12 +72,15 @@ function hubPages() {
       h1,
       description,
       intro,
+      faq: Object.keys(faq).length ? faq : null,
       preset:
         category === "starter"
           ? { mode: "flour", flour: 500, hydration: 75, starter: 20, salt: 2, yeast: 0, balls: 4, gramsPerBall: 250 }
           : category === "salt"
             ? { mode: "flour", flour: 500, hydration: 70, starter: 20, salt: 2, yeast: 0, balls: 4, gramsPerBall: 250 }
-            : null,
+            : category === "hydration"
+              ? { mode: "flour", flour: 500, hydration: 70, starter: 20, salt: 2, yeast: 0, balls: 4, gramsPerBall: 250 }
+              : null,
     };
   });
 }
@@ -98,11 +103,27 @@ export function nearestHydration(n) {
 function hydrationPages() {
   return KEPT_HYDRATION.map((n) => {
     const copy = hydrationCopy[n];
-    const title = {
+    const sharedTitle = {
       en: `${n}% Hydration Sourdough Calculator`,
       "zh-cn": `${n}% 水合酸种计算器`,
       "zh-tw": `${n}% 水合酸種計算`,
     };
+    const title =
+      n === 75
+        ? {
+            en: "75% Sourdough Hydration Calculator — Editable Ratio, Online",
+            "zh-cn": "75% 酸种水合计算器 — 可改比例、在线计算",
+            "zh-tw": "75% 酸種水合計算機 — 可改比例、線上計算",
+          }
+        : sharedTitle;
+    const h1 =
+      n === 75
+        ? {
+            en: "75% Sourdough Hydration Calculator",
+            "zh-cn": "75% 酸种水合计算器",
+            "zh-tw": "75% 酸種水合計算機",
+          }
+        : sharedTitle;
     return {
       id: `hydration-${n}`,
       kind: "tool",
@@ -113,7 +134,7 @@ function hydrationPages() {
         "zh-tw": hydrationSlug("zh-tw", n),
       },
       title,
-      h1: title,
+      h1,
       description: copy.description,
       intro: {
         en: [copy.intro.en],
@@ -131,6 +152,7 @@ function hydrationPages() {
         gramsPerBall: 250,
       },
       adjust: copy.adjust ?? null,
+      faq: copy.faq ?? null,
       neighbor: n,
     };
   });
@@ -156,6 +178,7 @@ function pizzaPages() {
     for (const lang of LANGS) {
       const gap = lang === "en" ? " " : "";
       intro[lang] = [`${style.method[lang]}${gap}${style.ballsNote[lang]}`];
+      if (style.ounceNote?.[lang]) intro[lang].push(style.ounceNote[lang]);
     }
     return {
       id: `pizza-${style.id}`,

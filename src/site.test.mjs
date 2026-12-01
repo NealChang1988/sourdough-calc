@@ -195,7 +195,8 @@ test("removed urls redirect to the nearest kept page", () => {
 test("the 75% page tells you how to mix the same dough at 73%", () => {
   const page = pages.find((item) => item.id === "hydration-75");
   assert.equal(page.preset.hydration, 75);
-  assert.equal(page.title.en, "75% Hydration Sourdough Calculator");
+  assert.equal(page.title.en, "75% Sourdough Hydration Calculator — Editable Ratio, Online");
+  assert.equal(page.h1.en, "75% Sourdough Hydration Calculator");
   const headings = {
     en: "How to adjust to 73%",
     "zh-cn": "怎么调成 73%",
@@ -219,6 +220,62 @@ test("the 75% page tells you how to mix the same dough at 73%", () => {
     assert.match(html, new RegExp(`rel="canonical" href="${SITE_URL}/${lang}/${page.slug[lang]}/"`));
   }
   assert.equal(renderPage(pages.find((item) => item.id === "hydration-70"), "en").includes("How to adjust to 73%"), false);
+  const seventyFive = renderPage(page, "en");
+  assert.match(seventyFive, /<h1>75% Sourdough Hydration Calculator<\/h1>/);
+  assert.match(seventyFive, /hydration field is not locked/);
+  assert.match(seventyFive, /What is a hydration ratio\?/);
+  assert.match(seventyFive, /href="\/en\/70-hydration-sourdough-calculator\/"/);
+  assert.match(seventyFive, /name="hydration"[^>]*value="75"/);
+});
+
+test("hydration hub embeds the 70% calculator and the 70% page explains 72.7%", () => {
+  const hub = pages.find((item) => item.id === "hub-hydration");
+  assert.equal(hub.title.en, "Sourdough Hydration Ratio Calculator (Online)");
+  assert.equal(hub.h1.en, "Sourdough Hydration Calculator");
+  assert.equal(hub.title["zh-cn"], "酸种水合比例计算器（在线）");
+  assert.equal(hub.h1["zh-cn"], "酸种水合计算器");
+  assert.equal(hub.title["zh-tw"], "酸種水合比例計算機（線上）");
+  assert.equal(hub.h1["zh-tw"], "酸種水合計算機");
+  assert.equal(pages.length, 86);
+  assert.equal(toolCount(), 72);
+  for (const lang of ["en", "zh-cn", "zh-tw"]) {
+    const html = renderPage(hub, lang);
+    assert.match(html, /72\.7%/);
+    assert.match(html, /65–72%/);
+    assert.match(html, /75–85%/);
+    assert.match(html, /<form id="calc"/);
+    assert.match(html, /name="flour"[^>]*value="500"/);
+    assert.match(html, /name="hydration"[^>]*value="70"/);
+    assert.match(html, /name="starter"[^>]*value="20"/);
+    assert.match(html, /name="salt"[^>]*value="2"/);
+    assert.match(html, /name="yeast"[^>]*value="0"/);
+    assert.match(html, /value="flour" checked/);
+    assert.match(html, /id="out-effective">72\.7%/);
+    assert.match(html, /src="\/assets\/calc\.js"/);
+    assert.match(html, /65-hydration|65-shuihe|65-shuihe/);
+    assert.ok(html.indexOf('id="calc"') < html.indexOf("link-list"), lang);
+  }
+  const en = renderPage(hub, "en");
+  assert.match(en, /<title>Sourdough Hydration Ratio Calculator \(Online\)<\/title>/);
+  assert.match(en, /<h1>Sourdough Hydration Calculator<\/h1>/);
+  assert.match(en, /What is sourdough hydration\?/);
+  assert.match(en, /Does this include the water and flour in the starter\?/);
+  assert.match(en, /What hydration should I start with\?/);
+  assert.match(en, /href="\/en\/65-hydration-sourdough-calculator\/"/);
+  assert.match(en, /href="\/en\/70-hydration-sourdough-calculator\/"/);
+  assert.match(en, /href="\/en\/75-hydration-sourdough-calculator\/"/);
+  assert.match(en, /href="\/en\/80-hydration-sourdough-calculator\/"/);
+  const seventy = pages.find((item) => item.id === "hydration-70");
+  assert.equal(seventy.title.en, "70% Hydration Sourdough Calculator");
+  assert.equal(seventy.h1.en, "70% Hydration Sourdough Calculator");
+  const seventyHtml = renderPage(seventy, "en");
+  assert.match(seventyHtml, /500 g flour, 350 g water, and 100 g of 100% starter/);
+  assert.match(seventyHtml, /72\.7%/);
+  assert.match(seventyHtml, /href="\/en\/sourdough-hydration\/"/);
+  const eighty = renderPage(pages.find((item) => item.id === "hydration-80"), "en");
+  assert.match(eighty, /<title>80% Hydration Sourdough Calculator<\/title>/);
+  assert.match(eighty, /<h1>80% Hydration Sourdough Calculator<\/h1>/);
+  assert.doesNotMatch(eighty, /Sourdough Hydration Ratio Calculator/);
 });
 
 test("merged bread pages keep their own title, description, and calculator", () => {
