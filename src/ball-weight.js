@@ -76,6 +76,7 @@ function initTool(form) {
       style: form.querySelector('input[name="bw-style"]:checked')?.value || "new-york",
       thickness: form.querySelector('input[name="bw-thickness"]:checked')?.value || "standard",
       unit: form.querySelector('input[name="bw-unit"]:checked')?.value || "in",
+      lead: document.documentElement.dataset.unit === "metric" ? "g" : "oz",
       customTf: form.querySelector("[data-custom-tf]")?.value ?? "",
       knownWeight: form.querySelector("[data-known]")?.value ?? "",
       knownUnit: form.querySelector('input[name="bw-weight-unit"]:checked')?.value || "g",
@@ -185,6 +186,17 @@ function initTool(form) {
   });
   form.addEventListener("input", render);
   form.addEventListener("change", (event) => {
+    if (event.target.name === "bw-unit") {
+      const next = event.target.value === "cm" ? "metric" : "us";
+      if ((localStorage.getItem("doughcalc.unit") || "us") !== next) {
+        localStorage.setItem("doughcalc.unit", next);
+        document.documentElement.dataset.unit = next;
+        for (const button of document.querySelectorAll("[data-set-unit]")) {
+          button.setAttribute("aria-pressed", button.dataset.setUnit === next ? "true" : "false");
+        }
+        document.dispatchEvent(new CustomEvent("doughcalc-unit", { detail: next }));
+      }
+    }
     if (event.target.matches('input[type="radio"]')) render();
   });
   form.addEventListener("submit", (event) => {

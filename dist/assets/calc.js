@@ -7,6 +7,7 @@ import {
   formatWeightInputFromGrams,
   ouncesToGrams,
   parseLocalizedNumber,
+  shouldShowFieldError,
 } from "./units.mjs";
 
 const UNIT_KEY = "doughcalc.unit";
@@ -174,6 +175,10 @@ function update() {
   const parsed = readForm();
   if (!parsed.ok) {
     clearRecipe();
+    if (!shouldShowFieldError(form.querySelector(`[name="${parsed.field}"]`)?.value)) {
+      error.hidden = true;
+      return parsed;
+    }
     showError(parsed.field);
     return parsed;
   }

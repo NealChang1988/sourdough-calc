@@ -112,7 +112,7 @@ const en = {
       title: "Pizza Dough Calculators — 12-Inch Weight in Grams and Ounces",
       h1: "Pizza Dough Calculators",
       description:
-        "How many ounces of dough for a 12-inch pizza? A common range is 9–11 oz for thin, 12–16 oz for medium, and 16–20+ oz for thick. This page's size calculator gives dough ball weight in grams and ounces. Style recipe calculators use grams (250 g is about 8.8 oz; 400 g is about 14.1 oz).",
+        "How many ounces of dough for a 12-inch pizza? A common range is 9–11 oz for thin, 12–16 oz for medium, and 16–20+ oz for thick. This page's size calculator gives dough ball weight in grams and ounces. Style recipe calculators follow the US or metric switch (250 g is about 8.8 oz; 400 g is about 14.1 oz).",
       intro:
         "Each style has its own hydration, salt, and yeast, and sourdough pizza uses starter instead of yeast. Ball weight starts at the size that style usually uses, from a small Neapolitan pie to a larger New York round or a pan portion. Change the ball count and the grams per ball on the page. The calculator solves the flour from that total.",
     },

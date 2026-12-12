@@ -10,6 +10,7 @@ import {
   convertWeightText,
   fahrenheitToCelsius,
   formatMetric,
+  formatTemp,
   formatUs,
   formatWeightFromGrams,
   formatWeightInputFromGrams,
@@ -17,6 +18,7 @@ import {
   inchesToCm,
   ouncesToGrams,
   parseLocalizedNumber,
+  shouldShowFieldError,
 } from "./units.mjs";
 
 test("grams and ounces use the avoirdupois ounce", () => {
@@ -40,6 +42,15 @@ test("grams and ounces use the avoirdupois ounce", () => {
   assert.equal(parseLocalizedNumber(formatWeightFromGrams(1000, "metric"), "metric"), 1000);
   assert.equal(parseLocalizedNumber(formatWeightFromGrams(1234.5, "metric"), "metric"), 1234.5);
   assert.equal(parseLocalizedNumber("1.000 g", "metric"), 1000);
+  assert.equal(parseLocalizedNumber("1,250", "metric"), 1250);
+  assert.equal(parseLocalizedNumber("12,500", "metric"), 12500);
+  assert.equal(parseLocalizedNumber("1,25", "metric"), 1.25);
+  const celsius = fahrenheitToCelsius(350);
+  assert.equal(formatTemp(celsius), "176.7");
+  assert.equal(formatTemp(celsiusToFahrenheit(celsius)), "350");
+  assert.equal(shouldShowFieldError(""), false);
+  assert.equal(shouldShowFieldError("   "), false);
+  assert.equal(shouldShowFieldError("12"), true);
 });
 
 test("temperature and length conversions", () => {

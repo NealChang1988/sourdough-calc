@@ -643,7 +643,7 @@ function formatSize(size, lang) {
   return `${formatMeasure(size.a)} ${label}`;
 }
 
-function rowLine(lang, styleName, sizeLabel, thickName, row) {
+function rowLine(lang, styleName, sizeLabel, thickName, row, lead = "g") {
   const grams = formatGrams(row.grams);
   const ounces = row.ounces.toFixed(1);
   const sub = formatGrams(row.subtotalGrams);
@@ -653,6 +653,9 @@ function rowLine(lang, styleName, sizeLabel, thickName, row) {
   }
   if (lang === "zh-tw") {
     return `${styleName} · ${sizeLabel} · ${thickName}：每顆 ${grams} 克（${ounces} 盎司）× ${row.count} = ${sub} 克（${subOz} 盎司）`;
+  }
+  if (lead === "oz") {
+    return `${styleName} · ${sizeLabel} · ${thickName}: ${ounces} oz (${grams} g) per ball × ${row.count} = ${subOz} oz (${sub} g)`;
   }
   return `${styleName} · ${sizeLabel} · ${thickName}: ${grams} g (${ounces} oz) per ball × ${row.count} = ${sub} g (${subOz} oz)`;
 }
@@ -684,9 +687,10 @@ export function fieldLabel(lang, kind, unit) {
   return `${copy[kind]}（${name}）`;
 }
 
-function weightPair(lang, grams, ounces) {
+function weightPair(lang, grams, ounces, lead = "g") {
   const shownGrams = formatGrams(grams);
   const shownOz = Number(ounces).toFixed(1);
+  if (lang === "en" && lead === "oz") return `${shownOz} oz (${shownGrams} g)`;
   if (lang === "en") return `${shownGrams} g (${shownOz} oz)`;
   return `${shownGrams} 克（${shownOz} 盎司）`;
 }
@@ -721,7 +725,7 @@ function failed(lang, error, previews) {
   };
 }
 
-function finishPlan(lang, style, kind, tf, rowsIn, unit, previews) {
+function finishPlan(lang, style, kind, tf, rowsIn, unit, previews, lead = "g") {
   const copy = TEXT[lang];
   const parsed = [];
   for (const row of rowsIn || []) {
@@ -754,14 +758,14 @@ function finishPlan(lang, style, kind, tf, rowsIn, unit, previews) {
   const styleName = copy.styleName[style];
   const rows = parsed.map((row) => {
     const sizeLabel = formatSize(row.size, lang);
-    return { ...row, sizeLabel, line: rowLine(lang, styleName, sizeLabel, thickName, row) };
+    return { ...row, sizeLabel, line: rowLine(lang, styleName, sizeLabel, thickName, row, lead) };
   });
   const mixed = new Set(rows.map((row) => `${row.grams}|${row.ounces.toFixed(1)}`)).size > 1;
   const queryG = formatQueryG(totalGrams, totalBalls);
   const handoff = HANDOFF[style];
   const href = `/${lang}/${SLUGS[handoff][lang]}/?balls=${totalBalls}&g=${queryG}`;
   const tfText = kind === "custom" || kind === "own" ? tf.toFixed(4) : formatStyleFactor(tf);
-  const perBallText = mixed ? copy.seeRows : weightPair(lang, rows[0].grams, rows[0].ounces);
+  const perBallText = mixed ? copy.seeRows : weightPair(lang, rows[0].grams, rows[0].ounces, lead);
   const hint = parsed.some((row) => row.size.hint) ? copy.errors["looks-cm"] : "";
   const copyText = [...rows.map((row) => row.line), `Total: ${totalOz.toFixed(1)} oz`].join("\n");
   return {
@@ -776,6 +780,7 @@ function finishPlan(lang, style, kind, tf, rowsIn, unit, previews) {
     totalOz,
     mixed,
     perBallText,
+    lead,
     tf,
     tfText,
     metricText: formatFactorMetric(tf),
@@ -804,6 +809,7 @@ export function ownFactor(weightText, weightUnit, referenceText, unitToggle = "i
 
 export function computePlan(input) {
   const lang = TEXT[input.lang] ? input.lang : "en";
+  const lead = input.lead === "g" || input.lead === "oz" ? input.lead : lang === "en" ? "oz" : "g";
   const style = input.style || "new-york";
   const thickness = input.thickness || "standard";
   const unit = input.unit === "cm" ? "cm" : "in";
@@ -812,13 +818,13 @@ export function computePlan(input) {
   if (style === "own") {
     const factor = ownFactor(input.knownWeight, input.knownUnit || "g", input.referenceSize, unit);
     if (!factor.ok) return failed(lang, factor.error, null);
-    return finishPlan(lang, style, "own", factor.tf, rows, unit, null);
+    return finishPlan(lang, style, "own", factor.tf, rows, unit, null, lead);
   }
   const custom = parseTf(input.customTf);
   if (!custom.ok) return failed(lang, "tf", previews);
   const kind = custom.empty ? thickness : "custom";
   const tf = custom.empty ? FACTORS[style][thickness] : custom.value;
-  return finishPlan(lang, style, kind, tf, rows, unit, previews);
+  return finishPlan(lang, style, kind, tf, rows, unit, previews, lead);
 }
 
 function factorPair(lang, tfText, metricText) {
@@ -835,7 +841,7 @@ export function resultInner(plan) {
   const rows = plan.rows.map((row) => `<p class="row-line">${escapeHtml(row.line)}</p>`).join("");
   const mixed = plan.mixed ? `<p>${escapeHtml(copy.mixedNote)}</p>` : "";
   const factorLabel = plan.tfKind === "custom" ? copy.custom : copy.factorUsed;
-  const total = weightPair(plan.lang, plan.totalGrams, plan.totalOz);
+  const total = weightPair(plan.lang, plan.totalGrams, plan.totalOz, plan.lead);
   const hint = plan.hint ? `<p class="hint">${escapeHtml(plan.hint)}</p>` : "";
   return `${hint}${rows}
 <dl>

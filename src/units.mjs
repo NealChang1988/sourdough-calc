@@ -96,8 +96,8 @@ export function parseLocalizedNumber(value, unit) {
   if (!text) return Number.NaN;
   text = text.replace(/[\s\u00a0\u202f]/g, "");
   if (unit === "metric") {
-    if (text.includes(",") && text.includes(".")) text = text.replaceAll(".", "").replace(",", ".");
-    else if (/^-?\d{1,3}(?:\.\d{3})+$/.test(text)) text = text.replaceAll(".", "");
+    if (/^-?\d{1,3}(?:,\d{3})+(?:\.\d+)?$/.test(text)) text = text.replaceAll(",", "");
+    else if (/^-?\d{1,3}(?:\.\d{3})+(?:,\d+)?$/.test(text)) text = text.replaceAll(".", "").replace(",", ".");
     else if (text.includes(",") && !text.includes(".")) text = text.replace(",", ".");
     else text = text.replaceAll(",", "");
   } else {
@@ -112,6 +112,10 @@ export function convertWeightText(text, fromUnit, toUnit) {
   if (!Number.isFinite(n)) return text;
   const grams = fromUnit === "us" ? ouncesToGrams(n) : n;
   return formatWeightInputFromGrams(grams, toUnit);
+}
+
+export function shouldShowFieldError(raw) {
+  return String(raw ?? "").trim() !== "";
 }
 
 export function appendPageUrl(text, pageUrl) {

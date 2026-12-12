@@ -47,7 +47,8 @@ function show(view) {
 }
 
 function update() {
-  const out = convertOven(amount.value, fallback());
+  const source = form.dataset.exactTemp || amount.value;
+  const out = convertOven(source, fallback());
   if (!out.ok) {
     showError(copy.errors[out.reason] || copy.errors.format);
     return;
@@ -59,7 +60,10 @@ function update() {
   show(presentOven(out, lang));
 }
 
-amount.addEventListener("input", () => update());
+amount.addEventListener("input", () => {
+  delete form.dataset.exactTemp;
+  update();
+});
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   update();
@@ -67,6 +71,8 @@ form.addEventListener("submit", (event) => {
 
 for (const button of document.querySelectorAll("[data-unit]")) {
   button.addEventListener("click", () => {
+    if (form.dataset.keepExact) delete form.dataset.keepExact;
+    else delete form.dataset.exactTemp;
     form.dataset.unit = button.dataset.unit;
     press("[data-unit]", button.dataset.unit, "data-unit");
     update();

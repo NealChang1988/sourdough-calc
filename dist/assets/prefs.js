@@ -24,6 +24,7 @@ function storageKey() {
 
 function markUnit(unit) {
   document.documentElement.dataset.unit = unit;
+  if (document.body) document.body.dataset.unit = unit;
   for (const button of document.querySelectorAll("[data-set-unit]")) {
     button.setAttribute("aria-pressed", button.dataset.setUnit === unit ? "true" : "false");
   }
@@ -35,9 +36,13 @@ function syncOven(unit) {
   const want = unit === "us" ? "f" : "c";
   if (form.dataset.unit === want) return;
   const amount = form.querySelector("[name=amount]");
-  const n = parseLocalizedNumber(amount?.value, "us");
-  if (amount && Number.isFinite(n) && amount.value.trim()) {
-    const converted = form.dataset.unit === "f" ? fahrenheitToCelsius(n) : celsiusToFahrenheit(n);
+  const from = form.dataset.unit === "c" ? "c" : "f";
+  let exact = Number(form.dataset.exactTemp);
+  if (!Number.isFinite(exact)) exact = parseLocalizedNumber(amount?.value, "us");
+  if (amount && Number.isFinite(exact) && amount.value.trim()) {
+    const converted = from === "f" ? fahrenheitToCelsius(exact) : celsiusToFahrenheit(exact);
+    form.dataset.exactTemp = String(converted);
+    form.dataset.keepExact = "1";
     amount.value = formatTemp(converted);
   }
   form.querySelector(`[data-unit="${want}"]`)?.click();
@@ -96,7 +101,11 @@ function bindSearch() {
   if (!input || !list || !data) return;
   const index = JSON.parse(data.textContent);
   const form = input.closest("form");
-  form?.addEventListener("submit", (event) => event.preventDefault());
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const first = list.querySelector("a");
+    if (first) location.assign(first.href);
+  });
   input.addEventListener("input", () => {
     const query = input.value.trim().toLowerCase();
     if (!query) {
@@ -112,6 +121,12 @@ function bindSearch() {
   });
 }
 
+function closeNavGroups(except) {
+  for (const group of document.querySelectorAll(".nav-group[open]")) {
+    if (group !== except) group.removeAttribute("open");
+  }
+}
+
 function bindMenu() {
   const toggle = document.querySelector(".menu-toggle");
   const drawer = document.querySelector("#site-drawer");
@@ -119,13 +134,17 @@ function bindMenu() {
     const open = drawer.classList.toggle("is-open");
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
   });
-  for (const button of document.querySelectorAll(".nav-label")) {
-    button.addEventListener("click", () => {
-      const group = button.parentElement;
-      const open = group.classList.toggle("is-open");
-      button.setAttribute("aria-expanded", open ? "true" : "false");
-    });
-  }
+  document.addEventListener("click", (event) => {
+    const summary = event.target.closest("summary.nav-label");
+    if (summary) {
+      closeNavGroups(summary.parentElement);
+      return;
+    }
+    if (!event.target.closest(".nav-group")) closeNavGroups();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeNavGroups();
+  });
 }
 
 function bindShare() {
@@ -232,8 +251,11 @@ function bindPlainTools() {
     for (const el of document.querySelectorAll("main input[type='text'], main input[type='search'], main input:not([type]), main textarea")) {
       if (el.id === "tool-search") continue;
       el.value = "";
-      el.dispatchEvent(new Event("input", { bubbles: true }));
     }
+    for (const form of document.querySelectorAll("main form")) delete form.dataset.exactTemp;
+    const error = document.querySelector("#form-error");
+    if (error) error.hidden = true;
+    for (const out of document.querySelectorAll("[id^='out-']")) out.textContent = "—";
     save();
   });
   document.querySelector("#reset-defaults")?.addEventListener("click", () => {

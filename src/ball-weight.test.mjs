@@ -459,7 +459,7 @@ test("pizza hub title changes while the H1 and the static chart stay", () => {
   assert.equal(hub.title["zh-cn"], "披萨面团计算 — 12 英寸重量（克与盎司）");
   assert.equal(hub.title["zh-tw"], "披薩麵團計算 — 12 吋重量（克與盎司）");
   assert.match(hub.description.en, /9–11 oz for thin, 12–16 oz for medium, and 16–20\+ oz for thick/);
-  assert.match(hub.description.en, /Style recipe calculators use grams/);
+  assert.match(hub.description.en, /Style recipe calculators follow the US or metric switch/);
   const html = renderPage(hub, "en");
   assert.match(html, /<title>Pizza Dough Calculators — 12-Inch Weight in Grams and Ounces<\/title>/);
   assert.match(html, /id="twelve-inch-ounces"/);
@@ -470,14 +470,14 @@ test("pizza hub title changes while the H1 and the static chart stay", () => {
   assert.match(html, /≈ 340–455 g/);
   assert.match(html, /≈ 455–570\+ g/);
   assert.match(html, /Does this calculator use ounces or grams\?/);
-  assert.match(html, /250 g is about 8\.8 oz; 400 g is about 14\.1 oz/);
+  assert.match(html, /8\.8 oz is about 250 g; 14\.1 oz is about 400 g/);
   assert.match(html, /<h1>Pizza Dough Calculators<\/h1>/);
   assert.match(html, /<h2>Dough ball weight by pizza size<\/h2>/);
   assert.match(html, /id="dough-ball-weight"/);
   assert.match(html, /A 12-inch pizza needs about 250 g \(8\.8 oz\) of dough for Neapolitan style, about 289 g \(10\.2 oz\) for New York style, and about 208 g \(7\.4 oz\) for a thin, crispy crust\. Thicker pan styles use more\./);
-  assert.match(html, /111 g \/ 3\.9 oz/);
-  assert.match(html, /289 g \/ 10\.2 oz/);
-  assert.match(html, /649 g \/ 22\.9 oz/);
+  assert.match(html, /3\.9 oz \/ 111 g/);
+  assert.match(html, /10\.2 oz \/ 289 g/);
+  assert.match(html, /22\.9 oz \/ 649 g/);
   assert.match(html, /Pizza diameter \(in\)/);
   assert.match(html, /id="bw-result-body"/);
   assert.match(html, /id="bw-handoff" class="go"/);
@@ -616,7 +616,7 @@ test("full-width sizes, decimal commas, and the centimetre hint", () => {
   assert.equal(wide.wrote, true);
   assert.match(wide.hint, /Looks like cm/);
   const card = resultInner(gramsOf({}));
-  assert.match(card, /289 g \(10\.2 oz\)/);
+  assert.match(card, /10\.2 oz \(289 g\)/);
   assert.doesNotMatch(card, /g（/);
   assert.doesNotMatch(card, /id="bw-handoff"/);
 });

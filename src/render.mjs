@@ -104,7 +104,7 @@ function footer(lang) {
   const homeHref = pagePath(lang, "");
   const cups = pages.find((page) => page.id === "cups");
   const anchors = [
-    `<a href="${homeHref}">${escapeHtml(ui[lang].siteName)}</a>`,
+    `<a href="${homeHref}">${lang === "en" ? "DoughCalc" : escapeHtml(ui[lang].siteName)}</a>`,
     ...["hydration", "pizza", "bread", "starter", "salt"].map((category) => {
       const hub = pages.find((page) => page.id === `hub-${category}`);
       return `<a href="${pagePath(lang, hub.slug[lang])}">${escapeHtml(ui[lang].categories[category])}</a>`;
@@ -612,7 +612,7 @@ export function renderPage(page, lang) {
     canonical,
     alts,
   })}
-<body>
+<body${lang === "en" ? ' data-unit="us"' : ""}>
 ${article(page, lang, inner, introHtml)}
 </body>
 </html>
@@ -665,7 +665,7 @@ export function renderLegal(kind) {
     { hreflang: "x-default", href: canonical },
   ];
   return `${head({ lang: "en", title: page.title, description: page.description, canonical, alts })}
-<body>
+<body data-unit="us">
 ${header("en", page.path)}
 <main id="main">
 ${page.body}

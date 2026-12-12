@@ -10,8 +10,12 @@ function escapeHtml(value) {
 
 export function renderHeader(lang, currentPath) {
   const nav = navModel(lang);
+  let lastMenu = -1;
+  nav.items.forEach((item, index) => {
+    if (item.type === "menu") lastMenu = index;
+  });
   const items = nav.items
-    .map((item) => {
+    .map((item, index) => {
       if (item.type === "link") {
         const current = item.href === currentPath ? ` aria-current="page"` : "";
         return `<a class="nav-direct" href="${escapeHtml(item.href)}"${current}>${escapeHtml(item.label)}</a>`;
@@ -35,7 +39,8 @@ export function renderHeader(lang, currentPath) {
           return `${heading}${links}`;
         })
         .join("");
-      return `<div class="nav-group"><button type="button" class="nav-label">${escapeHtml(item.label)}</button><div class="nav-panel">${blocks}</div></div>`;
+      const align = index === lastMenu ? " align-end" : "";
+      return `<details class="nav-group${align}"><summary class="nav-label">${escapeHtml(item.label)}</summary><div class="nav-panel">${blocks}</div></details>`;
     })
     .join("");
   return `<header class="site-header">
@@ -44,7 +49,7 @@ export function renderHeader(lang, currentPath) {
 <div id="site-drawer" class="drawer">
 <form class="tool-search" role="search">
 <label for="tool-search">Search tools</label>
-<input id="tool-search" name="q" type="search" autocomplete="off" enterkeyhint="search">
+<input id="tool-search" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Search tools…">
 <ul id="tool-search-results" class="tool-search-results" role="listbox" hidden></ul>
 </form>
 <nav class="site-nav" aria-label="Tools">${items}</nav>
