@@ -53,7 +53,7 @@ export function formatUs(n, digits) {
 export function formatMetric(n, digits) {
   const sign = n < 0 ? "-" : "";
   const [whole, frac = ""] = Math.abs(roundTo(n, digits)).toFixed(digits).split(".");
-  const grouped = groupInteger(whole, ".");
+  const grouped = groupInteger(whole, " ");
   return digits > 0 ? `${sign}${grouped},${frac}` : `${sign}${grouped}`;
 }
 
@@ -94,8 +94,10 @@ export function parseLocalizedNumber(value, unit) {
     .replace(/\s*(?:oz|lb|g|°f|°c|℉|℃|in|cm)\s*$/iu, "")
     .trim();
   if (!text) return Number.NaN;
+  text = text.replace(/[\s\u00a0\u202f]/g, "");
   if (unit === "metric") {
     if (text.includes(",") && text.includes(".")) text = text.replaceAll(".", "").replace(",", ".");
+    else if (/^-?\d{1,3}(?:\.\d{3})+$/.test(text)) text = text.replaceAll(".", "");
     else if (text.includes(",") && !text.includes(".")) text = text.replace(",", ".");
     else text = text.replaceAll(",", "");
   } else {

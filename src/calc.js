@@ -29,9 +29,14 @@ const copyLabel = copyButton.textContent;
 const pageUrl = `${location.origin}${location.pathname}`;
 const exactGrams = { flour: null, per: null };
 
+function forgetExactGrams() {
+  exactGrams.flour = null;
+  exactGrams.per = null;
+}
+
 function rememberExact(parsed) {
   if (!parsed?.ok) return;
-  if (parsed.preset.mode === "balls" || !Number.isFinite(exactGrams.flour)) exactGrams.flour = parsed.preset.flour;
+  if (!Number.isFinite(exactGrams.flour)) exactGrams.flour = parsed.preset.flour;
   if (!Number.isFinite(exactGrams.per)) exactGrams.per = parsed.preset.gramsPerBall;
 }
 
@@ -236,6 +241,8 @@ function writePreset(unit) {
   for (const name of ["hydration", "starter", "salt", "yeast", "balls"]) {
     form.querySelector(`[name="${name}"]`).value = String(preset[name]);
   }
+  forgetExactGrams();
+  seedPresetGrams();
 }
 
 function boot() {
@@ -291,6 +298,7 @@ for (const button of document.querySelectorAll("[data-set-unit]")) {
 }
 
 document.querySelector("#clear-inputs")?.addEventListener("click", () => {
+  forgetExactGrams();
   for (const name of ["flour", "gramsPerBall", "hydration", "starter", "salt", "yeast", "balls"]) {
     form.querySelector(`[name="${name}"]`).value = "";
   }

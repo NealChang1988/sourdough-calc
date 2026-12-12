@@ -34,7 +34,12 @@ test("grams and ounces use the avoirdupois ounce", () => {
   assert.equal(parseLocalizedNumber("1,234.50", "us"), 1234.5);
   assert.equal(parseLocalizedNumber("1.234,5", "metric"), 1234.5);
   assert.equal(formatUs(1234.5, 1), "1,234.5");
-  assert.equal(formatMetric(1234.5, 1), "1.234,5");
+  assert.equal(formatMetric(1234.5, 1), "1 234,5");
+  assert.equal(formatMetric(1000, 0), "1 000");
+  assert.equal(formatWeightFromGrams(1000, "metric"), "1 000 g");
+  assert.equal(parseLocalizedNumber(formatWeightFromGrams(1000, "metric"), "metric"), 1000);
+  assert.equal(parseLocalizedNumber(formatWeightFromGrams(1234.5, "metric"), "metric"), 1234.5);
+  assert.equal(parseLocalizedNumber("1.000 g", "metric"), 1000);
 });
 
 test("temperature and length conversions", () => {
