@@ -1,6 +1,6 @@
 import { SITE_URL } from "../site.config.mjs";
 import { pages, hubGroups } from "./catalog.mjs";
-import { liftShare, relatedItems, renderHeader, renderHomeDirectory, renderHomeFeatured, renderSearchIndex, renderToolCorner } from "./chrome.mjs";
+import { liftShare, relatedItems, renderHeader, renderHomeDirectory, renderHomeFeatured, renderSearchIndex, renderToolCorner, shareToolSection } from "./chrome.mjs";
 import { formatWeightFromGrams, formatWeightInputFromGrams } from "./units.mjs";
 import { renderButterInner } from "./butter-page.mjs";
 import { renderSpoonsInner } from "./spoons-page.mjs";
@@ -547,16 +547,30 @@ function article(page, lang, inner, introHtml) {
           ? ' class="convert"'
           : "";
   const path = pagePath(lang, page.slug[lang]);
-  const featured = page.kind === "home" && lang === "en" ? renderHomeFeatured(lang) : "";
-  const corner = lang === "en" ? renderToolCorner() : "";
+  const fold = page.id === "home" || page.id === "hub-hydration";
+  const unitless = page.id === "feed" || page.id === "scale";
+  let featured = page.kind === "home" && lang === "en" ? renderHomeFeatured(lang) : "";
+  let intro = introHtml;
+  let body = inner;
+  if (fold) {
+    const marker = "<!--fold-->";
+    const at = body.indexOf(marker);
+    if (at >= 0) {
+      body = `${body.slice(0, at)}${featured}${intro}${body.slice(at + marker.length)}`;
+      featured = "";
+      intro = "";
+    }
+  }
+  const foldedClass = fold ? (mainClass ? mainClass.replace('class="', 'class="fold-calc ') : ' class="fold-calc"') : mainClass;
+  const corner = lang === "en" && page.id !== "hub-bread" ? renderToolCorner({ units: !unitless }) : "";
   return `${header(lang, path)}
-<main id="main"${mainClass}>
+<main id="main"${foldedClass}>
 ${crumb(page, lang)}
 <h1>${escapeHtml(page.h1[lang])}</h1>
-${introHtml}
+${intro}
 ${featured}
 ${corner}
-${inner}
+${body}
 ${relatedBlock(page, lang)}
 </main>
 ${footer(lang)}
@@ -604,7 +618,13 @@ export function renderPage(page, lang) {
     const directory = page.kind === "home" ? renderHomeDirectory(lang) : "";
     inner = `${calculator(page, lang)}${directory}${adjustSection(page, lang, weigh)}${methodSection(page, lang, weigh)}${faqSection(page, lang)}`;
   }
-  if (lang === "en") inner = liftShare(inner);
+  if (page.id === "home" || page.id === "hub-hydration") {
+    inner = inner.replace(
+      '<script type="module" src="/assets/calc.js"></script>',
+      '<script type="module" src="/assets/calc.js"></script><!--fold-->',
+    );
+  }
+  if (lang === "en") inner = page.id === "hub-bread" ? `${inner}${shareToolSection()}` : liftShare(inner);
   const html = `${head({
     lang,
     title: page.title[lang],

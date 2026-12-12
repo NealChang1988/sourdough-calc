@@ -125,6 +125,11 @@ export function renderScaleInner(lang) {
 <label class="field"><span class="label">${escapeHtml(copy.newPan)}</span><input name="to-a" inputmode="decimal" value="${escapeHtml(to.a)}"></label>
 <label class="field" data-rect="to"><span class="label">×</span><input name="to-b" inputmode="decimal" value="${escapeHtml(to.b)}"></label>
 </div>
+<input type="hidden" name="fromShape" value="${escapeHtml(from.shape)}">
+<input type="hidden" name="fromUnit" value="${escapeHtml(from.unit)}">
+<input type="hidden" name="toShape" value="${escapeHtml(to.shape)}">
+<input type="hidden" name="toUnit" value="${escapeHtml(to.unit)}">
+<input type="hidden" name="scaleMode" value="multiplier">
 </form>
 <section class="card result" aria-live="polite">
 <h2>${escapeHtml(copy.result)}</h2>

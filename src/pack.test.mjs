@@ -48,18 +48,36 @@ test("every English page has the two share groups, search, and three to five rel
   assert.equal(index.length, pages.length + 2);
   for (const page of pages) {
     const html = renderPage(page, "en");
-    assert.match(html, /<h2>Take this recipe<\/h2>/, page.id);
+    const directory = page.id === "hub-bread";
+    const unitless = directory || page.id === "feed" || page.id === "scale";
+    if (directory) {
+      assert.doesNotMatch(html, /<h2>Take this recipe<\/h2>/, page.id);
+      assert.doesNotMatch(html, /Copy link with these numbers/, page.id);
+      assert.doesNotMatch(html, /Settings are saved automatically on this device\./, page.id);
+      assert.doesNotMatch(html, /Reset defaults/, page.id);
+      assert.doesNotMatch(html, /id="clear-inputs"/, page.id);
+      assert.match(html, /class="link-list"/, page.id);
+    } else {
+      assert.match(html, /<h2>Take this recipe<\/h2>/, page.id);
+      assert.match(html, /Copy link with these numbers/, page.id);
+      assert.match(html, /Settings are saved automatically on this device\./, page.id);
+      assert.match(html, /Reset defaults/, page.id);
+      assert.match(html, />Clear</, page.id);
+    }
     assert.match(html, /<h2>Share this tool<\/h2>/, page.id);
-    assert.match(html, /Copy link with these numbers/, page.id);
     assert.match(html, /data-network="pinterest"/, page.id);
     assert.match(html, /data-network="facebook"/, page.id);
     assert.match(html, /data-network="reddit"/, page.id);
     assert.match(html, /id="native-share"/, page.id);
-    assert.match(html, /Settings are saved automatically on this device\./, page.id);
-    assert.match(html, /Reset defaults/, page.id);
-    assert.match(html, />Clear</, page.id);
-    assert.match(html, /US \(oz, °F\)/, page.id);
-    assert.match(html, /Metric \(g, °C\)/, page.id);
+    if (unitless) {
+      assert.doesNotMatch(html, /data-set-unit="us"/, page.id);
+      assert.doesNotMatch(html, /data-set-unit="metric"/, page.id);
+    } else {
+      assert.match(html, /US \(oz, °F\)/, page.id);
+      assert.match(html, /Metric \(g, °C\)/, page.id);
+      assert.match(html, /data-set-unit="us" aria-pressed="true"/, page.id);
+      assert.match(html, /data-set-unit="metric" aria-pressed="false"/, page.id);
+    }
     assert.match(html, /Search tools/, page.id);
     assert.match(html, /☰ Menu/, page.id);
     assert.doesNotMatch(html, /class="langs"/, page.id);

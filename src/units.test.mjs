@@ -18,6 +18,8 @@ import {
   inchesToCm,
   ouncesToGrams,
   parseLocalizedNumber,
+  parseWeightInput,
+  poundsToGrams,
   shouldShowFieldError,
 } from "./units.mjs";
 
@@ -60,6 +62,41 @@ test("temperature and length conversions", () => {
   assert.equal(CM_PER_INCH, 2.54);
   assert.equal(inchesToCm(12), 30.48);
   assert.equal(cmToInches(2.54), 1);
+});
+
+test("weight fields normalize fullwidth digits and refuse a mismatched unit", () => {
+  const wide = parseWeightInput("５００", "us");
+  assert.equal(wide.ok, true);
+  assert.equal(wide.grams, ouncesToGrams(500));
+  assert.equal(wide.display, "500");
+  const metricWide = parseWeightInput("１，５００", "metric");
+  assert.equal(metricWide.ok, true);
+  assert.equal(metricWide.grams, 1500);
+  const pounds = parseWeightInput("2 lb", "us");
+  assert.equal(pounds.ok, true);
+  assert.equal(pounds.display, "32");
+  assert.equal(pounds.grams, poundsToGrams(2));
+  assert.equal(pounds.grams, ouncesToGrams(32));
+  assert.equal(parseWeightInput("2 lbs", "us").display, "32");
+  assert.equal(parseWeightInput("2 pounds", "us").display, "32");
+  assert.equal(parseWeightInput("２ lb", "us").display, "32");
+  const gramsInUs = parseWeightInput("500 g", "us");
+  assert.equal(gramsInUs.mismatch, true);
+  assert.equal(gramsInUs.grams, undefined);
+  assert.match(gramsInUs.message, /metric/i);
+  const kilosInUs = parseWeightInput("1 kg", "us");
+  assert.equal(kilosInUs.mismatch, true);
+  const ouncesInMetric = parseWeightInput("10 oz", "metric");
+  assert.equal(ouncesInMetric.mismatch, true);
+  assert.match(ouncesInMetric.message, /grams/i);
+  const poundsInMetric = parseWeightInput("2 lb", "metric");
+  assert.equal(poundsInMetric.mismatch, true);
+  const kilos = parseWeightInput("1 kg", "metric");
+  assert.equal(kilos.ok, true);
+  assert.equal(kilos.grams, 1000);
+  assert.equal(kilos.display, "1000");
+  assert.equal(parseWeightInput("17.64 oz", "us").grams, ouncesToGrams(17.64));
+  assert.equal(parseLocalizedNumber("５００", "us"), 500);
 });
 
 test("recipe text keeps a single page url", () => {

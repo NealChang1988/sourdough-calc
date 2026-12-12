@@ -3,6 +3,9 @@ import { readFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import {
+  ballQuery,
+  ballStateFromQuery,
+  ballSummary,
   compactApply,
   computePlan,
   convertLengthText,
@@ -653,4 +656,73 @@ test("full-width sizes, decimal commas, and the centimetre hint", () => {
   assert.match(card, /10\.2 oz \(289 g\)/);
   assert.doesNotMatch(card, /g（/);
   assert.doesNotMatch(card, /id="bw-handoff"/);
+});
+
+test("pizza copy text and share links keep every input and the result", () => {
+  const input = {
+    lang: "en",
+    style: "new-york",
+    thickness: "standard",
+    unit: "in",
+    customTf: "",
+    knownWeight: "",
+    knownUnit: "g",
+    referenceSize: "",
+    lead: "oz",
+    rows: [
+      { size: "12", width: "", count: "4" },
+      { size: "14", width: "10", count: "2" },
+    ],
+  };
+  const summary = ballSummary(input);
+  assert.match(summary, /New York/);
+  assert.match(summary, /Standard/);
+  assert.match(summary, /12 in/);
+  assert.match(summary, /14 × 10 in/);
+  assert.match(summary, /Number of pizzas: 4/);
+  assert.match(summary, /Number of pizzas: 2/);
+  assert.match(summary, /289 g/);
+  assert.match(summary, /Total dough/);
+  const params = ballQuery(input, "us");
+  assert.equal(params.get("bw"), "1");
+  assert.equal(params.get("unit"), "us");
+  assert.equal(params.get("len"), "in");
+  assert.equal(params.get("style"), "new-york");
+  assert.equal(params.get("thick"), "standard");
+  assert.equal(params.get("s0"), "12");
+  assert.equal(params.get("c0"), "4");
+  assert.equal(params.get("s1"), "14");
+  assert.equal(params.get("w1"), "10");
+  assert.equal(params.get("c1"), "2");
+  assert.equal(params.get("rows"), "2");
+  const restored = ballStateFromQuery(`?${params.toString()}`);
+  assert.equal(restored.style, "new-york");
+  assert.equal(restored.len, "in");
+  assert.equal(restored.rows[1].width, "10");
+  assert.equal(computePlan({ ...input, unit: restored.len, rows: restored.rows }).totalGrams, computePlan(input).totalGrams);
+  const own = {
+    lang: "en",
+    style: "own",
+    thickness: "standard",
+    unit: "in",
+    knownWeight: "280",
+    knownUnit: "g",
+    referenceSize: "12",
+    lead: "oz",
+    rows: [{ size: "12", width: "", count: "1" }],
+  };
+  const ownText = ballSummary(own);
+  assert.match(ownText, /Known ball weight: 280 g/);
+  assert.match(ownText, /Size that weight was for: 12 in/);
+  assert.match(ownText, /Dough ball weight/);
+  const ownParams = ballQuery(own, "metric");
+  assert.equal(ownParams.get("known"), "280");
+  assert.equal(ownParams.get("wunit"), "g");
+  assert.equal(ownParams.get("ref"), "12");
+  assert.equal(ownParams.get("unit"), "metric");
+  assert.equal(ownParams.get("style"), "own");
+  const ownBack = ballStateFromQuery(ownParams.toString());
+  assert.equal(ownBack.knownWeight, "280");
+  assert.equal(ownBack.unit, "metric");
+  assert.equal(ballStateFromQuery("?unit=metric"), null);
 });

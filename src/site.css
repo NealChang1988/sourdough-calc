@@ -244,6 +244,18 @@ footer nav { display: flex; flex-wrap: wrap; gap: 0.7rem 1rem; margin-bottom: 0.
 .butter .units button, .butter .chips button { flex: 0 0 auto; min-height: 2.75rem; padding: 0.35rem 0.7rem; }
 .butter .units button[aria-pressed="true"],
 button.secondary[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+button[data-set-unit] { background: transparent; color: var(--accent); }
+button[data-set-unit][aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+@media (max-width: 26rem) {
+  main.fold-calc h1 { font-size: 1.35rem; margin: 0.1rem 0 0.3rem; }
+  main.fold-calc .crumb { margin: 0; }
+  main.fold-calc .tool-corner { margin: 0.15rem 0 0.3rem; }
+  main.fold-calc .save-note { font-size: 0.82rem; line-height: 1.25; margin-bottom: 0.15rem; }
+  main.fold-calc form#calc { margin: 0.15rem 0 0.5rem; }
+  main.fold-calc form#calc .modes { margin-bottom: 0.3rem; padding: 0.2rem 0.5rem 0.25rem; }
+  main.fold-calc form#calc .modes label { min-height: 1.9rem; margin: 0; }
+  main.fold-calc .featured-grid { margin-top: 0.8rem; }
+}
 .butter .stick-chart th:first-child, .butter .stick-chart td:first-child { width: auto; }
 .chart-scroll { overflow-x: auto; max-width: 100%; }
 .scale .modes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; }
