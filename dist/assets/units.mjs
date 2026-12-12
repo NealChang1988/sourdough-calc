@@ -127,6 +127,12 @@ export function parseLocalizedNumber(value, unit) {
 
 const METRIC_WEIGHT = new Set(["g", "gram", "grams", "kg", "kilogram", "kilograms", "克", "千克", "公斤"]);
 const US_WEIGHT = new Set(["oz", "ounce", "ounces", "lb", "lbs", "pound", "pounds", "盎司", "磅"]);
+const WEIGHT_WORDS = [...METRIC_WEIGHT, ...US_WEIGHT];
+
+function incompleteWeightUnit(token) {
+  if (!token || METRIC_WEIGHT.has(token) || US_WEIGHT.has(token)) return false;
+  return WEIGHT_WORDS.some((word) => word.startsWith(token));
+}
 
 export function parseWeightInput(raw, unit) {
   const system = unit === "metric" ? "metric" : "us";
@@ -136,10 +142,14 @@ export function parseWeightInput(raw, unit) {
   const match = text.match(/^(-?\d[\d.,]*)(?:\s*([^\d\s]+))?$/);
   if (!match) return { ok: false };
   const token = (match[2] || "").replace(/\.+$/, "").toLowerCase();
-  const n = parseLocalizedNumber(match[1], system);
+  const numberText = match[1].endsWith(".") ? match[1].slice(0, -1) : match[1];
+  const n = parseLocalizedNumber(numberText, system);
   if (!Number.isFinite(n)) return { ok: false };
   const metric = METRIC_WEIGHT.has(token);
   const us = US_WEIGHT.has(token);
+  if (incompleteWeightUnit(token)) {
+    return { ok: true, grams: system === "us" ? ouncesToGrams(n) : n, pending: true };
+  }
   if (token && !metric && !us) {
     return {
       ok: false,
@@ -173,6 +183,15 @@ export function parseWeightInput(raw, unit) {
     display = trimWeightNumber(n);
   }
   return display ? { ok: true, grams, display } : { ok: true, grams };
+}
+
+export function commitWeightText(raw, unit, phase) {
+  const parsed = parseWeightInput(raw, unit);
+  const commit = phase === "blur" || phase === "change" || phase === "paste" || phase === "submit";
+  if (commit && parsed.ok && parsed.display && parsed.display !== String(raw ?? "")) {
+    return { ...parsed, text: parsed.display, committed: true };
+  }
+  return { ...parsed, text: String(raw ?? ""), committed: false };
 }
 
 export function convertWeightText(text, fromUnit, toUnit) {

@@ -81,7 +81,7 @@ test("home and hydration show the flour field before the featured cards and the 
   const hydrationIntro = hydration.indexOf("Hydration is water weight");
   assert.ok(hydrationFlour > 0 && hydrationIntro > hydrationFlour);
   assert.match(hydration, /class="fold-calc"/);
-  assert.match(css, /main\.fold-calc form#calc/);
+  assert.match(css, /form#calc,\s*#ball-weight/);
 });
 
 test("bread dough is a directory without calculator controls", () => {
@@ -97,7 +97,7 @@ test("bread dough is a directory without calculator controls", () => {
 });
 
 test("calculator weight entry goes through the unit-aware parser", () => {
-  assert.match(calc, /parseWeightInput/);
+  assert.match(calc, /commitWeightText/);
   assert.match(prefs, /#bw-summary/);
   assert.match(prefs, /shareQuery/);
 });

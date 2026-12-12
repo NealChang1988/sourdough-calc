@@ -5,7 +5,7 @@ import {
   convertWeightText,
   formatWeightFromGrams,
   formatWeightInputFromGrams,
-  parseWeightInput,
+  commitWeightText,
   shouldShowFieldError,
 } from "./units.mjs";
 
@@ -83,21 +83,21 @@ function setUnit(unit) {
   document.dispatchEvent(new CustomEvent("doughcalc-unit", { detail: unit }));
 }
 
-function weightToGrams(name, unit) {
+function weightToGrams(name, unit, phase) {
   const input = form.querySelector(`[name="${name}"]`);
-  const parsed = parseWeightInput(input.value, unit);
-  if (parsed.display != null && parsed.display !== input.value) input.value = parsed.display;
+  const parsed = commitWeightText(input.value, unit, phase);
+  if (parsed.committed) input.value = parsed.text;
   if (parsed.mismatch) return { mismatch: true, message: parsed.message };
   if (!parsed.ok) return { text: input.value };
   return { text: String(parsed.grams) };
 }
 
-function readForm() {
+function readForm(phase) {
   const data = new FormData(form);
   const unit = currentUnit();
   const mode = data.get("mode") === "balls" ? "balls" : "flour";
   const activeWeight = mode === "balls" ? "gramsPerBall" : "flour";
-  const weight = weightToGrams(activeWeight, unit);
+  const weight = weightToGrams(activeWeight, unit, phase);
   if (weight.mismatch) return { ok: false, field: activeWeight, message: weight.message };
   const flour = mode === "flour" ? weight.text : data.get("flour");
   const gramsPerBall = mode === "balls" ? weight.text : data.get("gramsPerBall");
@@ -180,9 +180,9 @@ function saveInputs() {
   localStorage.setItem(storageKey(), JSON.stringify(data));
 }
 
-function update() {
+function update(phase) {
   syncPanels();
-  const parsed = readForm();
+  const parsed = readForm(phase);
   if (!parsed.ok) {
     clearRecipe();
     if (parsed.message) {
@@ -289,16 +289,21 @@ function boot() {
 form.addEventListener("input", (event) => {
   if (event.target?.name === "flour") exactGrams.flour = null;
   if (event.target?.name === "gramsPerBall") exactGrams.per = null;
-  update();
+  update(event.inputType === "insertFromPaste" ? "paste" : "input");
   saveInputs();
 });
 form.addEventListener("change", () => {
-  update();
+  update("change");
+  saveInputs();
+});
+form.addEventListener("focusout", (event) => {
+  if (event.target?.name !== "flour" && event.target?.name !== "gramsPerBall") return;
+  update("blur");
   saveInputs();
 });
 form.addEventListener("submit", (event) => {
   event.preventDefault();
-  update();
+  update("submit");
   saveInputs();
 });
 

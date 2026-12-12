@@ -247,13 +247,29 @@ button.secondary[aria-pressed="true"] { background: var(--accent); color: var(--
 button[data-set-unit] { background: transparent; color: var(--accent); }
 button[data-set-unit][aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
 @media (max-width: 26rem) {
-  main.fold-calc h1 { font-size: 1.35rem; margin: 0.1rem 0 0.3rem; }
-  main.fold-calc .crumb { margin: 0; }
-  main.fold-calc .tool-corner { margin: 0.15rem 0 0.3rem; }
-  main.fold-calc .save-note { font-size: 0.82rem; line-height: 1.25; margin-bottom: 0.15rem; }
-  main.fold-calc form#calc { margin: 0.15rem 0 0.5rem; }
-  main.fold-calc form#calc .modes { margin-bottom: 0.3rem; padding: 0.2rem 0.5rem 0.25rem; }
-  main.fold-calc form#calc .modes label { min-height: 1.9rem; margin: 0; }
+  .site-header { padding: 0.2rem 0; }
+  main { display: flex; flex-direction: column; }
+  main > p { order: 1; }
+  .crumb { margin: 0; line-height: 1.2; }
+  h1 { font-size: 1.35rem; margin: 0.1rem 0 0.25rem; }
+  .tool-corner { margin: 0.1rem 0 0.2rem; }
+  .save-note { font-size: 0.8rem; line-height: 1.2; margin-bottom: 0.15rem; }
+  .tool-corner .actions { gap: 0.35rem; }
+  .tool-corner .actions button {
+    flex: 1 1 calc(50% - 0.35rem);
+    min-height: 2.25rem;
+    font-size: 0.92rem;
+    padding: 0.15rem 0.35rem;
+  }
+  form#calc,
+  #ball-weight { margin: 0.15rem 0 0.45rem; }
+  form#calc .modes,
+  #ball-weight .modes { margin-bottom: 0.25rem; padding: 0.15rem 0.45rem 0.2rem; }
+  form#calc .modes label,
+  #ball-weight .modes label { min-height: 1.85rem; margin: 0; }
+  .quick-answer { margin: 0.1rem 0 0.2rem; }
+  .quick-answer p,
+  .ball-lede { margin: 0; font-size: 0.92rem; line-height: 1.3; }
   main.fold-calc .featured-grid { margin-top: 0.8rem; }
 }
 .butter .stick-chart th:first-child, .butter .stick-chart td:first-child { width: auto; }

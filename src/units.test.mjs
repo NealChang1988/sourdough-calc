@@ -17,6 +17,7 @@ import {
   gramsToOunces,
   inchesToCm,
   ouncesToGrams,
+  commitWeightText,
   parseLocalizedNumber,
   parseWeightInput,
   poundsToGrams,
@@ -98,6 +99,32 @@ test("weight fields normalize fullwidth digits and refuse a mismatched unit", ()
   assert.equal(kilos.display, "1000");
   assert.equal(parseWeightInput("17.64 oz", "us").grams, ouncesToGrams(17.64));
   assert.equal(parseLocalizedNumber("５００", "us"), 500);
+});
+
+test("typing pounds does not rewrite the field until the entry is finished", () => {
+  function type(text) {
+    let raw = "";
+    for (const ch of text) {
+      raw += ch;
+      const step = commitWeightText(raw, "us", "input");
+      assert.equal(step.text, raw, raw);
+      assert.notEqual(step.mismatch, true, raw);
+      assert.equal(step.ok, true, raw);
+    }
+    return commitWeightText(text, "us", "blur");
+  }
+  const pounds = type("2 lbs");
+  assert.equal(pounds.text, "32");
+  assert.equal(pounds.grams, poundsToGrams(2));
+  assert.equal(commitWeightText("2 lb", "us", "input").text, "2 lb");
+  assert.equal(commitWeightText("2 lbs", "us", "input").grams, commitWeightText("2 lb", "us", "input").grams);
+  const words = type("2 pounds");
+  assert.equal(words.text, "32");
+  assert.equal(words.grams, ouncesToGrams(32));
+  const half = type("1.5 lbs");
+  assert.equal(half.text, "24");
+  assert.equal(half.grams, poundsToGrams(1.5));
+  assert.equal(commitWeightText("2 lbs", "us", "paste").text, "32");
 });
 
 test("a shared UK cup standard is not replaced by the global unit", () => {
