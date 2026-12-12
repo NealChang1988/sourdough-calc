@@ -9,6 +9,7 @@ import { SITE_URL } from "../site.config.mjs";
 import { nearestHydration, pages, redirectRules, toolCount } from "./catalog.mjs";
 import { doughGuides } from "./data/dough-guides.mjs";
 import { fillAmounts, formatAmount, recipeFor } from "./formula.mjs";
+import { formatWeightFromGrams } from "./units.mjs";
 import { ui } from "./i18n.mjs";
 import { assertNoRawTemplates, pdfPayload, renderPage } from "./render.mjs";
 
@@ -26,14 +27,15 @@ test("long-tail calculators are the kept hydration, pizza, and bread pages", () 
 test("home page shows the 500 g reference recipe", () => {
   const home = pages.find((page) => page.id === "home");
   const html = renderPage(home, "en");
-  assert.match(html, /id="out-water">375 g/);
-  assert.match(html, /id="out-starter">100 g/);
-  assert.match(html, /id="out-salt">10 g/);
-  assert.match(html, /id="out-total">985 g/);
+  const homeRecipe = recipeFor(home.preset);
+  assert.ok(html.includes(`id="out-water">${formatWeightFromGrams(homeRecipe.water, "us")}`));
+  assert.ok(html.includes(`id="out-starter">${formatWeightFromGrams(homeRecipe.starter, "us")}`));
+  assert.ok(html.includes(`id="out-salt">${formatWeightFromGrams(homeRecipe.salt, "us")}`));
+  assert.ok(html.includes(`id="out-total">${formatWeightFromGrams(homeRecipe.total, "us")}`));
   assert.match(html, /id="out-effective">77\.3%/);
   assert.match(html, new RegExp(`rel="canonical" href="${SITE_URL}/en/"`));
-  assert.match(html, /hreflang="zh-CN"/);
-  assert.match(html, /hreflang="zh-TW"/);
+  assert.doesNotMatch(html, /hreflang="zh-CN"/);
+  assert.doesNotMatch(html, /hreflang="zh-TW"/);
   assert.match(html, /hreflang="x-default" href="[^"]+\/en\/"/);
 });
 
@@ -49,7 +51,7 @@ test("sample long-tail pages keep their titles and language tags", () => {
   assert.doesNotMatch(pizzaHtml, /name="balls"[^>]*disabled/);
   assert.match(pizzaHtml, /name="hydration"/);
   assert.doesNotMatch(pizzaHtml, /name="hydration"[^>]*readonly/);
-  assert.match(pizzaHtml, /hreflang="zh-CN" href="[^"]+\/zh-cn\/nabulesi-pisa\/"/);
+  assert.doesNotMatch(pizzaHtml, /hreflang="zh-CN"/);
   assert.doesNotMatch(pizzaHtml, /-\d+-balls/);
   const tw = renderPage(hydration, "zh-tw");
   assert.match(tw, /<html lang="zh-TW">/);
@@ -70,7 +72,7 @@ test("every calculator page prints water from baker's percentage", () => {
           (1 + (preset.hydration + preset.starter + preset.salt + preset.yeast) / 100)
         : preset.flour;
     const water = (flour * preset.hydration) / 100;
-    assert.ok(html.includes(`id="out-water">${formatAmount(water)} g`), page.id);
+    assert.ok(html.includes(`id="out-water">${formatWeightFromGrams(water, "us")}`), page.id);
   }
 });
 
@@ -167,29 +169,29 @@ test("removed urls redirect to the nearest kept page", () => {
   assert.equal(nearestHydration(78), 80);
   assert.equal(nearestHydration(90), 80);
   const rules = redirectRules();
-  assert.equal(rules.length, 318);
+  assert.equal(rules.length, 490);
   const byFrom = new Map(rules.map((rule) => [rule.from, rule.to]));
   assert.equal(byFrom.get("/en/64-hydration-sourdough-calculator/"), "/en/65-hydration-sourdough-calculator/");
   assert.equal(byFrom.get("/en/67-hydration-sourdough-calculator/"), "/en/65-hydration-sourdough-calculator/");
-  assert.equal(byFrom.get("/zh-cn/86-shuihe-suanzhong-jisuanqi/"), "/zh-cn/80-shuihe-suanzhong-jisuanqi/");
+  assert.equal(byFrom.get("/zh-cn/86-shuihe-suanzhong-jisuanqi/"), "/en/80-hydration-sourdough-calculator/");
   assert.equal(byFrom.get("/en/neapolitan-pizza-dough-1-ball/"), "/en/neapolitan-pizza-dough/");
   assert.equal(byFrom.get("/en/neapolitan-pizza-dough-12-balls/"), "/en/neapolitan-pizza-dough/");
-  assert.equal(byFrom.get("/zh-tw/baopi-pisa-6-qiu/"), "/zh-tw/baopi-pisa/");
+  assert.equal(byFrom.get("/zh-tw/baopi-pisa-6-qiu/"), "/en/thin-crust-pizza-dough/");
   assert.equal(byFrom.get("/en/20-percent-sourdough-starter/"), "/en/starter-percentage/");
-  assert.equal(byFrom.get("/zh-cn/2-5-yan-baifenbi/"), "/zh-cn/yan-bili/");
-  assert.equal(byFrom.get("/zh-tw/1-5-yan-baifenbi/"), "/zh-tw/yan-bili/");
+  assert.equal(byFrom.get("/zh-cn/2-5-yan-baifenbi/"), "/en/salt-percentage/");
+  assert.equal(byFrom.get("/zh-tw/1-5-yan-baifenbi/"), "/en/salt-percentage/");
   assert.equal(byFrom.get("/en/sandwich-sourdough-bakers-percentage/"), "/en/sourdough-sandwich-loaf-bakers-percentage/");
-  assert.equal(byFrom.get("/zh-cn/suanzhong-tusi/"), "/zh-cn/suanzhong-sanmingzhi/");
-  assert.equal(byFrom.get("/zh-tw/suanzhong-tusi/"), "/zh-tw/suanzhong-sanmingzhi/");
+  assert.equal(byFrom.get("/zh-cn/suanzhong-tusi/"), "/en/sourdough-sandwich-loaf-bakers-percentage/");
+  assert.equal(byFrom.get("/zh-tw/suanzhong-tusi/"), "/en/sourdough-sandwich-loaf-bakers-percentage/");
   assert.equal(byFrom.get("/en/73-hydration-sourdough-calculator/"), "/en/75-hydration-sourdough-calculator/");
-  assert.equal(byFrom.get("/zh-cn/73-shuihe-suanzhong-jisuanqi/"), "/zh-cn/75-shuihe-suanzhong-jisuanqi/");
-  assert.equal(byFrom.get("/zh-tw/73-shuihe-suan-zhong-jisuan/"), "/zh-tw/75-shuihe-suan-zhong-jisuan/");
+  assert.equal(byFrom.get("/zh-cn/73-shuihe-suanzhong-jisuanqi/"), "/en/75-hydration-sourdough-calculator/");
+  assert.equal(byFrom.get("/zh-tw/73-shuihe-suan-zhong-jisuan/"), "/en/75-hydration-sourdough-calculator/");
   assert.equal(byFrom.get("/en/66-hydration-sourdough-calculator/"), "/en/65-hydration-sourdough-calculator/");
   assert.equal(byFrom.get("/en/72-hydration-sourdough-calculator/"), "/en/70-hydration-sourdough-calculator/");
   assert.equal(byFrom.get("/en/74-hydration-sourdough-calculator/"), "/en/75-hydration-sourdough-calculator/");
   assert.equal(byFrom.get("/en/boule-bakers-percentage/"), "/en/country-sourdough-bakers-percentage/");
-  assert.equal(byFrom.get("/zh-cn/yuanxing-suanzhong/"), "/zh-cn/xiangcun-suanzhong/");
-  assert.equal(byFrom.get("/zh-tw/yuanxing-suanzhong/"), "/zh-tw/xiangcun-suanzhong/");
+  assert.equal(byFrom.get("/zh-cn/yuanxing-suanzhong/"), "/en/country-sourdough-bakers-percentage/");
+  assert.equal(byFrom.get("/zh-tw/yuanxing-suanzhong/"), "/en/country-sourdough-bakers-percentage/");
 });
 
 test("the 75% page tells you how to mix the same dough at 73%", () => {
@@ -214,9 +216,15 @@ test("the 75% page tells you how to mix the same dough at 73%", () => {
     assert.match(html, /73\.1%/);
     const country = pages.find((item) => item.id === "bread-country-sourdough");
     assert.match(html, new RegExp(`href="/${lang}/${country.slug[lang]}/"`));
-    assert.match(html, /id="out-water">375 /);
-    assert.match(html, /id="out-starter">100 /);
-    assert.match(html, /id="out-salt">10 /);
+    if (lang === "en") {
+      assert.match(html, /id="out-water">13\.23 oz/);
+      assert.match(html, /id="out-starter">3\.53 oz/);
+      assert.match(html, /id="out-salt">0\.35 oz/);
+    } else {
+      assert.match(html, /id="out-water">375 /);
+      assert.match(html, /id="out-starter">100 /);
+      assert.match(html, /id="out-salt">10 /);
+    }
     assert.match(html, new RegExp(`rel="canonical" href="${SITE_URL}/${lang}/${page.slug[lang]}/"`));
   }
   assert.equal(renderPage(pages.find((item) => item.id === "hydration-70"), "en").includes("How to adjust to 73%"), false);
@@ -244,7 +252,7 @@ test("hydration hub embeds the 70% calculator and the 70% page explains 72.7%", 
     assert.match(html, /65–72%/);
     assert.match(html, /75–85%/);
     assert.match(html, /<form id="calc"/);
-    assert.match(html, /name="flour"[^>]*value="500"/);
+    assert.match(html, new RegExp(`name="flour"[^>]*value="${lang === "en" ? "17.64" : "500"}"`));
     assert.match(html, /name="hydration"[^>]*value="70"/);
     assert.match(html, /name="starter"[^>]*value="20"/);
     assert.match(html, /name="salt"[^>]*value="2"/);
@@ -315,7 +323,7 @@ test("merged bread pages keep their own title, description, and calculator", () 
   assert.doesNotMatch(countryHtml, /boule-bakers-percentage/);
   const loafHtml = renderPage(loaf, "zh-cn");
   assert.match(loafHtml, /rel="canonical" href="[^"]+\/zh-cn\/suanzhong-sanmingzhi\/"/);
-  assert.match(loafHtml, /hreflang="zh-TW" href="[^"]+\/zh-tw\/suanzhong-sanmingzhi\/"/);
+  assert.doesNotMatch(loafHtml, /hreflang="zh-TW"/);
   assert.doesNotMatch(loafHtml, /suanzhong-tusi/);
 });
 
@@ -330,10 +338,13 @@ test("writeSite emits sitemap, robots, and a sample page", async () => {
   );
   assert.match(sample, /<title>70% Hydration Sourdough Calculator<\/title>/);
   const focaccia = await readFile(
-    path.join(dir, "zh-tw", "fokaxia-hongbei-baifenbi", "index.html"),
+    path.join(dir, "en", "focaccia-bakers-percentage", "index.html"),
     "utf8",
   );
-  assert.match(focaccia, /佛卡夏烘焙百分比/);
+  assert.match(focaccia, /Focaccia Baker's Percentage/);
+  const builtNames = await readdir(dir);
+  assert.equal(builtNames.includes("zh-cn"), false);
+  assert.equal(builtNames.includes("zh-tw"), false);
   const root = await readFile(path.join(dir, "index.html"), "utf8");
   assert.match(root, /url=\/en\//);
 });
@@ -355,7 +366,7 @@ test("built site drops removed urls and keeps a footer mailto on every page", as
   const redirects = await readFile(path.join(dir, "_redirects"), "utf8");
   const sitemap = await readFile(path.join(dir, "sitemap.xml"), "utf8");
   assert.match(redirects, /^\/ \/en\/ 302$/m);
-  assert.equal(sitemap.split("<loc>").length - 1, pages.length * 3);
+  assert.equal(sitemap.split("<loc>").length - 1, pages.length + 2);
   for (const rule of rules) {
     assert.ok(redirects.includes(`${rule.from} ${rule.to} 301`), rule.from);
     assert.equal(sitemap.includes(rule.from), false, rule.from);
@@ -374,7 +385,7 @@ test("built site drops removed urls and keeps a footer mailto on every page", as
       assert.match(html, /property="og:image" content="https:\/\/doughcalc\.app\/og\.png"/, rel);
       assert.match(html, /name="twitter:card" content="summary_large_image"/, rel);
     }
-    if (!/^(en|zh-cn|zh-tw)\//.test(rel)) continue;
+    if (!/^(en|privacy|about)\//.test(rel)) continue;
     assert.match(html, /href="mailto:alan.chang198807@gmail.com"/, rel);
     assert.match(html, /rel="canonical" href="[^"]+"/, rel);
     assert.match(html, /property="og:image" content="https:\/\/doughcalc\.app\/og\.png"/, rel);
@@ -382,12 +393,13 @@ test("built site drops removed urls and keeps a footer mailto on every page", as
     assert.match(html, /property="og:image:height" content="630"/, rel);
     assert.match(html, /name="twitter:card" content="summary_large_image"/, rel);
     assert.match(html, /hreflang="en"/, rel);
-    assert.match(html, /hreflang="zh-CN"/, rel);
-    assert.match(html, /hreflang="zh-TW"/, rel);
+    assert.doesNotMatch(html, /hreflang="zh-CN"/, rel);
+    assert.doesNotMatch(html, /hreflang="zh-TW"/, rel);
     const canonical = html.match(/rel="canonical" href="([^"]+)"/)[1];
     assert.equal(removed.has(new URL(canonical).pathname), false, rel);
-    assert.match(html, /class="langs"/, rel);
-    if (!/^(en|zh-cn|zh-tw)\/index\.html$/.test(rel)) assert.match(html, /class="crumb"/, rel);
+    assert.doesNotMatch(html, /class="langs"/, rel);
+    assert.match(html, /☰ Menu/, rel);
+    if (rel.startsWith("en/") && rel !== "en/index.html") assert.match(html, /class="crumb"/, rel);
   }
 });
 
@@ -467,8 +479,8 @@ test("country sourdough page adds a method and photo without touching other page
   await writeSite(dir);
   const photo = await stat(path.join(dir, "assets", "country-sourdough.webp"));
   assert.ok(photo.size > 0 && photo.size < 150 * 1024, photo.size);
-  const built = await readFile(path.join(dir, "zh-tw", "xiangcun-suanzhong", "index.html"), "utf8");
-  assert.match(built, /詳細做法/);
+  const built = await readFile(path.join(dir, "en", "country-sourdough-bakers-percentage", "index.html"), "utf8");
+  assert.match(built, /Detailed method/);
   assert.match(built, /country-sourdough\.webp/);
 });
 
@@ -1185,8 +1197,11 @@ test("every page discloses anonymous analytics and none claim there is none", as
     assert.equal(head.includes(ui.en.privacy), false, rel);
     if (rel === "404.html" || rel === "index.html") {
       assert.ok(html.includes(`<p class="privacy">${ui.en.privacy}</p>`), rel);
-      assert.ok(html.includes(`<p class="privacy" lang="zh-CN">${ui["zh-cn"].privacy}</p>`), rel);
-      assert.ok(html.includes(`<p class="privacy" lang="zh-TW">${ui["zh-tw"].privacy}</p>`), rel);
+      assert.equal(html.includes("zh-CN"), false, rel);
+      continue;
+    }
+    if (rel.startsWith("privacy/") || rel.startsWith("about/")) {
+      assert.ok(html.includes(`<p class="privacy">${ui.en.privacy}</p>`), rel);
       continue;
     }
     const lang = rel.split(path.sep)[0];

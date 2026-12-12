@@ -1,8 +1,19 @@
 import { readBallQuery } from "./ball-weight.mjs";
 import { effectiveHydration, fillAmounts, formatAmount, parseInputs, recipeFor } from "./formula.mjs";
+import {
+  appendPageUrl,
+  convertWeightText,
+  formatWeightFromGrams,
+  formatWeightInputFromGrams,
+  ouncesToGrams,
+  parseLocalizedNumber,
+  shouldShowFieldError,
+} from "./units.mjs";
 
+const UNIT_KEY = "doughcalc.unit";
 const form = document.querySelector("#calc");
 const labels = JSON.parse(document.querySelector("#labels").textContent);
+const preset = JSON.parse(document.querySelector("#preset").textContent);
 const outs = {
   flour: document.querySelector("#out-flour"),
   water: document.querySelector("#out-water"),
@@ -16,14 +27,76 @@ const error = document.querySelector("#form-error");
 const copyButton = document.querySelector("#copy");
 const recipeBox = document.querySelector("#recipe-text");
 const copyLabel = copyButton.textContent;
+const pageUrl = `${location.origin}${location.pathname}`;
+const exactGrams = { flour: null, per: null };
+
+function forgetExactGrams() {
+  exactGrams.flour = null;
+  exactGrams.per = null;
+}
+
+function rememberExact(parsed) {
+  if (!parsed?.ok) return;
+  if (!Number.isFinite(exactGrams.flour)) exactGrams.flour = parsed.preset.flour;
+  if (!Number.isFinite(exactGrams.per)) exactGrams.per = parsed.preset.gramsPerBall;
+}
+
+function seedPresetGrams() {
+  const solved = recipeFor(preset);
+  const flourGrams = preset.mode === "balls" ? solved.flour : preset.flour;
+  const unit = currentUnit();
+  const flourInput = form.querySelector("[name=flour]");
+  const perInput = form.querySelector("[name=gramsPerBall]");
+  if (flourInput.value === formatWeightInputFromGrams(flourGrams, unit)) exactGrams.flour = flourGrams;
+  if (perInput.value === formatWeightInputFromGrams(preset.gramsPerBall, unit)) exactGrams.per = preset.gramsPerBall;
+}
+
+function writeExactWeights(unit) {
+  if (Number.isFinite(exactGrams.flour)) {
+    form.querySelector("[name=flour]").value = formatWeightInputFromGrams(exactGrams.flour, unit);
+  }
+  if (Number.isFinite(exactGrams.per)) {
+    form.querySelector("[name=gramsPerBall]").value = formatWeightInputFromGrams(exactGrams.per, unit);
+  }
+}
+
+function storageKey() {
+  return `doughcalc.fields:${location.pathname}`;
+}
+
+function currentUnit() {
+  return localStorage.getItem(UNIT_KEY) === "metric" ? "metric" : "us";
+}
+
+function setWeightLabels(unit) {
+  const text = unit === "us" ? "oz" : "g";
+  for (const el of document.querySelectorAll("[data-weight-label]")) el.textContent = text;
+}
+
+function setUnit(unit) {
+  localStorage.setItem(UNIT_KEY, unit === "metric" ? "metric" : "us");
+  document.documentElement.dataset.unit = unit === "metric" ? "metric" : "us";
+  for (const button of document.querySelectorAll("[data-set-unit]")) {
+    button.setAttribute("aria-pressed", button.dataset.setUnit === unit ? "true" : "false");
+  }
+  setWeightLabels(unit);
+  document.dispatchEvent(new CustomEvent("doughcalc-unit", { detail: unit }));
+}
+
+function weightToGrams(text, unit) {
+  const n = parseLocalizedNumber(text, unit);
+  if (!Number.isFinite(n)) return text;
+  return String(unit === "us" ? ouncesToGrams(n) : n);
+}
 
 function readForm() {
   const data = new FormData(form);
+  const unit = currentUnit();
   return parseInputs({
     mode: data.get("mode"),
-    flour: data.get("flour"),
+    flour: weightToGrams(data.get("flour"), unit),
     balls: data.get("balls"),
-    gramsPerBall: data.get("gramsPerBall"),
+    gramsPerBall: weightToGrams(data.get("gramsPerBall"), unit),
     hydration: data.get("hydration"),
     starter: data.get("starter"),
     salt: data.get("salt"),
@@ -31,16 +104,17 @@ function readForm() {
   });
 }
 
-function showRecipe(recipe, preset) {
+function showRecipe(recipe, inputPreset) {
+  const unit = currentUnit();
   for (const key of ["flour", "water", "starter", "salt", "yeast", "total"]) {
-    outs[key].textContent = `${formatAmount(recipe[key])} ${labels.grams}`;
+    outs[key].textContent = formatWeightFromGrams(recipe[key], unit);
   }
   outs.effective.textContent = `${formatAmount(effectiveHydration(recipe))}%`;
   if (new FormData(form).get("mode") === "balls") {
-    form.querySelector("[name=flour]").value = formatAmount(recipe.flour);
+    form.querySelector("[name=flour]").value = formatWeightInputFromGrams(recipe.flour, unit);
   }
   for (const el of document.querySelectorAll("[data-template]")) {
-    const text = fillAmounts(el.dataset.template, recipe, preset).trim();
+    const text = fillAmounts(el.dataset.template, recipe, inputPreset).trim();
     el.textContent = text;
     const item = el.closest("ol > li");
     if (item) item.hidden = text === "";
@@ -48,7 +122,8 @@ function showRecipe(recipe, preset) {
 }
 
 function recipeText(recipe) {
-  const sep = document.documentElement.lang.toLowerCase().startsWith("zh") ? "：" : ": ";
+  const unit = currentUnit();
+  const sep = ": ";
   const lines = [labels.title];
   const rows = [
     ["flour", true],
@@ -60,10 +135,10 @@ function recipeText(recipe) {
   ];
   for (const [key, show] of rows) {
     if (!show) continue;
-    lines.push(`${labels[key]}${sep}${formatAmount(recipe[key])} ${labels.grams}`);
+    lines.push(`${labels[key]}${sep}${formatWeightFromGrams(recipe[key], unit)}`);
   }
   lines.push(`${labels.effective}${sep}${formatAmount(effectiveHydration(recipe))}%`);
-  return lines.join("\n");
+  return appendPageUrl(lines.join("\n"), pageUrl);
 }
 
 function syncPanels() {
@@ -87,24 +162,179 @@ function showError(field) {
   document.querySelector(".result h2").insertAdjacentElement("afterend", error);
 }
 
+function saveInputs() {
+  const data = { unit: currentUnit(), mode: new FormData(form).get("mode") };
+  for (const name of ["flour", "gramsPerBall", "hydration", "starter", "salt", "yeast", "balls"]) {
+    data[name] = form.querySelector(`[name="${name}"]`).value;
+  }
+  localStorage.setItem(storageKey(), JSON.stringify(data));
+}
+
 function update() {
   syncPanels();
   const parsed = readForm();
   if (!parsed.ok) {
     clearRecipe();
+    if (!shouldShowFieldError(form.querySelector(`[name="${parsed.field}"]`)?.value)) {
+      error.hidden = true;
+      return parsed;
+    }
     showError(parsed.field);
-    return;
+    return parsed;
   }
   error.hidden = true;
+  rememberExact(parsed);
   showRecipe(recipeFor(parsed.preset), parsed.preset);
+  return parsed;
 }
 
-form.addEventListener("input", update);
-form.addEventListener("change", update);
+function applyShare(params) {
+  const mode = params.get("mode") === "balls" ? "balls" : "flour";
+  const radio = form.querySelector(`input[name="mode"][value="${mode}"]`);
+  if (radio) radio.checked = true;
+  const map = {
+    flour: "flour",
+    per: "gramsPerBall",
+    hydration: "hydration",
+    starter: "starter",
+    salt: "salt",
+    yeast: "yeast",
+    balls: "balls",
+  };
+  for (const [key, name] of Object.entries(map)) {
+    if (!params.has(key)) continue;
+    const input = form.querySelector(`[name="${name}"]`);
+    if (input) input.value = params.get(key);
+  }
+}
+
+function applySaved(saved, unit) {
+  const from = saved.unit === "metric" ? "metric" : "us";
+  if (saved.mode) {
+    const radio = form.querySelector(`input[name="mode"][value="${saved.mode}"]`);
+    if (radio) radio.checked = true;
+  }
+  for (const name of ["hydration", "starter", "salt", "yeast", "balls"]) {
+    if (saved[name] != null) form.querySelector(`[name="${name}"]`).value = saved[name];
+  }
+  const flour = saved.flour ?? "";
+  const per = saved.gramsPerBall ?? "";
+  form.querySelector("[name=flour]").value = from === unit ? flour : convertWeightText(flour, from, unit);
+  form.querySelector("[name=gramsPerBall]").value = from === unit ? per : convertWeightText(per, from, unit);
+}
+
+function applyBallQuery() {
+  const params = new URLSearchParams(location.search);
+  if (params.has("unit")) return;
+  const query = readBallQuery(location.search);
+  if (!query) return;
+  const ballsMode = form.querySelector('input[name="mode"][value="balls"]');
+  if (!ballsMode) return;
+  ballsMode.checked = true;
+  form.querySelector("[name=balls]").value = query.ballsText;
+  exactGrams.per = query.grams;
+  form.querySelector("[name=gramsPerBall]").value = formatWeightInputFromGrams(query.grams, currentUnit());
+}
+
+function writePreset(unit) {
+  const solved = recipeFor(preset);
+  const flourGrams = preset.mode === "balls" ? solved.flour : preset.flour;
+  const radio = form.querySelector(`input[name="mode"][value="${preset.mode}"]`);
+  if (radio) radio.checked = true;
+  form.querySelector("[name=flour]").value = formatWeightInputFromGrams(flourGrams, unit);
+  form.querySelector("[name=gramsPerBall]").value = formatWeightInputFromGrams(preset.gramsPerBall, unit);
+  for (const name of ["hydration", "starter", "salt", "yeast", "balls"]) {
+    form.querySelector(`[name="${name}"]`).value = String(preset[name]);
+  }
+  forgetExactGrams();
+  seedPresetGrams();
+}
+
+function boot() {
+  const params = new URLSearchParams(location.search);
+  const share = params.has("unit") && (params.has("flour") || params.has("per") || params.has("hydration"));
+  if (share) {
+    const unit = params.get("unit") === "metric" ? "metric" : "us";
+    setUnit(unit);
+    applyShare(params);
+  } else {
+    const unit = currentUnit();
+    setUnit(unit);
+    const raw = localStorage.getItem(storageKey());
+    if (raw) {
+      try {
+        applySaved(JSON.parse(raw), unit);
+      } catch {
+        /* keep the server-rendered example */
+      }
+    } else if (unit === "metric") writePreset("metric");
+    else setWeightLabels("us");
+  }
+}
+
+form.addEventListener("input", (event) => {
+  if (event.target?.name === "flour") exactGrams.flour = null;
+  if (event.target?.name === "gramsPerBall") exactGrams.per = null;
+  update();
+  saveInputs();
+});
+form.addEventListener("change", () => {
+  update();
+  saveInputs();
+});
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   update();
+  saveInputs();
 });
+
+for (const button of document.querySelectorAll("[data-set-unit]")) {
+  button.addEventListener("click", () => {
+    const next = button.dataset.setUnit === "metric" ? "metric" : "us";
+    const prev = currentUnit();
+    if (prev === next) return;
+    const parsed = readForm();
+    if (parsed.ok) rememberExact(parsed);
+    setUnit(next);
+    writeExactWeights(next);
+    update();
+    saveInputs();
+  });
+}
+
+document.querySelector("#clear-inputs")?.addEventListener("click", () => {
+  forgetExactGrams();
+  for (const name of ["flour", "gramsPerBall", "hydration", "starter", "salt", "yeast", "balls"]) {
+    form.querySelector(`[name="${name}"]`).value = "";
+  }
+  update();
+  saveInputs();
+});
+
+document.querySelector("#reset-defaults")?.addEventListener("click", () => {
+  localStorage.removeItem(storageKey());
+  setUnit("us");
+  writePreset("us");
+  update();
+  saveInputs();
+});
+
+async function writeClipboard(text, button, restore) {
+  let copied = false;
+  try {
+    await navigator.clipboard.writeText(text);
+    copied = true;
+    recipeBox.hidden = true;
+  } catch {
+    recipeBox.hidden = false;
+    recipeBox.value = text;
+    recipeBox.focus();
+    recipeBox.select();
+    copied = document.execCommand("copy");
+  }
+  button.textContent = copied ? labels.copied : labels.copyFail;
+  if (copied) setTimeout(() => { button.textContent = restore; }, 1600);
+}
 
 copyButton.addEventListener("click", async () => {
   const parsed = readForm();
@@ -115,26 +345,26 @@ copyButton.addEventListener("click", async () => {
   }
   const text = recipeText(recipeFor(parsed.preset));
   recipeBox.value = text;
-  let copied = false;
-  try {
-    await navigator.clipboard.writeText(text);
-    copied = true;
-    recipeBox.hidden = true;
-  } catch {
-    recipeBox.hidden = false;
-    recipeBox.focus();
-    recipeBox.select();
-    copied = document.execCommand("copy");
-  }
-  copyButton.textContent = copied ? labels.copied : labels.copyFail;
-  if (copied) {
-    setTimeout(() => {
-      copyButton.textContent = copyLabel;
-    }, 1600);
-  }
+  await writeClipboard(text, copyButton, copyLabel);
 });
 
-document.querySelector("#print").addEventListener("click", () => {
+document.querySelector("#copy-link")?.addEventListener("click", async () => {
+  const button = document.querySelector("#copy-link");
+  const restore = button.textContent;
+  const url = new URL(location.pathname, location.origin);
+  const unit = currentUnit();
+  url.searchParams.set("unit", unit);
+  url.searchParams.set("mode", new FormData(form).get("mode") || "flour");
+  url.searchParams.set("flour", form.querySelector("[name=flour]").value);
+  url.searchParams.set("per", form.querySelector("[name=gramsPerBall]").value);
+  for (const name of ["hydration", "starter", "salt", "yeast", "balls"]) {
+    url.searchParams.set(name, form.querySelector(`[name=${name}]`).value);
+  }
+  recipeBox.value = url.href;
+  await writeClipboard(url.href, button, restore);
+});
+
+document.querySelector("#print")?.addEventListener("click", () => {
   window.print();
 });
 
@@ -202,17 +432,7 @@ if (pdfButton) {
   }
 }
 
-function applyBallQuery() {
-  const query = readBallQuery(window.location.search);
-  if (!query) return;
-  const ballsMode = form.querySelector('input[name="mode"][value="balls"]');
-  const ballsInput = form.querySelector("[name=balls]");
-  const gramsInput = form.querySelector("[name=gramsPerBall]");
-  if (!ballsMode || !ballsInput || !gramsInput) return;
-  ballsMode.checked = true;
-  ballsInput.value = query.ballsText;
-  gramsInput.value = query.gramsText;
-}
-
+boot();
+seedPresetGrams();
 applyBallQuery();
 update();

@@ -137,9 +137,9 @@ test("the scaler page uses the approved titles and keeps the first answer", () =
   assert.match(home, /href="\/en\/recipe-scaler\/"/);
   assert.match(home, />Recipe Scaler</);
   const flour = renderPage(pages.find((item) => item.id === "flour"), "en");
-  assert.doesNotMatch(flour, /recipe-scaler/);
+  assert.doesNotMatch(flour.slice(flour.indexOf("<main"), flour.indexOf("</main>")), /recipe-scaler/);
   const sitemap = renderSitemap();
-  assert.equal(sitemap.split("<loc>").length - 1, 258);
+  assert.equal(sitemap.split("<loc>").length - 1, 88);
   assert.match(sitemap, /recipe-scaler\/<\/loc>/);
-  assert.match(sitemap, /zh-TW[\s\S]*shipu-suofang/);
+  assert.doesNotMatch(sitemap, /shipu-suofang/);
 });

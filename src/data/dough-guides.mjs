@@ -40,13 +40,13 @@ export const doughGuides = {
     {
       en: {
         heading: "Detailed method",
-        lead: `The calculator opens at 4 balls of 250 g, with 65% hydration, 2.8% salt, and 0.2% yeast.{{ifYeast}} That little yeast is there for a long, cold rise, not a fast afternoon dough.{{endYeast}} ${tail.en}`,
+        lead: `The calculator opens at 4 balls of 8.8 oz, with 65% hydration, 2.8% salt, and 0.2% yeast.{{ifYeast}} That little yeast is there for a long, cold rise, not a fast afternoon dough.{{endYeast}} ${tail.en}`,
         alt: "A finished Neapolitan pizza with a charred, puffy rim, tomato, and basil on a wooden board.",
         steps: [
           { title: "Mix", body: "Stir the flour, water, and yeast until no dry flour remains, then work in the salt. At the opening recipe the dough is soft but not soupy. Aim for about 24°C (75°F)." },
           { title: "Rest", body: "Cover the bowl and leave it for 20 minutes. The 65% dough smooths out and stops tearing when you fold it." },
           { title: "Bulk", body: "Keep it covered at about 24°C (75°F) for 1 hour. Give it one stretch-and-fold halfway through.{{ifYeast}} It should look a little puffier, not doubled.{{endYeast}}{{ifYeast}} With only 0.2% yeast, most of the rise happens later in the cold.{{endYeast}}{{ifNoYeast}} Without yeast the dough will not rise.{{endNoYeast}}" },
-          { title: "Ball", body: "Divide the dough into the number of balls on the calculator. The page opens at 4 balls of 250 g. Tighten each one so the skin is smooth, then set them in a covered tray with a little space between them." },
+          { title: "Ball", body: "Divide the dough into the number of balls on the calculator. The page opens at 4 balls of 8.8 oz. Tighten each one so the skin is smooth, then set them in a covered tray with a little space between them." },
           { title: "Cold ferment", body: "Refrigerate the balls at about 4°C (39°F) for 16 to 24 hours. They should spread slightly and smell mildly yeasty, not sharp." },
           { title: "Warm and stretch", body: "Take the balls out 60 to 90 minutes before baking. Stretch each one by hand on a floured peel: leave a thick rim and a thin center. A rolling pin presses the rim flat." },
           { title: "Bake", body: "Heat a stone or steel at 250°C (480°F), or as hot as the oven will go, for 45 minutes. Slide the pizza on and bake 6 to 8 minutes, until the rim is spotted and the center is set. A very hot oven around 430°C (800°F) needs only 60 to 90 seconds." },
@@ -96,7 +96,7 @@ export const doughGuides = {
     {
       en: {
         heading: "Detailed method",
-        lead: `The calculator opens at 500 g flour, 52% hydration, 2% salt, and 1% yeast. The dough is supposed to feel stiff. A spoon of malt or baking soda in the boil, if you use one, is extra and is not in the gram total. ${tail.en}`,
+        lead: `The calculator opens at 17.64 oz of flour, 52% hydration, 2% salt, and 1% yeast. The dough is supposed to feel stiff. A spoon of malt or baking soda in the boil, if you use one, is extra and is not in the gram total. ${tail.en}`,
         alt: "Three seeded bagels on a white plate.",
         steps: [
           { title: "Mix", body: "Stir the flour, water, salt, and yeast into a stiff mass. At 52% hydration it will not feel like a soft loaf. Aim for about 24°C (75°F)." },
@@ -152,7 +152,7 @@ export const doughGuides = {
     {
       en: {
         heading: "Detailed method",
-        lead: `The calculator opens at 500 g flour, 64% hydration, 1.8% salt, and 1% yeast. Milk or butter, if you add them, are extra and are not in the gram total. Use a straight-sided tin, with a lid if you have one. ${tail.en}`,
+        lead: `The calculator opens at 17.64 oz of flour, 64% hydration, 1.8% salt, and 1% yeast. Milk or butter, if you add them, are extra and are not in the gram total. Use a straight-sided tin, with a lid if you have one. ${tail.en}`,
         alt: "A sliced white sandwich loaf with a soft crumb and a thin golden crust.",
         steps: [
           { title: "Mix", body: "Stir the flour, water, salt, and yeast, then knead for about 8 minutes until the dough is smooth. At 64% hydration it is soft and holds a ball. Aim for about 24°C (75°F)." },
@@ -205,7 +205,7 @@ export const doughGuides = {
     {
       en: {
         heading: "Detailed method",
-        lead: `The calculator opens at 500 g flour, 66% hydration, 2% salt, and 0.8% yeast. The dough wants folds and steam, not a tight sandwich loaf. ${tail.en}`,
+        lead: `The calculator opens at 17.64 oz of flour, 66% hydration, 2% salt, and 0.8% yeast. The dough wants folds and steam, not a tight sandwich loaf. ${tail.en}`,
         alt: "Baguettes on a wooden board.",
         steps: [
           { title: "Mix", body: "Stir the flour, water, salt, and yeast until no dry flour remains. At 66% hydration the dough is soft and a bit sticky. Aim for about 24°C (75°F)." },
@@ -261,7 +261,7 @@ export const doughGuides = {
     {
       en: {
         heading: "Detailed method",
-        lead: `The calculator opens at 500 g flour, 78% hydration, 2.5% salt, and 0.5% yeast. Oil for the pan is extra and is not in the gram total. The dough should look like a flat sheet, not a tall loaf. ${tail.en}`,
+        lead: `The calculator opens at 17.64 oz of flour, 78% hydration, 2.5% salt, and 0.5% yeast. Oil for the pan is extra and is not in the gram total. The dough should look like a flat sheet, not a tall loaf. ${tail.en}`,
         alt: "A dimpled focaccia with olives and herbs on parchment.",
         steps: [
           { title: "Mix", body: "Stir the flour, water, salt, and yeast until no dry flour remains. At 78% hydration it is sticky and slack. Aim for about 24°C (75°F)." },
@@ -317,7 +317,7 @@ export const doughGuides = {
     {
       en: {
         heading: "Detailed method",
-        lead: `The calculator opens at 500 g flour, 80% hydration, 2.2% salt, and 0.4% yeast. The balls fields open at 4 pieces of about 228 g, the same batch cut in four. This dough is very wet. Fold it, cut it, and bake the pieces as they are. ${tail.en}`,
+        lead: `The calculator opens at 17.64 oz of flour, 80% hydration, 2.2% salt, and 0.4% yeast. The balls fields open at 4 pieces of about 228 g, the same batch cut in four. This dough is very wet. Fold it, cut it, and bake the pieces as they are. ${tail.en}`,
         alt: "Rustic flour-dusted ciabatta loaves on parchment, one cut open to an irregular crumb.",
         steps: [
           { title: "Mix", body: "Stir the flour, water, salt, and yeast until no dry flour remains. At 80% hydration it is sticky and slack, closer to a batter than a loaf. Aim for about 24°C (75°F)." },
@@ -370,7 +370,7 @@ export const doughGuides = {
     {
       en: {
         heading: "Detailed method",
-        lead: `The calculator opens at 400 g flour, 50% hydration, 1.8% salt, and 1.6% yeast. The balls fields open at 1 piece of about 614 g, one loaf from this batch. Knead in about 80 g of soft butter, about 20% of the flour weight, and 1 egg. Butter and egg are not in the gram total. Braid it. ${tail.en}`,
+        lead: `The calculator opens at 14.11 oz of flour, 50% hydration, 1.8% salt, and 1.6% yeast. The balls fields open at 1 piece of about 614 g, one loaf from this batch. Knead in about 80 g of soft butter, about 20% of the flour weight, and 1 egg. Butter and egg are not in the gram total. Braid it. ${tail.en}`,
         alt: "A glossy three-strand braided loaf on a light cloth on a wooden plate.",
         steps: [
           { title: "Mix", body: "Stir the flour, water, salt, and yeast into a stiff dough. At 50% hydration it feels dry. Aim for about 24°C (75°F)." },
@@ -426,7 +426,7 @@ export const doughGuides = {
     {
       en: {
         heading: "Detailed method",
-        lead: `The calculator opens at 450 g flour, 80% hydration, 2.2% salt, and 1.2% yeast. Rye will not feel like a stretchy wheat dough. Mix it, pan it, and bake it through. Seeds pressed on the top, if you add them, are extra and are not in the gram total. The balls fields open at 1 loaf of about 825 g. ${tail.en}`,
+        lead: `The calculator opens at 15.87 oz of flour, 80% hydration, 2.2% salt, and 1.2% yeast. Rye will not feel like a stretchy wheat dough. Mix it, pan it, and bake it through. Seeds pressed on the top, if you add them, are extra and are not in the gram total. The balls fields open at 1 loaf of about 825 g. ${tail.en}`,
         alt: "A dark rectangular loaf with a tight brown crumb and seeds on top, and a cut slice on a wooden board.",
         steps: [
           { title: "Mix", body: "Stir the flour, water, salt, and yeast until no dry flour remains. The dough is sticky and will not pull a windowpane. Aim for about 26°C (79°F)." },
@@ -479,7 +479,7 @@ export const doughGuides = {
     {
       en: {
         heading: "Detailed method",
-        lead: `The calculator opens at 400 g flour, 62% hydration, 1.8% salt, and 0.7% yeast. The balls fields open at 8 disks of about 82 g.{{ifYeast}} Roll them thin and bake them very hot so they puff.{{endYeast}} ${tail.en}`,
+        lead: `The calculator opens at 14.11 oz of flour, 62% hydration, 1.8% salt, and 0.7% yeast. The balls fields open at 8 disks of about 82 g.{{ifYeast}} Roll them thin and bake them very hot so they puff.{{endYeast}} ${tail.en}`,
         alt: "Three puffed, flour-dusted flatbreads stacked on a wooden board.",
         steps: [
           { title: "Mix", body: "Stir the flour, water, salt, and yeast, then knead about 6 minutes until smooth. At 62% hydration the dough is soft, not slack. Aim for about 24°C (75°F)." },
@@ -532,7 +532,7 @@ export const doughGuides = {
     {
       en: {
         heading: "Detailed method",
-        lead: `The calculator opens at 500 g flour, 64% hydration, 1.8% salt, and 1.2% yeast. The balls fields open at 10 rolls of about 84 g. A spoon of oil or milk, if you add one, is extra and is not in the gram total.{{ifYeast}} Shape rounds and proof them until they touch.{{endYeast}} ${tail.en}`,
+        lead: `The calculator opens at 17.64 oz of flour, 64% hydration, 1.8% salt, and 1.2% yeast. The balls fields open at 10 rolls of about 84 g. A spoon of oil or milk, if you add one, is extra and is not in the gram total.{{ifYeast}} Shape rounds and proof them until they touch.{{endYeast}} ${tail.en}`,
         alt: "Golden rolls baked close together in a round metal pan.",
         steps: [
           { title: "Mix", body: "Stir the flour, water, salt, and yeast, then knead about 8 minutes until smooth. At 64% hydration the dough is soft and holds a ball. Aim for about 24°C (75°F)." },
@@ -585,7 +585,7 @@ export const doughGuides = {
     {
       en: {
         heading: "Detailed method",
-        lead: `The calculator opens at 500 g flour, 76% hydration, 2% salt, and 1.1% yeast. The balls fields open at 1 loaf of about 896 g. Bake it in a tin. Scatter about 10 g of seeds on the top if you want them. Those seeds are extra and are not in the gram total. ${tail.en}`,
+        lead: `The calculator opens at 17.64 oz of flour, 76% hydration, 2% salt, and 1.1% yeast. The balls fields open at 1 loaf of about 896 g. Bake it in a tin. Scatter about 10 g of seeds on the top if you want them. Those seeds are extra and are not in the gram total. ${tail.en}`,
         alt: "A medium-brown tin loaf with a few seeds on the crust, and slices beside it.",
         steps: [
           { title: "Mix", body: "Stir the flour, water, salt, and yeast until no dry flour remains. At 76% the bran makes it feel stiffer than white dough. Aim for about 24°C (75°F)." },
@@ -641,7 +641,7 @@ export const doughGuides = {
     {
       en: {
         heading: "Detailed method",
-        lead: `The calculator opens at 400 g flour, 62% hydration, 1.5% salt, and 0.7% yeast. The balls fields open at 8 muffins of about 82 g each. Dust them and the pan with about 20 g of cornmeal. The cornmeal is extra and is not in the gram total. ${tail.en}`,
+        lead: `The calculator opens at 14.11 oz of flour, 62% hydration, 1.5% salt, and 0.7% yeast. The balls fields open at 8 muffins of about 82 g each. Dust them and the pan with about 20 g of cornmeal. The cornmeal is extra and is not in the gram total. ${tail.en}`,
         alt: "An English muffin dusted with cornmeal, split and filled with egg, bacon and cheese, on a wooden tray.",
         steps: [
           { title: "Mix", body: "Stir the flour, water, salt, and yeast, then knead for 6 to 8 minutes until smooth. At 62% it is soft but not sticky. Aim for about 24°C (75°F)." },
@@ -694,7 +694,7 @@ export const doughGuides = {
     {
       en: {
         heading: "Detailed method",
-        lead: `The calculator opens at 500 g flour, 58% hydration, 1.6% salt, and 1.4% yeast. The balls fields open at 8 rolls of about 101 g each. The filling is about 50 g soft butter, 80 g sugar, and 8 g cinnamon. That filling is extra and is not in the gram total. ${tail.en}`,
+        lead: `The calculator opens at 17.64 oz of flour, 58% hydration, 1.6% salt, and 1.4% yeast. The balls fields open at 8 rolls of about 101 g each. The filling is about 50 g soft butter, 80 g sugar, and 8 g cinnamon. That filling is extra and is not in the gram total. ${tail.en}`,
         alt: "Cinnamon rolls on parchment, the front one showing the full swirl and cinnamon sugar.",
         steps: [
           { title: "Mix", body: "Stir the flour, water, salt, and yeast, then knead for about 8 minutes until smooth. At 58% it is soft. Aim for about 24°C (75°F)." },
@@ -747,7 +747,7 @@ export const doughGuides = {
     {
       en: {
         heading: "Detailed method",
-        lead: `The calculator opens at 500 g flour, 62% hydration, 2% salt, and 1.1% yeast. The balls fields open at 9 buns of about 92 g each. Brush them with 1 beaten egg and top them with about 15 g of sesame. The egg and the sesame are extra and are not in the gram total. ${tail.en}`,
+        lead: `The calculator opens at 17.64 oz of flour, 62% hydration, 2% salt, and 1.1% yeast. The balls fields open at 9 buns of about 92 g each. Brush them with 1 beaten egg and top them with about 15 g of sesame. The egg and the sesame are extra and are not in the gram total. ${tail.en}`,
         alt: "A stack of round sesame hamburger buns on a paper tray.",
         steps: [
           { title: "Mix", body: "Stir the flour, water, salt, and yeast, then knead for about 8 minutes until smooth. At 62% it is soft. Aim for about 24°C (75°F)." },
@@ -803,7 +803,7 @@ export const doughGuides = {
     {
       en: {
         heading: "Detailed method",
-        lead: `The calculator opens at 500 g flour, 52% hydration, 2% salt, and 1% yeast. The balls fields open at 8 pieces of about 97 g. That weight is this dough, before the butter. Roll in a 250 g butter block, about half the flour weight. Brush with 1 beaten egg. The butter and the egg are extra and are not in the gram total. ${tail.en}`,
+        lead: `The calculator opens at 17.64 oz of flour, 52% hydration, 2% salt, and 1% yeast. The balls fields open at 8 pieces of about 97 g. That weight is this dough, before the butter. Roll in a 250 g butter block, about half the flour weight. Brush with 1 beaten egg. The butter and the egg are extra and are not in the gram total. ${tail.en}`,
         alt: "One glossy laminated croissant on a white plate.",
         steps: [
           { title: "Mix", body: "Stir the flour, water, salt, and yeast, then knead for about 4 minutes until smooth. At 52% the dough is firm. Keep it cool, about 20°C (68°F)." },
@@ -859,7 +859,7 @@ export const doughGuides = {
     {
       en: {
         heading: "Detailed method",
-        lead: `The calculator opens at 500 g flour, 78% hydration, 2.2% salt, and 0.2% yeast. The balls fields open at 1 piece of about 902 g, one loaf from this batch. Stir it, leave it, and bake it in a lidded pot. ${tail.en}`,
+        lead: `The calculator opens at 17.64 oz of flour, 78% hydration, 2.2% salt, and 0.2% yeast. The balls fields open at 1 piece of about 902 g, one loaf from this batch. Stir it, leave it, and bake it in a lidded pot. ${tail.en}`,
         alt: "A crackled oval loaf in a black two-handled pot on a pale wooden table.",
         steps: [
           { title: "Mix", body: "Stir 500 g flour, 390 g water, 11 g salt, and 1 g instant yeast until no dry flour remains. Do not knead. The dough is shaggy and wet. Aim for about 22°C (72°F)." },
@@ -912,7 +912,7 @@ export const doughGuides = {
     {
       en: {
         heading: "Detailed method",
-        lead: `The calculator opens at 500 g flour, 55% hydration, 1.8% salt, and 1.5% yeast. The balls fields open at 1 piece of about 792 g. That weight is the flour, water, salt, and yeast only. Knead in 2 eggs and 40 g of oil, then braid one loaf. Eggs, oil, and the egg wash are not in the gram total. ${tail.en}`,
+        lead: `The calculator opens at 17.64 oz of flour, 55% hydration, 1.8% salt, and 1.5% yeast. The balls fields open at 1 piece of about 792 g. That weight is the flour, water, salt, and yeast only. Knead in 2 eggs and 40 g of oil, then braid one loaf. Eggs, oil, and the egg wash are not in the gram total. ${tail.en}`,
         alt: "A glossy braided loaf with sesame seeds, sliced, on a linen cloth.",
         steps: [
           { title: "Mix", body: "Stir 500 g flour, 275 g water, 9 g salt, and 7.5 g instant yeast into a stiff dough. At 55% it feels dry. Aim for about 24°C (75°F)." },
@@ -965,7 +965,7 @@ export const doughGuides = {
     {
       en: {
         heading: "Detailed method",
-        lead: `The calculator opens at 500 g flour, 58% hydration, 2% salt, and 0.8% yeast. The balls fields open at 8 pieces of about 100 g, eight knots from this batch. Dip them in simmering water with baking soda. Coarse salt on top is extra and is not in the gram total. ${tail.en}`,
+        lead: `The calculator opens at 17.64 oz of flour, 58% hydration, 2% salt, and 0.8% yeast. The balls fields open at 8 pieces of about 100 g, eight knots from this batch. Dip them in simmering water with baking soda. Coarse salt on top is extra and is not in the gram total. ${tail.en}`,
         alt: "Knotted pretzels with coarse salt on a baking mat. Two knots in the middle are whole, and pretzels at the edges are cut by the frame.",
         steps: [
           { title: "Mix", body: "Stir 500 g flour, 290 g water, 10 g salt, and 4 g instant yeast, then knead about 6 minutes until smooth. At 58% the dough is firm. Aim for about 24°C (75°F)." },
@@ -1018,7 +1018,7 @@ export const doughGuides = {
     {
       en: {
         heading: "Detailed method",
-        lead: `The calculator opens at 400 g flour, 65% hydration, 1.8% salt, and 0.8% yeast. The balls fields open at 4 pieces of about 168 g, four skillet breads from this batch. Cook them on a hot dry pan until they blister. Butter, garlic, or herbs after cooking are optional and are not in the gram total. The photo shows breads brushed that way. ${tail.en}`,
+        lead: `The calculator opens at 14.11 oz of flour, 65% hydration, 1.8% salt, and 0.8% yeast. The balls fields open at 4 pieces of about 168 g, four skillet breads from this batch. Cook them on a hot dry pan until they blister. Butter, garlic, or herbs after cooking are optional and are not in the gram total. The photo shows breads brushed that way. ${tail.en}`,
         alt: "Three blistered flatbreads with dark spots on a printed paper liner. The top one is plain. The two in front are brushed with garlic and herbs.",
         steps: [
           { title: "Mix", body: "Stir 400 g flour, 260 g water, 7.2 g salt, and 3.2 g instant yeast, then knead about 6 minutes until smooth and soft. Aim for about 24°C (75°F)." },
@@ -1071,7 +1071,7 @@ export const doughGuides = {
     {
       en: {
         heading: "Detailed method",
-        lead: `The calculator opens at 500 g flour, 78% hydration, 2.2% salt, and 1.1% yeast. The balls fields open at 1 piece of about 907 g, one tin loaf from this dough. Soak 80 g of cracked grains and seeds in 80 g of water before they go in. The soaker is extra and is not in the gram total. ${tail.en}`,
+        lead: `The calculator opens at 17.64 oz of flour, 78% hydration, 2.2% salt, and 1.1% yeast. The balls fields open at 1 piece of about 907 g, one tin loaf from this dough. Soak 80 g of cracked grains and seeds in 80 g of water before they go in. The soaker is extra and is not in the gram total. ${tail.en}`,
         alt: "Slices of a pale tin loaf stacked on a wooden table, with mixed seeds on the crust and in the light crumb. The rest of the loaf sits behind them.",
         steps: [
           { title: "Soak", body: "Mix about 80 g of cracked wheat, rolled oats, and seeds such as sunflower or flax with 80 g of water. Cover and soak at least 4 hours, until the grains are soft. This soaker is extra." },
@@ -1125,7 +1125,7 @@ export const doughGuides = {
     {
       en: {
         heading: "Detailed method",
-        lead: `The calculator opens at 500 g flour, 55% hydration, 15% starter, 2% salt, and no added yeast. That is 275 g water, 75 g starter, and 10 g salt, 860 g of dough. The balls fields open at 8 pieces of 107.5 g. The starter is already in that total. The page shows 58.1% effective hydration, and the dough is still stiff. Divide it into 8 rings of 107.5 g. Poaching water and malt syrup are extra and are not in the gram total. ${tail.en}`,
+        lead: `The calculator opens at 17.64 oz of flour, 55% hydration, 15% starter, 2% salt, and no added yeast. That is 275 g water, 75 g starter, and 10 g salt, 860 g of dough. The balls fields open at 8 pieces of 107.5 g. The starter is already in that total. The page shows 58.1% effective hydration, and the dough is still stiff. Divide it into 8 rings of 107.5 g. Poaching water and malt syrup are extra and are not in the gram total. ${tail.en}`,
         alt: "A plain golden bagel with a smooth crust, no seeds, and no score.",
         steps: [
           { title: "Mix", body: "Stir 500 g flour, 275 g water, 75 g starter, and 10 g salt until no dry flour remains. Leave the yeast at 0. At 55% added water the dough is stiff. Aim for about 24°C (75°F). The 75 g of starter is part of the 860 g total." },
@@ -1181,13 +1181,13 @@ export const doughGuides = {
     {
       en: {
         heading: "Detailed method",
-        lead: `The calculator opens at 4 balls of 400 g, with 63% hydration, 2.2% salt, and 0.25% yeast. Each ball is one large round. From those balls the page shows 967.1 g flour, 609.2 g water, 21.3 g salt, and 2.4 g yeast. Sauce and cheese are extra and are not in the gram total. ${tail.en}`,
+        lead: `The calculator opens at 4 balls of 14.1 oz, with 63% hydration, 2.2% salt, and 0.25% yeast. Each ball is one large round. From those balls the page shows 34.11 oz flour, 21.49 oz water, 0.75 oz salt, and 0.08 oz yeast. Sauce and cheese are extra and are not in that total. ${tail.en}`,
         alt: "One round pizza with melted cheese, tomato, peppers, onion, and mushrooms, and a thin modest rim.",
         steps: [
           { title: "Mix", body: "Stir 967.1 g flour, 609.2 g water, and 2.4 g instant yeast until no dry flour remains, then work in 21.3 g salt. At 63% the dough is soft, and a little firmer than a wetter pizza dough. Aim for about 24°C (75°F)." },
           { title: "Rest", body: "Cover the bowl and leave it for 20 minutes so the dough stops tearing when you fold it." },
           { title: "Bulk", body: "Keep it covered at about 24°C (75°F) for 60 to 90 minutes. Give it one stretch-and-fold halfway through.{{ifYeast}} It should look a little puffier, not doubled.{{endYeast}}{{ifYeast}} With 0.25% yeast, most of the rise happens later in the cold.{{endYeast}}{{ifNoYeast}} Without yeast the dough will not rise.{{endNoYeast}}" },
-          { title: "Ball", body: "Divide into 4 balls of 400 g, the count and the weight the page opens with. Tighten each one so the skin is smooth. Set them in a covered tray with a little space between them." },
+          { title: "Ball", body: "Divide into 4 balls of 14.1 oz, the count and the weight the page opens with. Tighten each one so the skin is smooth. Set them in a covered tray with a little space between them." },
           { title: "Cold ferment", body: "Refrigerate the balls at about 4°C (39°F) for 16 to 24 hours. They should spread slightly and smell mildly yeasty." },
           { title: "Warm and stretch", body: "Take the balls out 60 to 90 minutes before baking. Stretch each one by hand on a floured peel to about 32 cm. Keep the center thin and the rim modest. Avoid a rolling pin, because it presses out the air bubbles and makes the crust tough." },
           { title: "Top and bake", body: "Heat a stone or steel at 250°C (480°F), or as hot as the oven will go, for 45 minutes. Spread about 70 g of sauce and 90 g of cheese on each round. Those toppings are extra and are not in the gram total. Bake 8 to 12 minutes, until the rim is spotted and the center is set." },
@@ -1237,7 +1237,7 @@ export const doughGuides = {
     {
       en: {
         heading: "Detailed method",
-        lead: `The calculator opens at 400 g flour, 68% hydration, 2% salt, and 1% yeast. That is 272 g water, 8 g salt, and 4 g yeast, one round of 684 g. The balls fields open at 1 piece of 684 g. Bake it in a preheated covered skillet. Oil in the pan is extra and is not in the gram total. ${tail.en}`,
+        lead: `The calculator opens at 14.11 oz of flour, 68% hydration, 2% salt, and 1% yeast. That is 272 g water, 8 g salt, and 4 g yeast, one round of 684 g. The balls fields open at 1 piece of 684 g. Bake it in a preheated covered skillet. Oil in the pan is extra and is not in the gram total. ${tail.en}`,
         alt: "A round loaf with a cross score sitting in a black cast-iron skillet.",
         steps: [
           { title: "Mix", body: "Stir 400 g flour, 272 g water, 8 g salt, and 4 g instant yeast, then knead for about 8 minutes until smooth. At 68% the dough is soft and holds a ball. Aim for about 24°C (75°F)." },
@@ -1295,7 +1295,7 @@ export const doughGuides = {
     {
       en: {
         heading: "Detailed method",
-        lead: `The calculator opens at 400 g flour, 64% hydration, 2.2% salt, and 0.5% yeast. That is 256 g water, 8.8 g salt, and 2 g yeast, 666.8 g of dough. The balls fields open at 20 pieces of 33.34 g. Tie that dough into 20 knots and bake them before the garlic goes on. Oil, garlic, and parsley are extra and are not in the gram total. ${tail.en}`,
+        lead: `The calculator opens at 14.11 oz of flour, 64% hydration, 2.2% salt, and 0.5% yeast. That is 256 g water, 8.8 g salt, and 2 g yeast, 666.8 g of dough. The balls fields open at 20 pieces of 33.34 g. Tie that dough into 20 knots and bake them before the garlic goes on. Oil, garlic, and parsley are extra and are not in the gram total. ${tail.en}`,
         alt: "Knotted garlic rolls in a paper-lined basket, with grated cheese and herbs on the crust.",
         licenseBefore: ", ",
         licenseLabel: "CC BY 2.0",
@@ -1357,7 +1357,7 @@ export const doughGuides = {
     {
       en: {
         heading: "Detailed method",
-        lead: `The calculator opens at 500 g flour, 62% hydration, 2.2% salt, and 0.4% yeast. That is 310 g water, 11 g salt, and 2 g yeast, 823 g of dough. The balls fields open at 4 pieces of 206 g. Divide it into 4 folded pies. The filling is extra and is not in the gram total. At 62% the dough is a little stiffer than an open round, so the seam can close. ${tail.en}`,
+        lead: `The calculator opens at 17.64 oz of flour, 62% hydration, 2.2% salt, and 0.4% yeast. That is 310 g water, 11 g salt, and 2 g yeast, 823 g of dough. The balls fields open at 4 pieces of 206 g. Divide it into 4 folded pies. The filling is extra and is not in the gram total. At 62% the dough is a little stiffer than an open round, so the seam can close. ${tail.en}`,
         alt: "A half-moon calzone cut into wedges on a white plate.",
         steps: [
           { title: "Mix", body: "Stir 500 g flour, 310 g water, 11 g salt, and 2 g instant yeast, then knead for about 8 minutes until smooth. At 62% the dough is soft and holds a firm ball. Aim for about 24°C (75°F)." },
@@ -1412,7 +1412,7 @@ export const doughGuides = {
     {
       en: {
         heading: "Detailed method",
-        lead: `The calculator opens at 500 g flour, 58% hydration, 2% salt, and 0.9% yeast. That is 290 g water, 10 g salt, and 4.5 g yeast, 804.5 g of dough. The balls fields open at 10 rolls of 80.45 g. Fold a star into each firm round, then bake with steam so the pattern stays sharp. Sesame on top, if you add it, is extra and is not in the gram total. ${tail.en}`,
+        lead: `The calculator opens at 17.64 oz of flour, 58% hydration, 2% salt, and 0.9% yeast. That is 290 g water, 10 g salt, and 4.5 g yeast, 804.5 g of dough. The balls fields open at 10 rolls of 80.45 g. Fold a star into each firm round, then bake with steam so the pattern stays sharp. Sesame on top, if you add it, is extra and is not in the gram total. ${tail.en}`,
         alt: "A round golden roll with a five-part star folded into the top.",
         licenseBefore: ", ",
         licenseLabel: "CC BY-SA 2.5",
@@ -1474,7 +1474,7 @@ export const doughGuides = {
     {
       en: {
         heading: "Detailed method",
-        lead: `The calculator opens at 400 g flour, 62% hydration, 2.2% salt, and 0.6% yeast. That is 248 g water, 8.8 g salt, and 2.4 g yeast, 659.2 g of dough. The balls fields open at 16 sticks of 41.2 g.{{ifYeast}} After the first rise, divide the dough into those 16 pieces and roll each one long and thin.{{endYeast}} Bake until the centers are cooked. Oil or extra salt on the outside is not in the gram total. ${tail.en}`,
+        lead: `The calculator opens at 14.11 oz of flour, 62% hydration, 2.2% salt, and 0.6% yeast. That is 248 g water, 8.8 g salt, and 2.4 g yeast, 659.2 g of dough. The balls fields open at 16 sticks of 41.2 g.{{ifYeast}} After the first rise, divide the dough into those 16 pieces and roll each one long and thin.{{endYeast}} Bake until the centers are cooked. Oil or extra salt on the outside is not in the gram total. ${tail.en}`,
         alt: "Long thin sesame breadsticks on a wooden board.",
         steps: [
           { title: "Mix", body: "Stir 400 g flour, 248 g water, 8.8 g salt, and 2.4 g instant yeast, then knead for about 8 minutes until smooth. At 62% the dough is soft and holds a ball. Aim for about 24°C (75°F)." },
@@ -1527,7 +1527,7 @@ export const doughGuides = {
     {
       en: {
         heading: "Detailed method",
-        lead: `The calculator opens at 4 balls of 350 g, with 80% hydration, 2.5% salt, and 0.4% yeast. Each ball is one rectangular pan. From those balls the page shows 765.4 g flour, 612.4 g water, 19.1 g salt, and 3.1 g yeast. The dough is wet. It spreads toward the corners in oil and fries on the bottom. Oil and toppings are extra and are not in the gram total. ${tail.en}`,
+        lead: `The calculator opens at 4 balls of 12.3 oz, with 80% hydration, 2.5% salt, and 0.4% yeast. Each ball is one rectangular pan. From those balls the page shows 27.00 oz flour, 21.60 oz water, 0.67 oz salt, and 0.11 oz yeast. The dough is wet. It spreads toward the corners in oil and fries on the bottom. Oil and toppings are extra and are not in that total. ${tail.en}`,
         alt: "Rectangular pepperoni pizza cut into strips on a metal pan, with a golden edge.",
         steps: [
           { title: "Mix", body: "Stir 765.4 g flour, 612.4 g water, 19.1 g salt, and 3.1 g instant yeast until no dry flour remains. At 80% the dough is slack and sticky. Wet your hands instead of adding flour. Aim for about 24°C (75°F)." },
@@ -1580,7 +1580,7 @@ export const doughGuides = {
     {
       en: {
         heading: "Detailed method",
-        lead: `The calculator opens at 400 g flour, 52% hydration, 1.5% salt, and 0.4% yeast. That is 208 g water, 6 g salt, and 1.6 g yeast, 615.6 g of dough. The balls fields open at 4 sheets of 153.9 g. Roll them nearly paper thin and bake them until they blister. Stack the sheets while they are warm if you want them soft, or leave them until they dry if you want crisp crackers. ${tail.en}`,
+        lead: `The calculator opens at 14.11 oz of flour, 52% hydration, 1.5% salt, and 0.4% yeast. That is 208 g water, 6 g salt, and 1.6 g yeast, 615.6 g of dough. The balls fields open at 4 sheets of 153.9 g. Roll them nearly paper thin and bake them until they blister. Stack the sheets while they are warm if you want them soft, or leave them until they dry if you want crisp crackers. ${tail.en}`,
         alt: "A stack of soft, thin lavash sheets with a few brown blisters.",
         steps: [
           { title: "Mix", body: "Stir 400 g flour, 208 g water, 6 g salt, and 1.6 g instant yeast, then knead for 6 to 8 minutes until smooth. At 52% the dough is stiff. Aim for about 24°C (75°F)." },
@@ -1633,7 +1633,7 @@ export const doughGuides = {
     {
       en: {
         heading: "Detailed method",
-        lead: `This is the sourdough rye, not the yeasted rye loaf. The calculator opens at 450 g flour, 85% hydration, 30% starter, 2.2% salt, and no yeast. That is 382.5 g water, 135 g starter, and 9.9 g salt, 977.4 g of dough. The starter is itself 100% hydration, the same assumption used for effective hydration. The balls fields open at 1 loaf of 977.4 g. The dough is a sticky paste. Scrape it into a pan with wet hands, and let the baked loaf rest a long time before you slice. ${tail.en}`,
+        lead: `This is the sourdough rye, not the yeasted rye loaf. The calculator opens at 15.87 oz of flour, 85% hydration, 30% starter, 2.2% salt, and no yeast. That is 382.5 g water, 135 g starter, and 9.9 g salt, 977.4 g of dough. The starter is itself 100% hydration, the same assumption used for effective hydration. The balls fields open at 1 loaf of 977.4 g. The dough is a sticky paste. Scrape it into a pan with wet hands, and let the baked loaf rest a long time before you slice. ${tail.en}`,
         alt: "A dark rectangular rye loaf and square slices with a dense brown crumb.",
         steps: [
           { title: "Starter", body: "{{ifStarter}}Use 135 g of starter that is bubbly and has about doubled.{{endStarter}} That starter is part of the gram total. Do not add instant yeast. The yeast field stays at zero.{{ifNoStarter}} Without starter the dough will not rise.{{endNoStarter}}" },
@@ -1688,7 +1688,7 @@ export const doughGuides = {
     {
       en: {
         heading: "Detailed method",
-        lead: `The calculator opens at 4 balls of 450 g, with 70% hydration, 2.2% salt, and 0.5% yeast. Each ball is one thick square pan. From those balls the page shows 1042.3 g flour, 729.6 g water, 22.9 g salt, and 5.2 g yeast. The dough is softer than a Neapolitan ball.{{ifYeast}} It proofs in oil until it jiggles, then bakes into a tall crumb.{{endYeast}} Oil and toppings are extra and are not in the gram total. ${tail.en}`,
+        lead: `The calculator opens at 4 balls of 15.9 oz, with 70% hydration, 2.2% salt, and 0.5% yeast. Each ball is one thick square pan. From those balls the page shows 36.77 oz flour, 25.74 oz water, 0.81 oz salt, and 0.18 oz yeast. The dough is softer than a Neapolitan ball.{{ifYeast}} It proofs in oil until it jiggles, then bakes into a tall crumb.{{endYeast}} Oil and toppings are extra and are not in that total. ${tail.en}`,
         alt: "A thick square piece of pan pizza with a tall, airy crumb and tomato on top.",
         licenseBefore: ", ",
         licenseLabel: "CC BY-SA 2.0",
@@ -1752,7 +1752,7 @@ export const doughGuides = {
     {
       en: {
         heading: "Detailed method",
-        lead: `The calculator opens at 500 g flour, 56% hydration, 1.8% salt, and 0.8% yeast. That is 280 g water, 9 g salt, and 4 g yeast, 793 g of dough. The balls fields open at 10 pieces of 79.3 g. Press a well in each small round and fill it with chopped onion. Do not boil them. Onion and poppy seed are extra and are not in the gram total. ${tail.en}`,
+        lead: `The calculator opens at 17.64 oz of flour, 56% hydration, 1.8% salt, and 0.8% yeast. That is 280 g water, 9 g salt, and 4 g yeast, 793 g of dough. The balls fields open at 10 pieces of 79.3 g. Press a well in each small round and fill it with chopped onion. Do not boil them. Onion and poppy seed are extra and are not in the gram total. ${tail.en}`,
         alt: "A round roll with chopped onion in a center well, not a boiled ring.",
         licenseBefore: ", ",
         licenseLabel: "CC BY-SA 3.0",
@@ -1816,7 +1816,7 @@ export const doughGuides = {
     {
       en: {
         heading: "Detailed method",
-        lead: `The calculator opens at 500 g flour, 62% hydration, 2% salt, and 0.8% yeast. That is 310 g water, 10 g salt, and 4 g yeast, 824 g of dough. The balls fields open at 8 rolls of 103 g.{{ifYeast}} Shape long rolls, proof them seam-side down, and bake until the crust can hold a filling.{{endYeast}} ${tail.en}`,
+        lead: `The calculator opens at 17.64 oz of flour, 62% hydration, 2% salt, and 0.8% yeast. That is 310 g water, 10 g salt, and 4 g yeast, 824 g of dough. The balls fields open at 8 rolls of 103 g.{{ifYeast}} Shape long rolls, proof them seam-side down, and bake until the crust can hold a filling.{{endYeast}} ${tail.en}`,
         alt: "A pile of long golden rolls with a soft split along the top.",
         licenseBefore: ", ",
         licenseLabel: "CC BY 2.0",
@@ -1880,7 +1880,7 @@ export const doughGuides = {
     {
       en: {
         heading: "Detailed method",
-        lead: `Salt is zero on purpose. The calculator opens at 500 g flour, 72% hydration, 20% starter, no salt, and no yeast. That is 360 g water and 100 g starter, 960 g of dough. The starter is itself 100% hydration, the same assumption used for effective hydration. The page shows 74.5% effective hydration. The balls fields open at 1 loaf of 960 g.{{ifStarter}} With no salt the rise runs faster, and the crust tastes of wheat.{{endStarter}} Leave the salt out. ${tail.en}`,
+        lead: `Salt is zero on purpose. The calculator opens at 17.64 oz of flour, 72% hydration, 20% starter, no salt, and no yeast. That is 360 g water and 100 g starter, 960 g of dough. The starter is itself 100% hydration, the same assumption used for effective hydration. The page shows 74.5% effective hydration. The balls fields open at 1 loaf of 960 g.{{ifStarter}} With no salt the rise runs faster, and the crust tastes of wheat.{{endStarter}} Leave the salt out. ${tail.en}`,
         alt: "Two rustic flour-dusted loaves with a crackled crust.",
         licenseBefore: ", ",
         licenseLabel: "CC BY 4.0",
@@ -1944,7 +1944,7 @@ export const doughGuides = {
     {
       en: {
         heading: "Detailed method",
-        lead: `This is the sourdough spelt, not the yeasted spelt loaf. The calculator opens at 500 g flour, 74% hydration, 20% starter, 2% salt, and no yeast. That is 370 g water, 100 g starter, and 10 g salt, 980 g of dough. The starter is itself 100% hydration, the same assumption used for effective hydration. The page shows 76.4% effective hydration. The balls fields open at 1 loaf of 980 g. Spelt stretches and then tears, so fold it gently and bake one tin loaf. Seeds, if you add them, are extra and are not in the gram total. The photo shows a seeded loaf. ${tail.en}`,
+        lead: `This is the sourdough spelt, not the yeasted spelt loaf. The calculator opens at 17.64 oz of flour, 74% hydration, 20% starter, 2% salt, and no yeast. That is 370 g water, 100 g starter, and 10 g salt, 980 g of dough. The starter is itself 100% hydration, the same assumption used for effective hydration. The page shows 76.4% effective hydration. The balls fields open at 1 loaf of 980 g. Spelt stretches and then tears, so fold it gently and bake one tin loaf. Seeds, if you add them, are extra and are not in the gram total. The photo shows a seeded loaf. ${tail.en}`,
         alt: "A sliced spelt tin loaf with a tan crumb and seeds in it.",
         licenseBefore: ", ",
         licenseLabel: "CC BY-SA 2.0",

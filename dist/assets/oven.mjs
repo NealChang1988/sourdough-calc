@@ -133,6 +133,38 @@ export function convertOven(raw, fallback = {}) {
   return finish({ parsed, exactC, exactF, chart, inputIsChart: Boolean(chart) });
 }
 
+function finiteCanonical(value) {
+  if (value == null || value === "") return null;
+  const n = Number(value);
+  return Number.isFinite(n) ? n : null;
+}
+
+export function cycleOvenUnit(state, targetUnit) {
+  const unit = targetUnit === "c" ? "c" : "f";
+  const text = String(state?.text ?? "");
+  const stored = finiteCanonical(state?.canonicalF);
+  if (!text.trim() && stored == null) {
+    return { canonicalF: null, unit, text: "", blank: true, error: null, hero: "—" };
+  }
+  let canonical = stored;
+  if (!Number.isFinite(canonical)) {
+    const parsed = parseOven(text, { unit: state?.unit || "f", oven: state?.oven || "conventional" });
+    if (!parsed.ok) {
+      return { canonicalF: null, unit: state?.unit || "f", text, blank: false, error: parsed.reason || "format" };
+    }
+    if (parsed.unit === "gas") {
+      return { canonicalF: null, unit: state?.unit || "f", text, blank: false, error: null, gas: true };
+    }
+    canonical = parsed.unit === "c" ? cToF(parsed.value) : parsed.value;
+  }
+  const display = unit === "c" ? fToC(canonical) : canonical;
+  return { canonicalF: canonical, unit, text: format1(display), blank: false, error: null };
+}
+
+export function blankOvenState(unit = "f") {
+  return { canonicalF: null, unit: unit === "c" ? "c" : "f", text: "", blank: true, error: null, hero: "—" };
+}
+
 function finish({ parsed, exactC, exactF, chart, inputIsChart }) {
   const gas = nearestGas(exactC);
   const fanC = exactC - 20;

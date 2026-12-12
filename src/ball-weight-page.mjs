@@ -41,8 +41,8 @@ function answers(lang) {
     };
   }
   return {
-    dough: `A 12-inch pizza needs about ${balls.neo.grams} g (${oz(balls.neo)} oz) of dough for Neapolitan style, about ${balls.ny.grams} g (${oz(balls.ny)} oz) for New York style, and about ${balls.thin.grams} g (${oz(balls.thin)} oz) for a thin, crispy crust. Thicker pan styles use more.`,
-    ounces: `About ${oz(balls.ny)} oz for New York, ${oz(balls.neo)} oz for Neapolitan, and ${oz(balls.thin)} oz for a thin, crispy crust. Those figures come from this page's size calculator at 12 inch and Standard thickness. A common range for a 12-inch pizza is in the table above (9–11 oz thin, 12–16 oz medium, 16–20+ oz thick). Style recipe calculators stay in grams.`,
+    dough: `A 12-inch pizza needs about ${oz(balls.neo)} oz (${balls.neo.grams} g) of dough for Neapolitan style, about ${oz(balls.ny)} oz (${balls.ny.grams} g) for New York style, and about ${oz(balls.thin)} oz (${balls.thin.grams} g) for a thin, crispy crust. Thicker pan styles use more.`,
+    ounces: `About ${oz(balls.ny)} oz for New York, ${oz(balls.neo)} oz for Neapolitan, and ${oz(balls.thin)} oz for a thin, crispy crust. Those figures come from this page's size calculator at 12 inch and Standard thickness. A common range for a 12-inch pizza is in the table above (9–11 oz thin, 12–16 oz medium, 16–20+ oz thick). The recipe calculators follow the same US or metric switch.`,
     grams: `About ${balls.ny.grams} g for New York, ${balls.neo.grams} g for Neapolitan, and ${balls.thin.grams} g for a thin, crispy crust.`,
   };
 }
@@ -90,7 +90,7 @@ function twelveInchBlock(lang) {
         : [
             "These ranges are a common starting guide for a 12-inch pizza, not a lock to one style.",
             "This page's size calculator already outputs both grams and ounces for the size and style you pick. At 12 inch and Standard thickness it currently gives about 8.8 oz (250 g) Neapolitan, 10.2 oz (289 g) New York, and 7.4 oz (208 g) thin crust — which can sit outside those common ranges, and that is all right.",
-            "The individual style recipe calculators use grams. This site's starting ball weights there are 250 g ≈ 8.8 oz (Neapolitan and Same-Day; a bit under the thin 9–11 oz range — raise the grams if you want to land in that band), 400 g ≈ 14.1 oz (New York, in the medium 12–16 oz range), and 450 g ≈ 15.9 oz (Sicilian), which is for a rectangular pan, not a 12-inch round. Conversion uses the same 28.35 g per ounce the size tool already uses. The figures 8.8, 14.1, and 15.9 are about.",
+            "The individual style recipe calculators follow the US or metric switch. This site's starting ball weights there are 8.8 oz (Neapolitan and Same-Day; a bit under the thin 9–11 oz range — raise the ball weight if you want to land in that band), 14.1 oz (New York, in the medium 12–16 oz range), and 15.9 oz (Sicilian), which is for a rectangular pan, not a 12-inch round. The figures 8.8, 14.1, and 15.9 are about.",
           ];
   const body = rows
     .map((cells) => `<tr>${cells.map((cell) => `<td>${escapeHtml(cell)}</td>`).join("")}</tr>`)
@@ -109,7 +109,7 @@ function ounceFaq(lang) {
   if (lang === "zh-tw") {
     return `<section class="faq"><h2>常見問題</h2><h3>這個計算器用盎司還是克？</h3><p>這一頁的尺寸計算器同時顯示克和盎司。紐約風、那不勒斯和其他風格的配方計算器按每個麵團球的克數計算。250 克大約 8.8 盎司；400 克大約 14.1 盎司。</p></section>`;
   }
-  return `<section class="faq"><h2>Questions</h2><h3>Does this calculator use ounces or grams?</h3><p>The size calculator on this page shows both grams and ounces. The style recipe calculators (New York, Neapolitan, and the others) use grams per dough ball. 250 g is about 8.8 oz; 400 g is about 14.1 oz.</p></section>`;
+  return `<section class="faq"><h2>Questions</h2><h3>Does this calculator use ounces or grams?</h3><p>The size calculator on this page shows ounces first, with grams beside them. The unit switch also changes the recipe calculators. 8.8 oz is about 250 g; 14.1 oz is about 400 g.</p></section>`;
 }
 
 function chartHtml(lang) {
@@ -122,7 +122,7 @@ function chartHtml(lang) {
           : lang === "zh-tw"
             ? `${row.inches} 吋（約 ${row.cmAbout} 公分）`
             : `${row.inches} in (≈${row.cmAbout} cm)`;
-      const cell = (ball) => `${formatGrams(ball.grams)} g / ${oz(ball)} oz`;
+      const cell = (ball) => `${oz(ball)} oz / ${formatGrams(ball.grams)} g`;
       return `<tr><td>${escapeHtml(diameter)}</td><td>${cell(row.neo)}</td><td>${cell(row.ny)}</td><td>${cell(row.thin)}</td></tr>`;
     })
     .join("");
