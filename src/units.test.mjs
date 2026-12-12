@@ -20,6 +20,7 @@ import {
   parseLocalizedNumber,
   parseWeightInput,
   poundsToGrams,
+  shareStandardAction,
   shouldShowFieldError,
 } from "./units.mjs";
 
@@ -97,6 +98,17 @@ test("weight fields normalize fullwidth digits and refuse a mismatched unit", ()
   assert.equal(kilos.display, "1000");
   assert.equal(parseWeightInput("17.64 oz", "us").grams, ouncesToGrams(17.64));
   assert.equal(parseLocalizedNumber("５００", "us"), 500);
+});
+
+test("a shared UK cup standard is not replaced by the global unit", () => {
+  const uk = new URLSearchParams("unit=us&system=uk&amount=1");
+  assert.equal(shareStandardAction(uk), "keep");
+  const spoon = new URLSearchParams("unit=metric&spoon=us");
+  assert.equal(shareStandardAction(spoon), "us");
+  const metric = new URLSearchParams("unit=us&system=metric");
+  assert.equal(shareStandardAction(metric), "metric");
+  const unitOnly = new URLSearchParams("unit=metric&amount=250");
+  assert.equal(shareStandardAction(unitOnly), "metric");
 });
 
 test("recipe text keeps a single page url", () => {

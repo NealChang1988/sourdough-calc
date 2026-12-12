@@ -87,6 +87,13 @@ export function formatLength(n) {
   return Number.isInteger(rounded) ? String(rounded) : String(rounded);
 }
 
+export function shareStandardAction(params) {
+  const named = params.get("system") || params.get("spoon") || "";
+  if (named === "us" || named === "metric") return named;
+  if (named) return "keep";
+  return params.get("unit") === "metric" ? "metric" : "us";
+}
+
 export function normalizeWidth(value) {
   return String(value ?? "").replaceAll("\u3000", " ").replace(/[\uFF01-\uFF5E]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0xfee0));
 }

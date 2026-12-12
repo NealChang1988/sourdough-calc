@@ -6,6 +6,7 @@ import {
   inchesToCm,
   ouncesToGrams,
   parseLocalizedNumber,
+  shareStandardAction,
 } from "./units.mjs";
 
 const UNIT_KEY = "doughcalc.unit";
@@ -289,11 +290,15 @@ function bindPlainTools() {
   const share = new URLSearchParams(location.search);
   if (share.has("unit")) {
     const unit = share.get("unit") === "metric" ? "metric" : "us";
+    const action = shareStandardAction(share);
     localStorage.setItem(UNIT_KEY, unit);
-    markUnit(unit);
     applyFields(Object.fromEntries(share.entries()), { trustOvenAmount: true });
-    setStandard(unit);
-    markUnit(unit);
+    if (action === "keep") {
+      for (const button of document.querySelectorAll("[data-set-unit]")) button.setAttribute("aria-pressed", "false");
+    } else {
+      setStandard(action);
+      markUnit(action);
+    }
   } else {
     const raw = localStorage.getItem(storageKey());
     if (raw) {
