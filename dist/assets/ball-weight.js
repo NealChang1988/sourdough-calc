@@ -2,6 +2,9 @@ import {
   FACTORS,
   MAX_ROWS,
   TEXT,
+  ballQuery,
+  ballStateFromQuery,
+  ballSummary,
   compactApply,
   computePlan,
   convertLengthText,
@@ -91,6 +94,43 @@ function initTool(form) {
     };
   }
 
+  function applyShared(state) {
+    for (const [name, value] of [
+      ["bw-unit", state.len],
+      ["bw-style", state.style],
+      ["bw-thickness", state.thickness],
+      ["bw-weight-unit", state.knownUnit],
+    ]) {
+      const radio = form.querySelector(`input[name="${name}"][value="${value}"]`);
+      if (radio) radio.checked = true;
+    }
+    const custom = form.querySelector("[data-custom-tf]");
+    const known = form.querySelector("[data-known]");
+    const reference = form.querySelector("[data-reference]");
+    if (custom) custom.value = state.customTf || "";
+    if (known) known.value = state.knownWeight || "";
+    if (reference) reference.value = state.referenceSize || "";
+    const host = form.querySelector("#bw-rows");
+    const proto = host.querySelector("[data-row]");
+    const clones = state.rows.map((row) => {
+      const clone = proto.cloneNode(true);
+      clone.querySelector("[data-size]").value = row.size || "";
+      clone.querySelector("[data-width]").value = row.width || "";
+      clone.querySelector("[data-count]").value = row.count || "";
+      return clone;
+    });
+    host.replaceChildren(...clones);
+    const unit = state.unit === "metric" ? "metric" : "us";
+    try {
+      localStorage.setItem("doughcalc.unit", unit);
+    } catch {
+      /* storage can be unavailable */
+    }
+    document.documentElement.dataset.unit = unit;
+    if (document.body) document.body.dataset.unit = unit;
+    form.dataset.share = "1";
+  }
+
   function restore() {
     let data = null;
     try {
@@ -170,6 +210,14 @@ function initTool(form) {
       handoff.textContent = plan.button;
     }
     sicilianButton.hidden = plan.error !== "rect";
+    const summary = document.querySelector("#bw-summary") || document.createElement("textarea");
+    summary.id = "bw-summary";
+    summary.hidden = true;
+    summary.readOnly = true;
+    if (!summary.parentElement) form.appendChild(summary);
+    summary.value = ballSummary(input);
+    const globalUnit = document.documentElement.dataset.unit === "metric" ? "metric" : "us";
+    form.dataset.shareQuery = ballQuery(input, globalUnit).toString();
   }
 
   function render() {
@@ -279,7 +327,9 @@ function initTool(form) {
       }, 1600);
     }
   });
-  restore();
+  const shared = ballStateFromQuery(location.search);
+  if (shared) applyShared(shared);
+  else restore();
   lengthUnit = form.querySelector('input[name="bw-unit"]:checked')?.value === "cm" ? "cm" : "in";
   render();
 }

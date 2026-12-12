@@ -49,8 +49,6 @@
 <div class="tool-corner">
 <p class="save-note">Settings are saved automatically on this device.</p>
 <div class="actions">
-<button type="button" data-set-unit="us" aria-pressed="true">US (oz, °F)</button>
-<button type="button" class="secondary" data-set-unit="metric" aria-pressed="false">Metric (g, °C)</button>
 <button type="button" id="clear-inputs" class="secondary">Clear</button>
 <button type="button" id="reset-defaults" class="secondary">Reset defaults</button>
 </div>
@@ -80,6 +78,11 @@
 <label class="field"><span class="label">New pan</span><input name="to-a" inputmode="decimal" value="13"></label>
 <label class="field" data-rect="to"><span class="label">×</span><input name="to-b" inputmode="decimal" value="9"></label>
 </div>
+<input type="hidden" name="fromShape" value="round">
+<input type="hidden" name="fromUnit" value="in">
+<input type="hidden" name="toShape" value="rect">
+<input type="hidden" name="toUnit" value="in">
+<input type="hidden" name="scaleMode" value="multiplier">
 </form>
 <section class="card result" aria-live="polite">
 <h2>Result</h2>

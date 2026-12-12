@@ -592,6 +592,20 @@ export function scaleRecipe(text, factor) {
   return { ok: true, lines: rows.map((row) => scaleLine(row, factor)) };
 }
 
+export function preferSavedScaleMode(mode) {
+  return mode === "multiplier" || mode === "servings" || mode === "pan" ? mode : "";
+}
+
+export function factorForMode(state) {
+  const mode = preferSavedScaleMode(state.mode) || "multiplier";
+  if (mode === "servings") return checkServings(state.original, state.needed);
+  if (mode === "pan") {
+    if (!checkPan(state.from).ok || !checkPan(state.to).ok) return { ok: false, reason: "pan" };
+    return { ok: true, factor: panFactor(state.from, state.to) };
+  }
+  return checkMultiplier(state.multiplier);
+}
+
 export function checkMultiplier(value) {
   if (!(value >= 0.1 && value <= 20)) return { ok: false, reason: "multiplier" };
   return { ok: true, factor: value };

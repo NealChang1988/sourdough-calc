@@ -930,5 +930,93 @@ export function compactApply(state, sizeText) {
   };
 }
 
+function summaryWeight(lang, grams, ounces, lead) {
+  const shownGrams = formatGrams(grams);
+  const shownOz = Number(ounces).toFixed(1);
+  if (lang === "en" && lead === "oz") return `${shownOz} oz (${shownGrams} g)`;
+  if (lang === "en") return `${shownGrams} g (${shownOz} oz)`;
+  return `${shownGrams} 克（${shownOz} 盎司）`;
+}
+
+export function ballQuery(input, globalUnit = "us") {
+  const params = new URLSearchParams();
+  params.set("bw", "1");
+  params.set("unit", globalUnit === "metric" ? "metric" : "us");
+  params.set("len", input.unit === "cm" ? "cm" : "in");
+  params.set("style", input.style || "new-york");
+  params.set("thick", input.thickness || "standard");
+  params.set("tf", input.customTf || "");
+  params.set("known", input.knownWeight || "");
+  params.set("wunit", input.knownUnit === "oz" ? "oz" : "g");
+  params.set("ref", input.referenceSize || "");
+  const rows = input.rows?.length ? input.rows : [{ size: "", width: "", count: "" }];
+  const kept = rows.slice(0, MAX_ROWS);
+  params.set("rows", String(kept.length));
+  kept.forEach((row, index) => {
+    params.set(`s${index}`, row.size || "");
+    params.set(`w${index}`, row.width || "");
+    params.set(`c${index}`, row.count || "");
+  });
+  return params;
+}
+
+export function ballStateFromQuery(search) {
+  const text = String(search ?? "");
+  const params = new URLSearchParams(text.startsWith("?") ? text.slice(1) : text);
+  if (params.get("bw") !== "1") return null;
+  const count = Math.min(MAX_ROWS, Math.max(1, Number(params.get("rows")) || 1));
+  const rows = [];
+  for (let index = 0; index < count; index += 1) {
+    rows.push({
+      size: params.get(`s${index}`) ?? "",
+      width: params.get(`w${index}`) ?? "",
+      count: params.get(`c${index}`) ?? "",
+    });
+  }
+  const style = STYLE_IDS.includes(params.get("style")) ? params.get("style") : "new-york";
+  const thick = params.get("thick");
+  const thickness = thick === "thinner" || thick === "standard" || thick === "thicker" ? thick : "standard";
+  return {
+    unit: params.get("unit") === "metric" ? "metric" : "us",
+    len: params.get("len") === "cm" ? "cm" : "in",
+    style,
+    thickness,
+    customTf: params.get("tf") ?? "",
+    knownWeight: params.get("known") ?? "",
+    knownUnit: params.get("wunit") === "oz" ? "oz" : "g",
+    referenceSize: params.get("ref") ?? "",
+    rows,
+  };
+}
+
+export function ballSummary(input) {
+  const lang = TEXT[input.lang] ? input.lang : "en";
+  const copy = TEXT[lang];
+  const unitName = input.unit === "cm" ? copy.cm : copy.in;
+  const plan = computePlan({ ...input, lang });
+  const lines = [`${copy.style}${copy.colon}${copy.styleName[input.style] || input.style}`];
+  if (input.style === "own") {
+    lines.push(`${copy.known}${copy.colon}${input.knownWeight || ""} ${input.knownUnit || "g"}`.trim());
+    lines.push(`${copy.knownSize}${copy.colon}${input.referenceSize || ""} ${unitName}`.trim());
+  } else if (String(input.customTf || "").trim()) {
+    lines.push(`${copy.custom}${copy.colon}${String(input.customTf).trim()}`);
+  } else {
+    lines.push(`${copy.thickness}${copy.colon}${copy.thicknessName[input.thickness] || input.thickness}`);
+  }
+  for (const row of input.rows || []) {
+    const width = String(row.width || "").trim();
+    const size = `${row.size || ""}${width ? ` × ${width}` : ""} ${unitName}`.trim();
+    lines.push(`${copy.diameter}${copy.colon}${size}`);
+    lines.push(`${copy.count}${copy.colon}${row.count || ""}`);
+  }
+  if (!plan.ok) return lines.join("\n");
+  plan.rows.forEach((row) => {
+    lines.push(`${copy.doughBall}${copy.colon}${summaryWeight(lang, row.grams, row.ounces, plan.lead)}`);
+  });
+  lines.push(`${copy.ballCount}${copy.colon}${plan.totalBalls}`);
+  lines.push(`${copy.totalDough}${copy.colon}${summaryWeight(lang, plan.totalGrams, plan.totalOz, plan.lead)}`);
+  return lines.join("\n");
+}
+
 export const WIDGET_STYLES = new Set(["neapolitan", "new-york", "thin-crust", "sicilian"]);
 export const LINK_STYLES = new Set(["roman-pan", "sourdough", "same-day", "cold-ferment"]);

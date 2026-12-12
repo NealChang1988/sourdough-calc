@@ -1,6 +1,6 @@
 import { toHalfWidth } from "./formula.mjs";
 import { noteText, reasonText, sampleFor, scaleCopy, statusText } from "./scale-copy.mjs";
-import { checkMultiplier, checkPan, checkServings, formatFactor, panFactor, scaleRecipe } from "./scale.mjs";
+import { factorForMode, formatFactor, preferSavedScaleMode, scaleRecipe } from "./scale.mjs";
 
 const lang =
   document.documentElement.lang === "zh-CN" ? "zh-cn" : document.documentElement.lang === "zh-TW" ? "zh-tw" : "en";
@@ -31,12 +31,38 @@ function press(selector, value, attr) {
   }
 }
 
-function showMode(mode) {
-  form.dataset.mode = mode;
-  press("[data-mode]", mode, "data-mode");
-  for (const panel of form.querySelectorAll("[data-panel]")) {
-    panel.hidden = panel.dataset.panel !== mode;
+function rememberChoices() {
+  const mode = preferSavedScaleMode(form.dataset.mode) || "multiplier";
+  const hiddenMode = form.querySelector("[name=scaleMode]");
+  if (hiddenMode) hiddenMode.value = mode;
+  for (const which of ["from", "to"]) {
+    const shape = form.querySelector(`[data-shape="${which}"][aria-pressed="true"]`)?.dataset.value;
+    const unit = form.querySelector(`[data-unit="${which}"][aria-pressed="true"]`)?.dataset.value;
+    const shapeInput = form.querySelector(`[name="${which}Shape"]`);
+    const unitInput = form.querySelector(`[name="${which}Unit"]`);
+    if (shapeInput && shape) shapeInput.value = shape;
+    if (unitInput && unit) unitInput.value = unit;
   }
+}
+
+function applyNamedChoice(name, value) {
+  const which = name.startsWith("from") ? "from" : "to";
+  const kind = name.endsWith("Shape") ? "shape" : "unit";
+  const attr = kind === "shape" ? "data-shape" : "data-unit";
+  for (const item of form.querySelectorAll(`[${attr}="${which}"]`)) {
+    item.setAttribute("aria-pressed", item.dataset.value === value ? "true" : "false");
+  }
+  if (kind === "shape") syncRect(which);
+}
+
+function showMode(mode) {
+  const next = preferSavedScaleMode(mode) || "multiplier";
+  form.dataset.mode = next;
+  press("[data-mode]", next, "data-mode");
+  for (const panel of form.querySelectorAll("[data-panel]")) {
+    panel.hidden = panel.dataset.panel !== next;
+  }
+  rememberChoices();
 }
 
 function readPan(which) {
@@ -57,15 +83,14 @@ function syncRect(which) {
 }
 
 function currentFactor() {
-  const mode = form.dataset.mode || "multiplier";
-  if (mode === "servings") return checkServings(readNumber(original.value), readNumber(needed.value));
-  if (mode === "pan") {
-    const from = readPan("from");
-    const to = readPan("to");
-    if (!checkPan(from).ok || !checkPan(to).ok) return { ok: false, reason: "pan" };
-    return { ok: true, factor: panFactor(from, to) };
-  }
-  return checkMultiplier(readNumber(multiplier.value));
+  return factorForMode({
+    mode: form.dataset.mode || "multiplier",
+    multiplier: readNumber(multiplier.value),
+    original: readNumber(original.value),
+    needed: readNumber(needed.value),
+    from: readPan("from"),
+    to: readPan("to"),
+  });
 }
 
 function escapeHtml(value) {
@@ -124,14 +149,14 @@ for (const button of form.querySelectorAll("[data-mode]")) {
   button.addEventListener("click", () => {
     showMode(button.dataset.mode);
     update();
+    form.dispatchEvent(new Event("input", { bubbles: true }));
   });
 }
 
 for (const button of form.querySelectorAll("[data-shortcut]")) {
   button.addEventListener("click", () => {
-    showMode("multiplier");
     multiplier.value = button.dataset.shortcut;
-    update();
+    multiplier.dispatchEvent(new Event("input", { bubbles: true }));
   });
 }
 
@@ -145,12 +170,16 @@ for (const button of form.querySelectorAll("[data-shape], [data-unit]")) {
     if (button.dataset.shape) syncRect(which);
     showMode("pan");
     update();
+    form.dispatchEvent(new Event("input", { bubbles: true }));
   });
 }
 
 for (const input of form.querySelectorAll("input")) {
   input.addEventListener("input", () => {
-    if (input.name === "multiplier") showMode("multiplier");
+    if (input.name === "scaleMode") showMode(input.value);
+    else if (input.name === "fromShape" || input.name === "toShape" || input.name === "fromUnit" || input.name === "toUnit") {
+      applyNamedChoice(input.name, input.value);
+    } else if (input.name === "multiplier") showMode("multiplier");
     else if (input.name === "original" || input.name === "needed") showMode("servings");
     else showMode("pan");
     update();
@@ -189,6 +218,7 @@ document.querySelector("#reset").addEventListener("click", () => {
   }
   showMode("multiplier");
   update();
+  form.dispatchEvent(new Event("input", { bubbles: true }));
 });
 
 copyButton.addEventListener("click", async () => {

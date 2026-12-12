@@ -6,6 +6,7 @@ import {
   inchesToCm,
   ouncesToGrams,
   parseLocalizedNumber,
+  shareStandardAction,
 } from "./units.mjs";
 
 const UNIT_KEY = "doughcalc.unit";
@@ -36,6 +37,11 @@ function syncOven(unit) {
 function syncBall(unit) {
   const form = document.querySelector("#ball-weight");
   if (!form) return;
+  if (form.dataset.share === "1") {
+    delete form.dataset.share;
+    form.dispatchEvent(new CustomEvent("doughcalc-ball-render"));
+    return;
+  }
   const wantLen = unit === "us" ? "in" : "cm";
   const wantWeight = unit === "us" ? "oz" : "g";
   const length = form.querySelector('input[name="bw-unit"]:checked');
@@ -164,9 +170,10 @@ function bindShare() {
   }
   document.querySelector("#print-page")?.addEventListener("click", () => window.print());
   document.querySelector("#copy-recipe")?.addEventListener("click", async () => {
+    const summary = document.querySelector("#bw-summary")?.value?.trim() || "";
     const hero = document.querySelector("#out-main")?.textContent?.trim() || "";
     const title = document.querySelector("h1")?.textContent?.trim() || document.title;
-    const text = appendPageUrl([title, hero].filter(Boolean).join("\n"), pageUrl);
+    const text = appendPageUrl([title, summary || hero].filter(Boolean).join("\n"), pageUrl);
     try {
       await navigator.clipboard.writeText(text);
     } catch {
@@ -253,13 +260,45 @@ function applyFields(data, options = {}) {
   document.dispatchEvent(new CustomEvent("doughcalc-oven-sync", { detail: data.unit === "metric" ? "metric" : currentUnit() }));
 }
 
+function checkedStandard() {
+  const radio = document.querySelector('main input[name="system"]:checked, main input[name="spoon"]:checked');
+  if (!radio) return "";
+  if (radio.value === "us" || radio.value === "metric") return radio.value;
+  return "other";
+}
+
+function setStandard(unit) {
+  const value = unit === "metric" ? "metric" : "us";
+  const radio = document.querySelector(`main input[name="system"][value="${value}"], main input[name="spoon"][value="${value}"]`);
+  if (!radio || radio.checked) return;
+  radio.checked = true;
+  radio.dispatchEvent(new Event("change", { bubbles: true }));
+}
+
+function alignStandardButtons() {
+  const standard = checkedStandard();
+  if (!standard) return;
+  if (standard === "other") {
+    for (const button of document.querySelectorAll("[data-set-unit]")) button.setAttribute("aria-pressed", "false");
+    return;
+  }
+  localStorage.setItem(UNIT_KEY, standard);
+  markUnit(standard);
+}
+
 function bindPlainTools() {
   const share = new URLSearchParams(location.search);
   if (share.has("unit")) {
     const unit = share.get("unit") === "metric" ? "metric" : "us";
+    const action = shareStandardAction(share);
     localStorage.setItem(UNIT_KEY, unit);
-    markUnit(unit);
     applyFields(Object.fromEntries(share.entries()), { trustOvenAmount: true });
+    if (action === "keep") {
+      for (const button of document.querySelectorAll("[data-set-unit]")) button.setAttribute("aria-pressed", "false");
+    } else {
+      setStandard(action);
+      markUnit(action);
+    }
   } else {
     const raw = localStorage.getItem(storageKey());
     if (raw) {
@@ -268,7 +307,12 @@ function bindPlainTools() {
       } catch {
         /* ignore broken storage */
       }
-    }
+      const standard = checkedStandard();
+      if (standard === "us" || standard === "metric") markUnit(standard);
+      else if (standard === "other") {
+        for (const button of document.querySelectorAll("[data-set-unit]")) button.setAttribute("aria-pressed", "false");
+      } else setStandard(currentUnit());
+    } else setStandard(currentUnit());
   }
   const save = () => localStorage.setItem(storageKey(), JSON.stringify(collectFields()));
   document.querySelector("main")?.addEventListener("input", save);
@@ -277,13 +321,18 @@ function bindPlainTools() {
     button.addEventListener("click", (event) => {
       const next = event.currentTarget.getAttribute("data-set-unit") === "metric" ? "metric" : "us";
       const prev = currentUnit();
-      if (prev === next) return;
-      localStorage.setItem(UNIT_KEY, next);
-      markUnit(next);
-      document.dispatchEvent(new CustomEvent("doughcalc-unit", { detail: next }));
+      if (prev !== next) {
+        localStorage.setItem(UNIT_KEY, next);
+        markUnit(next);
+        document.dispatchEvent(new CustomEvent("doughcalc-unit", { detail: next }));
+      }
+      setStandard(next);
       save();
     });
   }
+  document.querySelector("main")?.addEventListener("change", (event) => {
+    if (event.target?.name === "system" || event.target?.name === "spoon") alignStandardButtons();
+  });
   document.querySelector("#clear-inputs")?.addEventListener("click", () => {
     for (const el of document.querySelectorAll("main input[type='text'], main input[type='search'], main input:not([type]), main textarea")) {
       if (el.id === "tool-search") continue;
@@ -317,8 +366,14 @@ function bindPlainTools() {
   });
   document.querySelector("#copy-link")?.addEventListener("click", async () => {
     const url = new URL(location.pathname, location.origin);
-    const fields = collectFields();
-    for (const [key, value] of Object.entries(fields)) url.searchParams.set(key, value);
+    const ballQueryText = document.querySelector("#ball-weight")?.dataset.shareQuery;
+    if (ballQueryText) {
+      const params = new URLSearchParams(ballQueryText);
+      for (const [key, value] of params) url.searchParams.set(key, value);
+    } else {
+      const fields = collectFields();
+      for (const [key, value] of Object.entries(fields)) url.searchParams.set(key, value);
+    }
     try {
       await navigator.clipboard.writeText(url.href);
     } catch {

@@ -57,13 +57,16 @@ export function renderHeader(lang, currentPath) {
 </header>`;
 }
 
-export function renderToolCorner() {
+export function renderToolCorner(options = {}) {
+  const units = options.units === false
+    ? ""
+    : `<button type="button" data-set-unit="us" aria-pressed="true">US (oz, °F)</button>
+<button type="button" class="secondary" data-set-unit="metric" aria-pressed="false">Metric (g, °C)</button>
+`;
   return `<div class="tool-corner">
 <p class="save-note">Settings are saved automatically on this device.</p>
 <div class="actions">
-<button type="button" data-set-unit="us" aria-pressed="true">US (oz, °F)</button>
-<button type="button" class="secondary" data-set-unit="metric" aria-pressed="false">Metric (g, °C)</button>
-<button type="button" id="clear-inputs" class="secondary">Clear</button>
+${units}<button type="button" id="clear-inputs" class="secondary">Clear</button>
 <button type="button" id="reset-defaults" class="secondary">Reset defaults</button>
 </div>
 </div>`;

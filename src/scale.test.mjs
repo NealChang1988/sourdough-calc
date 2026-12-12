@@ -7,8 +7,10 @@ import {
   checkMultiplier,
   checkPan,
   checkServings,
+  factorForMode,
   formatFactor,
   panFactor,
+  preferSavedScaleMode,
   round6to13,
   round9to13,
   scaleLine,
@@ -91,6 +93,30 @@ test("blank recipes are quiet and over-limit input does not scale", () => {
   assert.equal(scaleRecipe(`${"flour\n".repeat(201)}`, 1.5).ok, false);
   assert.equal(scaleRecipe("a".repeat(20001), 1.5).ok, false);
   assert.equal(formatFactor(checkServings(12, 6).factor), "0.500");
+});
+
+test("a saved multiplier stays a multiplier when pan fields are also present", () => {
+  const state = {
+    mode: "multiplier",
+    multiplier: 2,
+    original: 12,
+    needed: 18,
+    from: { shape: "round", unit: "in", a: 9, b: Number.NaN },
+    to: { shape: "rect", unit: "in", a: 13, b: 9 },
+  };
+  assert.equal(preferSavedScaleMode("multiplier"), "multiplier");
+  assert.equal(factorForMode(state).factor, 2);
+  assert.equal(formatFactor(factorForMode({ ...state, mode: "pan" }).factor), "1.839");
+  assert.notEqual(formatFactor(factorForMode(state).factor), "1.839");
+  const html = renderPage(page, "en");
+  const scaleModeAt = html.indexOf('name="scaleMode"');
+  const toBAt = html.indexOf('name="to-b"');
+  const recipeAt = html.indexOf('name="recipe"');
+  assert.ok(toBAt > 0 && scaleModeAt > toBAt);
+  assert.ok(recipeAt > scaleModeAt);
+  assert.match(html, /name="scaleMode" value="multiplier"/);
+  assert.match(html, /name="fromShape"/);
+  assert.match(html, /name="toUnit"/);
 });
 
 test("the scaler page uses the approved titles and keeps the first answer", () => {
