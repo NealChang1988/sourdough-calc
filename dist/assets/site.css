@@ -248,8 +248,10 @@ button[data-set-unit] { background: transparent; color: var(--accent); }
 button[data-set-unit][aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
 @media (max-width: 26rem) {
   .site-header { padding: 0.2rem 0; }
-  main { display: flex; flex-direction: column; }
-  main > p { order: 1; }
+  main:is(:has(#calc), :has(#ball-weight), :has(.cups-tool)) { display: flex; flex-direction: column; }
+  main:is(:has(#calc), :has(#ball-weight), :has(.cups-tool)) > p:not(.standard-hint) { order: 1; }
+  main:is(:has(#calc), :has(#ball-weight), :has(.cups-tool)) > :is(section:not(.result):not(.ball-weight), .directory),
+  main:is(:has(#calc), :has(#ball-weight), :has(.cups-tool)) > p.standard-hint { order: 2; }
   .crumb { margin: 0; line-height: 1.2; }
   h1 { font-size: 1.35rem; margin: 0.1rem 0 0.25rem; }
   .tool-corner { margin: 0.1rem 0 0.2rem; }

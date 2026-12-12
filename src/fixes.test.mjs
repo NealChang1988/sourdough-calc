@@ -82,6 +82,9 @@ test("home and hydration show the flour field before the featured cards and the 
   assert.ok(hydrationFlour > 0 && hydrationIntro > hydrationFlour);
   assert.match(hydration, /class="fold-calc"/);
   assert.match(css, /form#calc,\s*#ball-weight/);
+  assert.match(css, /main:is\(:has\(#calc\), :has\(#ball-weight\), :has\(\.cups-tool\)\) > p:not\(\.standard-hint\) \{ order: 1; \}/);
+  assert.match(css, /section:not\(\.result\):not\(\.ball-weight\)/);
+  assert.doesNotMatch(css, /(?:^|\n)\s*main > p \{ order: 1; \}/);
 });
 
 test("bread dough is a directory without calculator controls", () => {
