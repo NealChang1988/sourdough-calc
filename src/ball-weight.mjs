@@ -91,7 +91,7 @@ const en = {
   copyFail: "Select the text and copy it",
   useSicilian: "Use Sicilian pan",
   mixedNote:
-    "When sizes are mixed, the recipe uses the average grams per ball; divide the actual balls using the rows above.",
+    "When sizes are mixed, the recipe uses the average ball weight; divide the actual balls using the rows above.",
   customSentence:
     "Custom thickness factor. Ounces of dough per square inch of pizza; this replaces the thinner, standard, and thicker choices.",
   ownExplain: "Ounces of dough per square inch of the pizza you measured.",
@@ -145,9 +145,9 @@ const en = {
     "need-rect": "Enter a length and a width, such as 9x13.",
     decimal: "Use a decimal point, for example 12.5.",
   },
-  widgetSummary: "Not sure how many grams per ball? Set it from pizza size",
+  widgetSummary: "Not sure about the ball weight? Set it from pizza size",
   widgetLink: "Other sizes, pans, or mixed batches →",
-  guideBefore: "Not sure how many grams per ball?",
+  guideBefore: "Not sure about the ball weight?",
   guideLink: "Dough ball weight by pizza size",
   oven: "Oven",
   chartTitle: "Pizza dough ball size by pizza diameter",
@@ -678,6 +678,16 @@ function sentenceFor(lang, style, kind, tf) {
   if (kind === "own") return `${copy.yourFactor}${copy.colon}${tf.toFixed(4)} oz/in². ${copy.ownExplain}`;
   const placeKey = kind === "thinner" ? "lowEnd" : kind === "thicker" ? "highEnd" : standardPlace(style);
   return copy.rangeSentence.replace("{place}", copy[placeKey]).replace("{range}", factorRange(style));
+}
+
+export function convertLengthText(text, fromUnit, toUnit) {
+  const raw = String(text ?? "").trim();
+  if (!raw || fromUnit === toUnit) return String(text ?? "");
+  const n = Number(raw);
+  if (!Number.isFinite(n)) return String(text ?? "");
+  const converted = toUnit === "cm" ? n * CM_PER_IN : n / CM_PER_IN;
+  const rounded = Math.round((converted + Math.sign(converted || 1) * 1e-10) * 100) / 100;
+  return Number.isInteger(rounded) ? String(rounded) : String(rounded);
 }
 
 export function fieldLabel(lang, kind, unit) {

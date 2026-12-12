@@ -41,7 +41,7 @@ function answers(lang) {
     };
   }
   return {
-    dough: `A 12-inch pizza needs about ${balls.neo.grams} g (${oz(balls.neo)} oz) of dough for Neapolitan style, about ${balls.ny.grams} g (${oz(balls.ny)} oz) for New York style, and about ${balls.thin.grams} g (${oz(balls.thin)} oz) for a thin, crispy crust. Thicker pan styles use more.`,
+    dough: `A 12-inch pizza needs about ${oz(balls.neo)} oz (${balls.neo.grams} g) of dough for Neapolitan style, about ${oz(balls.ny)} oz (${balls.ny.grams} g) for New York style, and about ${oz(balls.thin)} oz (${balls.thin.grams} g) for a thin, crispy crust. Thicker pan styles use more.`,
     ounces: `About ${oz(balls.ny)} oz for New York, ${oz(balls.neo)} oz for Neapolitan, and ${oz(balls.thin)} oz for a thin, crispy crust. Those figures come from this page's size calculator at 12 inch and Standard thickness. A common range for a 12-inch pizza is in the table above (9–11 oz thin, 12–16 oz medium, 16–20+ oz thick). The recipe calculators follow the same US or metric switch.`,
     grams: `About ${balls.ny.grams} g for New York, ${balls.neo.grams} g for Neapolitan, and ${balls.thin.grams} g for a thin, crispy crust.`,
   };
@@ -90,7 +90,7 @@ function twelveInchBlock(lang) {
         : [
             "These ranges are a common starting guide for a 12-inch pizza, not a lock to one style.",
             "This page's size calculator already outputs both grams and ounces for the size and style you pick. At 12 inch and Standard thickness it currently gives about 8.8 oz (250 g) Neapolitan, 10.2 oz (289 g) New York, and 7.4 oz (208 g) thin crust — which can sit outside those common ranges, and that is all right.",
-            "The individual style recipe calculators use grams. This site's starting ball weights there are 250 g ≈ 8.8 oz (Neapolitan and Same-Day; a bit under the thin 9–11 oz range — raise the grams if you want to land in that band), 400 g ≈ 14.1 oz (New York, in the medium 12–16 oz range), and 450 g ≈ 15.9 oz (Sicilian), which is for a rectangular pan, not a 12-inch round. Conversion uses the same 28.35 g per ounce the size tool already uses. The figures 8.8, 14.1, and 15.9 are about.",
+            "The individual style recipe calculators follow the US or metric switch. This site's starting ball weights there are 8.8 oz (Neapolitan and Same-Day; a bit under the thin 9–11 oz range — raise the ball weight if you want to land in that band), 14.1 oz (New York, in the medium 12–16 oz range), and 15.9 oz (Sicilian), which is for a rectangular pan, not a 12-inch round. The figures 8.8, 14.1, and 15.9 are about.",
           ];
   const body = rows
     .map((cells) => `<tr>${cells.map((cell) => `<td>${escapeHtml(cell)}</td>`).join("")}</tr>`)

@@ -42,7 +42,7 @@ const en = {
   yeast: "Yeast",
   yeastHint: "Optional. Use 0 when the dough has no added yeast.",
   balls: "Dough balls",
-  perBall: "Grams per ball",
+  perBall: "Ball weight",
   water: "Water",
   total: "Total dough",
   grams: "g",
@@ -90,7 +90,7 @@ const en = {
         "Free online sourdough hydration calculator. Enter flour, water, and starter to see baker's hydration and effective hydration that includes the starter (500 g flour + 350 g water + 100 g of 100% starter = 72.7%). A common starting range is 65–72%; 75–85%+ is a wetter dough.",
       intro: [
         "Hydration is water weight divided by the flour you weigh out. At 65% the dough is soft and shapes into an even sandwich loaf. At 70% and 75% it slumps and opens into a country crumb if you fold it early. At 80% it is wet, closer to ciabatta, and strength comes from folds rather than kneading.",
-        "This page is the calculator. It opens at 500 g flour, 70% water, 20% starter, and 2% salt, and the effective hydration is 72.7% once the starter is included. Change any field. The 65%, 70%, 75%, and 80% pages stay linked below.",
+        "This page is the calculator. It opens at 17.64 oz of flour, 70% water, 20% starter, and 2% salt, and the effective hydration is 72.7% once the starter is included. Change any field. The 65%, 70%, 75%, and 80% pages stay linked below.",
       ],
       faq: [
         {
@@ -114,7 +114,7 @@ const en = {
       description:
         "How many ounces of dough for a 12-inch pizza? A common range is 9–11 oz for thin, 12–16 oz for medium, and 16–20+ oz for thick. This page's size calculator gives dough ball weight in grams and ounces. Style recipe calculators follow the US or metric switch (250 g is about 8.8 oz; 400 g is about 14.1 oz).",
       intro:
-        "Each style has its own hydration, salt, and yeast, and sourdough pizza uses starter instead of yeast. Ball weight starts at the size that style usually uses, from a small Neapolitan pie to a larger New York round or a pan portion. Change the ball count and the grams per ball on the page. The calculator solves the flour from that total.",
+        "Each style has its own hydration, salt, and yeast, and sourdough pizza uses starter instead of yeast. Ball weight starts at the size that style usually uses, from a small Neapolitan pie to a larger New York round or a pan portion. Change the ball count and the ball weight on the page. The calculator solves the flour from that total.",
     },
     bread: {
       slug: "bread-dough",

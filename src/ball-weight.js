@@ -4,6 +4,7 @@ import {
   TEXT,
   compactApply,
   computePlan,
+  convertLengthText,
   fieldLabel,
   formatFactorMetric,
   formatGrams,
@@ -68,6 +69,7 @@ function initTool(form) {
   const sicilianButton = document.querySelector("#bw-use-sicilian");
   let focused = null;
   let last = null;
+  let lengthUnit = "in";
   const storeKey = `ball-weight:${form.dataset.lang || "en"}`;
 
   function read() {
@@ -187,10 +189,18 @@ function initTool(form) {
   form.addEventListener("input", render);
   form.addEventListener("change", (event) => {
     if (event.target.name === "bw-unit") {
-      const next = event.target.value === "cm" ? "metric" : "us";
+      const nextLen = event.target.value === "cm" ? "cm" : "in";
+      if (!event.detail?.converted && nextLen !== lengthUnit) {
+        for (const input of form.querySelectorAll("[data-size], [data-width], [data-reference]")) {
+          input.value = convertLengthText(input.value, lengthUnit, nextLen);
+        }
+      }
+      lengthUnit = nextLen;
+      const next = nextLen === "cm" ? "metric" : "us";
       if ((localStorage.getItem("doughcalc.unit") || "us") !== next) {
         localStorage.setItem("doughcalc.unit", next);
         document.documentElement.dataset.unit = next;
+        if (document.body) document.body.dataset.unit = next;
         for (const button of document.querySelectorAll("[data-set-unit]")) {
           button.setAttribute("aria-pressed", button.dataset.setUnit === next ? "true" : "false");
         }
@@ -198,6 +208,10 @@ function initTool(form) {
       }
     }
     if (event.target.matches('input[type="radio"]')) render();
+  });
+  form.addEventListener("doughcalc-ball-render", () => {
+    lengthUnit = form.querySelector('input[name="bw-unit"]:checked')?.value === "cm" ? "cm" : "in";
+    render();
   });
   form.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -266,6 +280,7 @@ function initTool(form) {
     }
   });
   restore();
+  lengthUnit = form.querySelector('input[name="bw-unit"]:checked')?.value === "cm" ? "cm" : "in";
   render();
 }
 

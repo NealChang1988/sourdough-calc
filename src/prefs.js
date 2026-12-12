@@ -1,10 +1,7 @@
 import {
   appendPageUrl,
-  celsiusToFahrenheit,
   cmToInches,
-  fahrenheitToCelsius,
   formatLength,
-  formatTemp,
   formatWeightInputFromGrams,
   inchesToCm,
   ouncesToGrams,
@@ -33,19 +30,7 @@ function markUnit(unit) {
 function syncOven(unit) {
   const form = document.querySelector("#oven-calc");
   if (!form) return;
-  const want = unit === "us" ? "f" : "c";
-  if (form.dataset.unit === want) return;
-  const amount = form.querySelector("[name=amount]");
-  const from = form.dataset.unit === "c" ? "c" : "f";
-  let exact = Number(form.dataset.exactTemp);
-  if (!Number.isFinite(exact)) exact = parseLocalizedNumber(amount?.value, "us");
-  if (amount && Number.isFinite(exact) && amount.value.trim()) {
-    const converted = from === "f" ? fahrenheitToCelsius(exact) : celsiusToFahrenheit(exact);
-    form.dataset.exactTemp = String(converted);
-    form.dataset.keepExact = "1";
-    amount.value = formatTemp(converted);
-  }
-  form.querySelector(`[data-unit="${want}"]`)?.click();
+  document.dispatchEvent(new CustomEvent("doughcalc-oven-sync", { detail: unit }));
 }
 
 function syncBall(unit) {
@@ -64,8 +49,10 @@ function syncBall(unit) {
     const radio = form.querySelector(`input[name="bw-unit"][value="${wantLen}"]`);
     if (radio) {
       radio.checked = true;
-      radio.dispatchEvent(new Event("change", { bubbles: true }));
+      radio.dispatchEvent(new CustomEvent("change", { bubbles: true, detail: { converted: true } }));
     }
+  } else {
+    form.dispatchEvent(new CustomEvent("doughcalc-ball-render"));
   }
   const weight = form.querySelector('input[name="bw-weight-unit"]:checked');
   if (weight && weight.value !== wantWeight) {
@@ -197,23 +184,73 @@ function collectFields() {
     } else if (el.type === "checkbox") data[el.name] = el.checked ? "1" : "0";
     else data[el.name] = el.value;
   }
+  const oven = document.querySelector("#oven-calc");
+  if (oven?.dataset.canonicalF) data.canonicalF = oven.dataset.canonicalF;
+  if (oven?.dataset.blank === "1") data.ovenBlank = "1";
   return data;
 }
 
-function applyFields(data) {
+function applyFields(data, options = {}) {
+  const oven = document.querySelector("#oven-calc");
   for (const [name, value] of Object.entries(data)) {
-    if (name === "unit") continue;
+    if (name === "unit" || name === "canonicalF" || name === "ovenBlank") continue;
     const radios = document.querySelectorAll(`main input[type="radio"][name="${CSS.escape(name)}"]`);
     if (radios.length) {
-      for (const radio of radios) radio.checked = radio.value === value;
+      let chosen = null;
+      for (const radio of radios) {
+        const was = radio.checked;
+        radio.checked = radio.value === String(value);
+        if (radio.checked && !was) chosen = radio;
+      }
+      if (chosen) chosen.dispatchEvent(new Event("change", { bubbles: true }));
       continue;
     }
     const el = document.querySelector(`main [name="${CSS.escape(name)}"]`);
     if (!el || (el.closest("#calc") && document.querySelector("#preset"))) continue;
+    if (el.closest("#oven-calc") && el.name === "amount" && !options.trustOvenAmount) continue;
     if (el.type === "checkbox") el.checked = value === "1";
     else el.value = value;
+    if (el.closest("#oven-calc") && el.name === "amount") continue;
     el.dispatchEvent(new Event("input", { bubbles: true }));
   }
+  if (!oven) return;
+  if (data.ovenBlank === "1" && !data.canonicalF) {
+    oven.dataset.blank = "1";
+    delete oven.dataset.canonicalF;
+    const amount = oven.querySelector("[name=amount]");
+    if (amount) amount.value = "";
+    try {
+      localStorage.removeItem("doughcalc.ovenF");
+    } catch {
+      /* storage can be unavailable */
+    }
+  } else if (data.canonicalF && Number.isFinite(Number(data.canonicalF)) && Number(data.canonicalF) >= 100 && Number(data.canonicalF) <= 608) {
+    delete oven.dataset.blank;
+    oven.dataset.canonicalF = String(data.canonicalF);
+    try {
+      localStorage.setItem("doughcalc.ovenF", String(data.canonicalF));
+    } catch {
+      /* storage can be unavailable */
+    }
+  } else if (!options.trustOvenAmount && data.ovenBlank !== "1" && String(data.amount ?? "").trim()) {
+    const unit = data.unit === "metric" ? "c" : "f";
+    const n = Number(String(data.amount).trim());
+    const inRange = unit === "c" ? n >= 40 && n <= 320 : n >= 100 && n <= 600;
+    if (inRange) {
+      delete oven.dataset.blank;
+      delete oven.dataset.canonicalF;
+      oven.dataset.unit = unit;
+      const amount = oven.querySelector("[name=amount]");
+      if (amount) amount.value = String(data.amount);
+    }
+  } else if (options.trustOvenAmount && data.amount != null) {
+    delete oven.dataset.blank;
+    delete oven.dataset.canonicalF;
+    oven.dataset.unit = data.unit === "metric" ? "c" : "f";
+    const amount = oven.querySelector("[name=amount]");
+    if (amount) amount.value = data.amount;
+  }
+  document.dispatchEvent(new CustomEvent("doughcalc-oven-sync", { detail: data.unit === "metric" ? "metric" : currentUnit() }));
 }
 
 function bindPlainTools() {
@@ -222,7 +259,7 @@ function bindPlainTools() {
     const unit = share.get("unit") === "metric" ? "metric" : "us";
     localStorage.setItem(UNIT_KEY, unit);
     markUnit(unit);
-    applyFields(Object.fromEntries(share.entries()));
+    applyFields(Object.fromEntries(share.entries()), { trustOvenAmount: true });
   } else {
     const raw = localStorage.getItem(storageKey());
     if (raw) {
@@ -237,8 +274,8 @@ function bindPlainTools() {
   document.querySelector("main")?.addEventListener("input", save);
   document.querySelector("main")?.addEventListener("change", save);
   for (const button of document.querySelectorAll("[data-set-unit]")) {
-    button.addEventListener("click", () => {
-      const next = button.dataset.setUnit === "metric" ? "metric" : "us";
+    button.addEventListener("click", (event) => {
+      const next = event.currentTarget.getAttribute("data-set-unit") === "metric" ? "metric" : "us";
       const prev = currentUnit();
       if (prev === next) return;
       localStorage.setItem(UNIT_KEY, next);
@@ -252,10 +289,25 @@ function bindPlainTools() {
       if (el.id === "tool-search") continue;
       el.value = "";
     }
-    for (const form of document.querySelectorAll("main form")) delete form.dataset.exactTemp;
+    for (const form of document.querySelectorAll("main form")) {
+      delete form.dataset.exactTemp;
+      delete form.dataset.canonicalF;
+      delete form.dataset.keepExact;
+    }
+    const oven = document.querySelector("#oven-calc");
+    if (oven) oven.dataset.blank = "1";
+    try {
+      localStorage.removeItem("doughcalc.ovenF");
+    } catch {
+      /* storage can be unavailable */
+    }
     const error = document.querySelector("#form-error");
-    if (error) error.hidden = true;
+    if (error) {
+      error.hidden = true;
+      error.textContent = "";
+    }
     for (const out of document.querySelectorAll("[id^='out-']")) out.textContent = "—";
+    document.dispatchEvent(new Event("doughcalc-clear"));
     save();
   });
   document.querySelector("#reset-defaults")?.addEventListener("click", () => {

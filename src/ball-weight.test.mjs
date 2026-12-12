@@ -5,6 +5,7 @@ import test from "node:test";
 import {
   compactApply,
   computePlan,
+  convertLengthText,
   formatFactorMetric,
   parseCount,
   parseSize,
@@ -187,7 +188,7 @@ test("style examples B through G and the Sicilian ounce display", () => {
   assert.equal(mixed.totalOz, 76.9);
   assert.equal(mixed.queryG, "363.67");
   assert.equal(mixed.mixed, true);
-  assert.match(resultInner(mixed), /When sizes are mixed, the recipe uses the average grams per ball/);
+  assert.match(resultInner(mixed), /When sizes are mixed, the recipe uses the average ball weight/);
   assert.match(resultText(mixed), /see the rows above/);
   assert.equal(mixed.href, "/en/new-york-pizza-dough/?balls=6&g=363.67");
   const mixedRecipe = recipeFor({
@@ -474,7 +475,7 @@ test("pizza hub title changes while the H1 and the static chart stay", () => {
   assert.match(html, /<h1>Pizza Dough Calculators<\/h1>/);
   assert.match(html, /<h2>Dough ball weight by pizza size<\/h2>/);
   assert.match(html, /id="dough-ball-weight"/);
-  assert.match(html, /A 12-inch pizza needs about 250 g \(8\.8 oz\) of dough for Neapolitan style, about 289 g \(10\.2 oz\) for New York style, and about 208 g \(7\.4 oz\) for a thin, crispy crust\. Thicker pan styles use more\./);
+  assert.match(html, /A 12-inch pizza needs about 8\.8 oz \(250 g\) of dough for Neapolitan style, about 10\.2 oz \(289 g\) for New York style, and about 7\.4 oz \(208 g\) for a thin, crispy crust\. Thicker pan styles use more\./);
   assert.match(html, /3\.9 oz \/ 111 g/);
   assert.match(html, /10\.2 oz \/ 289 g/);
   assert.match(html, /22\.9 oz \/ 649 g/);
@@ -507,10 +508,10 @@ test("pizza hub title changes while the H1 and the static chart stay", () => {
 
 test("style pages get a collapsed widget or a guide link, and the generic page stays as it was", () => {
   const widgets = [
-    ["pizza-neapolitan", "250", "Not sure how many grams per ball? Set it from pizza size"],
-    ["pizza-new-york", "400", "Not sure how many grams per ball? Set it from pizza size"],
-    ["pizza-thin-crust", "200", "Not sure how many grams per ball? Set it from pizza size"],
-    ["pizza-sicilian", "450", "Not sure how many grams per ball? Set it from pizza size"],
+    ["pizza-neapolitan", "250", "Not sure about the ball weight? Set it from pizza size"],
+    ["pizza-new-york", "400", "Not sure about the ball weight? Set it from pizza size"],
+    ["pizza-thin-crust", "200", "Not sure about the ball weight? Set it from pizza size"],
+    ["pizza-sicilian", "450", "Not sure about the ball weight? Set it from pizza size"],
   ];
   for (const [id, grams] of widgets) {
     for (const lang of ["en", "zh-cn", "zh-tw"]) {
@@ -525,11 +526,15 @@ test("style pages get a collapsed widget or a guide link, and the generic page s
     }
   }
   const neo = renderPage(pages.find((page) => page.id === "pizza-neapolitan"), "en");
+  assert.match(neo, /Ball weight/);
+  assert.doesNotMatch(neo, /Grams per ball/);
+  assert.doesNotMatch(neo, /Raise the grams/);
+  assert.doesNotMatch(neo, /opens at 4 balls of 250 g/);
   assert.match(neo, /value="hot" checked/);
   assert.match(neo, /Neapolitan, home oven/);
   for (const id of ["pizza-roman-pan", "pizza-sourdough", "pizza-same-day", "pizza-cold-ferment"]) {
     const html = renderPage(pages.find((page) => page.id === id), "en");
-    assert.match(html, /Not sure how many grams per ball\?/);
+    assert.match(html, /Not sure about the ball weight\?/);
     assert.match(html, /Dough ball weight by pizza size/);
     assert.match(html, /href="\/en\/pizza-dough\/#dough-ball-weight"/);
     assert.doesNotMatch(html, /data-ball-widget/);
@@ -556,10 +561,10 @@ test("style pages get a collapsed widget or a guide link, and the generic page s
     assert.match(html, new RegExp(`name="gramsPerBall"[^>]*value="${lang === "en" ? "8.82" : "250"}"`));
   }
   const notes = [
-    ["pizza-new-york", /400 g/, /14\.1 oz/, /12–16 oz/, "400"],
-    ["pizza-neapolitan", /250 g/, /8\.8 oz/, /9–11 oz/, "250"],
-    ["pizza-same-day", /250 g/, /8\.8 oz/, /9–11 oz/, "250"],
-    ["pizza-sicilian", /450 g/, /15\.9 oz/, /rectangular pan/, "450"],
+    ["pizza-new-york", /14\.1 oz/, /14\.1 oz/, /12–16 oz/, "400"],
+    ["pizza-neapolitan", /8\.8 oz/, /8\.8 oz/, /9–11 oz/, "250"],
+    ["pizza-same-day", /8\.8 oz/, /8\.8 oz/, /9–11 oz/, "250"],
+    ["pizza-sicilian", /15\.9 oz/, /15\.9 oz/, /rectangular pan/, "450"],
   ];
   for (const [id, grams, ounces, extra, preset] of notes) {
     const style = pages.find((item) => item.id === id);
@@ -575,6 +580,35 @@ test("style pages get a collapsed widget or a guide link, and the generic page s
   }
   const sicilian = renderPage(pages.find((item) => item.id === "pizza-sicilian"), "en");
   assert.match(sicilian, /not a 12-inch round/);
+});
+
+test("clicking cm converts 12 inches and metric formatting leads with grams", () => {
+  assert.equal(convertLengthText("12", "in", "cm"), "30.48");
+  assert.equal(convertLengthText("30.48", "cm", "in"), "12");
+  const inches = computePlan({
+    lang: "en",
+    style: "new-york",
+    thickness: "standard",
+    unit: "in",
+    lead: "oz",
+    rows: [{ size: "12", width: "", count: "1" }],
+  });
+  const centimetres = computePlan({
+    lang: "en",
+    style: "new-york",
+    thickness: "standard",
+    unit: "cm",
+    lead: "g",
+    rows: [{ size: convertLengthText("12", "in", "cm"), width: "", count: "1" }],
+  });
+  assert.equal(inches.perBallText, "10.2 oz (289 g)");
+  assert.equal(centimetres.perBallText, "289 g (10.2 oz)");
+  assert.equal(centimetres.rows[0].grams, inches.rows[0].grams);
+  const script = readFileSync(new URL("./ball-weight.js", import.meta.url), "utf8");
+  assert.match(script, /convertLengthText\(input\.value, lengthUnit, nextLen\)/);
+  assert.match(script, /detail\?\.converted/);
+  const prefs = readFileSync(new URL("./prefs.js", import.meta.url), "utf8");
+  assert.match(prefs, /doughcalc-ball-render/);
 });
 
 test("result actions stay outside the replaced result body", () => {

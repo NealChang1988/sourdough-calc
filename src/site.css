@@ -441,7 +441,7 @@ a.share, button.share { text-decoration: none; }
     width: min(76rem, calc(100% - 1.5rem));
     flex-wrap: nowrap;
     align-items: center;
-    gap: 0.35rem;
+    gap: 0.2rem;
   }
   .menu-toggle { display: none; }
   .drawer {
@@ -460,9 +460,18 @@ a.share, button.share { text-decoration: none; }
     flex: 0 0 auto;
   }
   .tool-search label { margin: 0; white-space: nowrap; }
-  .tool-search input { width: 8.5rem; }
+  .tool-search input { width: 7rem; }
   .tool-search-results { position: absolute; top: 100%; right: 0; z-index: 40; min-width: 16rem; max-height: 50vh; overflow: auto; }
-  .site-nav { display: flex; flex-wrap: nowrap; align-items: center; gap: 0.05rem; min-width: 0; }
+  .site-nav { display: flex; flex-wrap: nowrap; align-items: center; gap: 0; min-width: 0; }
+  .site-header .nav-group,
+  .site-header .nav-direct { flex-shrink: 0; }
+  .site-header summary.nav-label,
+  .site-header .nav-direct {
+    white-space: nowrap;
+    overflow-wrap: normal;
+    padding-left: 0.22rem;
+    padding-right: 0.22rem;
+  }
   .nav-group { position: relative; border: 0; }
   .nav-panel {
     display: none;
@@ -484,7 +493,7 @@ a.share, button.share { text-decoration: none; }
   .nav-group[open] .nav-panel { display: block; }
   .nav-group.align-end .nav-panel { left: auto; right: 0; }
   .nav-panel a { padding: 0 0.85rem; }
-  .nav-direct { padding: 0 0.4rem; }
+  .nav-direct { padding: 0 0.22rem; }
 }
 .cups-tool .modes label,
 .cups-tool .standards label,

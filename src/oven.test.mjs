@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { pages } from "./catalog.mjs";
 import { ovenCopy, presentOven, quickLines } from "./oven-copy.mjs";
-import { CHART, convertOven, format1 } from "./oven.mjs";
+import { CHART, blankOvenState, convertOven, cycleOvenUnit, fToC, format1 } from "./oven.mjs";
 import { renderPage, renderSitemap } from "./render.mjs";
 
 const page = pages.find((item) => item.id === "oven");
@@ -78,6 +78,44 @@ test("expected oven conversions match the page display", () => {
   assert.equal(fan.view.other, "356°F");
   assert.equal(fan.out.parsed.oven, "fan");
   assert.equal(fan.out.gas.label, "4");
+});
+
+test("oven US to metric and back stays on the same temperature", () => {
+  let state = { canonicalF: null, unit: "f", text: "350" };
+  const seen = [];
+  const heroes = [];
+  for (const unit of ["c", "f", "c", "f"]) {
+    state = cycleOvenUnit(state, unit);
+    assert.equal(state.error, null);
+    assert.equal(state.blank, false);
+    assert.equal(state.canonicalF, 350);
+    seen.push(state.text);
+    const exact = state.unit === "c" ? fToC(state.canonicalF) : state.canonicalF;
+    heroes.push(presentOven(convertOven(String(exact), { unit: state.unit }), "en").hero);
+  }
+  assert.deepEqual(seen, ["176.7", "350", "176.7", "350"]);
+  assert.deepEqual(heroes, ["350°F", "176.7°C", "350°F", "176.7°C"]);
+  let typed = cycleOvenUnit({ canonicalF: null, unit: "f", text: "375" }, "c");
+  const canonical = typed.canonicalF;
+  typed = cycleOvenUnit(typed, "f");
+  typed = cycleOvenUnit(typed, "c");
+  typed = cycleOvenUnit(typed, "f");
+  assert.equal(typed.canonicalF, canonical);
+  assert.equal(typed.text, "375");
+});
+
+test("clearing the oven leaves a blank result and no validation error", () => {
+  const cleared = blankOvenState();
+  assert.equal(cleared.blank, true);
+  assert.equal(cleared.text, "");
+  assert.equal(cleared.error, null);
+  assert.equal(cleared.hero, "—");
+  assert.equal(cleared.canonicalF, null);
+  const toggled = cycleOvenUnit(cleared, "c");
+  assert.equal(toggled.blank, true);
+  assert.equal(toggled.text, "");
+  assert.equal(toggled.error, null);
+  assert.equal(toggled.hero, "—");
 });
 
 test("oven input limits and unreadable text produce no temperature", () => {
