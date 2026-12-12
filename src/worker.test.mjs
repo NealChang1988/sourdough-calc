@@ -137,12 +137,22 @@ test("production path redirects keep the canonical host and the query", async ()
     [
       "https://doughcalc.app/zh-cn/suanzhong-tusi/",
       301,
-      "https://doughcalc.app/zh-cn/suanzhong-sanmingzhi/",
+      "https://doughcalc.app/en/sourdough-sandwich-loaf-bakers-percentage/",
     ],
     [
       "https://doughcalc.app/zh-tw/yuanxing-suanzhong",
       301,
-      "https://doughcalc.app/zh-tw/xiangcun-suanzhong/",
+      "https://doughcalc.app/en/country-sourdough-bakers-percentage/",
+    ],
+    [
+      "https://doughcalc.app/zh-cn/not-a-real-page/",
+      301,
+      "https://doughcalc.app/en/",
+    ],
+    [
+      "https://doughcalc.app/zh-tw/not-a-real-page",
+      301,
+      "https://doughcalc.app/en/",
     ],
     [
       "https://doughcalc.app/en/sandwich-sourdough-bakers-percentage/",

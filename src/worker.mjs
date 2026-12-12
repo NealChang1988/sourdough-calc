@@ -40,6 +40,20 @@ function enforcesCanonicalHost(env) {
   return env?.ENFORCE_CANONICAL_HOST === "1";
 }
 
+export function chineseFallback(pathname) {
+  if (
+    pathname === "/zh-cn" ||
+    pathname === "/zh-cn/" ||
+    pathname.startsWith("/zh-cn/") ||
+    pathname === "/zh-tw" ||
+    pathname === "/zh-tw/" ||
+    pathname.startsWith("/zh-tw/")
+  ) {
+    return { to: "/en/", status: 301 };
+  }
+  return null;
+}
+
 function isPreview(env) {
   return env?.NOINDEX === "1";
 }
@@ -64,7 +78,7 @@ export default {
       });
     }
 
-    const redirect = REDIRECTS.get(url.pathname);
+    const redirect = REDIRECTS.get(url.pathname) || chineseFallback(url.pathname);
     if (redirect) {
       const response = new Response(null, {
         status: redirect.status,

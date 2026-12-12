@@ -145,8 +145,9 @@ test("the sugar page is published in three languages", () => {
   assert.match(html["zh-cn"], /先选细砂糖、红糖（压实）或糖粉（未过筛）。本页一开始是 1 杯细砂糖。/);
   assert.match(html["zh-tw"], /先選細砂糖、紅糖（壓實）或糖粉（未過篩）。本頁一開始是 1 杯細砂糖。/);
   assert.match(html.en, /value="1 cup"/);
-  assert.doesNotMatch(html.en, /flour-cups|recipe-scaler/);
-  const footer = html.en.slice(html.en.indexOf("<footer"));
+  const sugarMain = html.en.slice(html.en.indexOf("<main"), html.en.indexOf("</main>"));
+  assert.doesNotMatch(sugarMain, /flour-cups|recipe-scaler/);
+  const footer = html.en.slice(html.en.indexOf("<footer"), html.en.indexOf("</footer>") + 9);
   assert.doesNotMatch(footer, /cups-to-grams-sugar/);
   assert.match(footer, /mailto:alan\.chang198807@gmail\.com/);
   assert.match(html.en, /href="\/en\/butter-conversion\/"/);
@@ -158,8 +159,8 @@ test("the sugar page is published in three languages", () => {
   assert.match(renderPage(pages.find((item) => item.id === "spoons"), "en"), /cups-to-grams-sugar/);
   assert.match(renderPage(pages.find((item) => item.id === "cups"), "en"), /cups-to-grams-sugar/);
   const sitemap = renderSitemap();
-  assert.equal(sitemap.split("<loc>").length - 1, 258);
-  assert.match(sitemap, /<loc>https:\/\/doughcalc\.app\/zh-cn\/bei-zhuan-ke-tang\/<\/loc>/);
-  assert.match(sitemap, /<loc>https:\/\/doughcalc\.app\/zh-tw\/bei-zhuan-ke-tang\/<\/loc>/);
+  assert.equal(sitemap.split("<loc>").length - 1, 88);
+  assert.doesNotMatch(sitemap, /<loc>https:\/\/doughcalc\.app\/zh-cn\/bei-zhuan-ke-tang\/<\/loc>/);
+  assert.doesNotMatch(sitemap, /<loc>https:\/\/doughcalc\.app\/zh-tw\/bei-zhuan-ke-tang\/<\/loc>/);
   assert.equal(sugarCopy.en.spread, "Same cup, up to 1.8× the weight.");
 });

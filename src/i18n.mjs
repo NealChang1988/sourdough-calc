@@ -1,4 +1,5 @@
-export const LANGS = ["en", "zh-cn", "zh-tw"];
+export const LANGS = ["en"];
+export const CONTENT_LANGS = ["en", "zh-cn", "zh-tw"];
 
 export const HTML_LANG = {
   en: "en",

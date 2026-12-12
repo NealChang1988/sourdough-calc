@@ -195,8 +195,8 @@ test("the three language pages use the spec titles and the existing page shell",
   assert.match(html.en, /property="og:image:width" content="1200"/);
   assert.match(html.en, /property="og:image:height" content="630"/);
   assert.match(html.en, /name="twitter:card" content="summary_large_image"/);
-  assert.match(html.en, /hreflang="zh-CN" href="[^"]+\/zh-cn\/ke-zhuan-bei-huansuanqi\/"/);
-  assert.match(html.en, /hreflang="zh-TW" href="[^"]+\/zh-tw\/ke-zhuan-bei-huansuan\/"/);
+  assert.doesNotMatch(html.en, /hreflang="zh-CN"/);
+  assert.doesNotMatch(html.en, /hreflang="zh-TW"/);
   assert.match(html.en, /hreflang="x-default" href="[^"]+\/en\/grams-to-cups-converter\/"/);
   assert.match(html.en, /rel="icon" href="\/favicon\.svg"/);
   assert.doesNotMatch(html.en, /name="robots"/);
@@ -264,8 +264,8 @@ test("the three language pages use the spec titles and the existing page shell",
   assert.match(home, />Grams to Cups Converter</);
   const sitemap = renderSitemap();
   assert.match(sitemap, /<loc>https:\/\/doughcalc\.app\/en\/grams-to-cups-converter\/<\/loc>/);
-  assert.match(sitemap, /hreflang="zh-CN" href="https:\/\/doughcalc\.app\/zh-cn\/ke-zhuan-bei-huansuanqi\/"/);
-  assert.match(sitemap, /hreflang="zh-TW" href="https:\/\/doughcalc\.app\/zh-tw\/ke-zhuan-bei-huansuan\/"/);
+  assert.doesNotMatch(sitemap, /hreflang="zh-CN"/);
+  assert.doesNotMatch(sitemap, /hreflang="zh-TW"/);
   assert.match(sitemap, /hreflang="x-default" href="https:\/\/doughcalc\.app\/en\/grams-to-cups-converter\/"/);
   assert.match(html.en, /butter-conversion/);
   assert.match(

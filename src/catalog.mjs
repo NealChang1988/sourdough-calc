@@ -2,7 +2,7 @@ import { breadAbout } from "./data/bread-about.mjs";
 import { breads } from "./data/breads.mjs";
 import { hydrationCopy, KEPT_HYDRATION } from "./data/hydration-notes.mjs";
 import { OLD_BALL_COUNTS, pizzaStyles } from "./data/pizza.mjs";
-import { FAMILIES, LANGS, ui } from "./i18n.mjs";
+import { CONTENT_LANGS, FAMILIES, LANGS, ui } from "./i18n.mjs";
 
 const FEATURED_IDS = [
   "hydration-75",
@@ -18,7 +18,7 @@ function homePage() {
   const h1 = {};
   const description = {};
   const intro = {};
-  for (const lang of LANGS) {
+  for (const lang of CONTENT_LANGS) {
     title[lang] = ui[lang].home.title;
     h1[lang] = ui[lang].home.h1;
     description[lang] = ui[lang].home.description;
@@ -54,7 +54,7 @@ function hubPages() {
     const description = {};
     const intro = {};
     const faq = {};
-    for (const lang of LANGS) {
+    for (const lang of CONTENT_LANGS) {
       const hub = ui[lang].hubs[category];
       slug[lang] = hub.slug;
       title[lang] = hub.title;
@@ -175,7 +175,7 @@ function pizzaPages() {
       "zh-tw": style.name["zh-tw"],
     };
     const intro = {};
-    for (const lang of LANGS) {
+    for (const lang of CONTENT_LANGS) {
       const gap = lang === "en" ? " " : "";
       intro[lang] = [`${style.method[lang]}${gap}${style.ballsNote[lang]}`];
       if (style.ounceNote?.[lang]) intro[lang].push(style.ounceNote[lang]);
@@ -585,7 +585,7 @@ function assertPages(list) {
   for (const page of list) {
     if (ids.has(page.id)) throw new Error(`duplicate id ${page.id}`);
     ids.add(page.id);
-    for (const lang of LANGS) {
+    for (const lang of CONTENT_LANGS) {
       const slug = page.slug[lang];
       if (!/^[a-z0-9-]*$/.test(slug)) throw new Error(`bad slug ${page.id} ${lang} ${slug}`);
       if (slugs[lang].has(slug)) throw new Error(`duplicate slug ${lang} ${slug}`);
@@ -749,43 +749,70 @@ const MERGED_BREADS = [
   },
 ];
 
-export function redirectRules() {
+function legacyRules(lang) {
   const rules = [];
-  for (const lang of LANGS) {
-    for (let n = 60; n <= 90; n += 1) {
-      const target = nearestHydration(n);
-      if (target === n) continue;
+  for (let n = 60; n <= 90; n += 1) {
+    const target = nearestHydration(n);
+    if (target === n) continue;
+    rules.push({
+      from: langPath(lang, hydrationSlug(lang, n)),
+      to: langPath(lang, hydrationSlug(lang, target)),
+    });
+  }
+  for (const style of pizzaStyles) {
+    for (const balls of OLD_BALL_COUNTS) {
       rules.push({
-        from: langPath(lang, hydrationSlug(lang, n)),
-        to: langPath(lang, hydrationSlug(lang, target)),
+        from: langPath(lang, pizzaBallSlug(lang, style, balls)),
+        to: langPath(lang, pizzaSlug(lang, style)),
       });
     }
-    for (const style of pizzaStyles) {
-      for (const balls of OLD_BALL_COUNTS) {
-        rules.push({
-          from: langPath(lang, pizzaBallSlug(lang, style, balls)),
-          to: langPath(lang, pizzaSlug(lang, style)),
-        });
-      }
+  }
+  for (const n of STARTER_PERCENTS) {
+    rules.push({
+      from: langPath(lang, starterSlug(lang, n)),
+      to: langPath(lang, ui[lang].hubs.starter.slug),
+    });
+  }
+  for (const n of SALT_PERCENTS) {
+    rules.push({
+      from: langPath(lang, saltSlug(lang, n)),
+      to: langPath(lang, ui[lang].hubs.salt.slug),
+    });
+  }
+  for (const merged of MERGED_BREADS) {
+    const target = byId.get(merged.to);
+    rules.push({
+      from: langPath(lang, merged.from[lang]),
+      to: langPath(lang, target.slug[lang]),
+    });
+  }
+  return rules;
+}
+
+function englishPath(page) {
+  return langPath("en", page.slug.en || "");
+}
+
+export function redirectRules() {
+  const rules = legacyRules("en");
+  const toEnglish = new Map();
+  for (const page of pages) {
+    for (const lang of ["zh-cn", "zh-tw"]) {
+      toEnglish.set(langPath(lang, page.slug[lang] || ""), englishPath(page));
     }
-    for (const n of STARTER_PERCENTS) {
-      rules.push({
-        from: langPath(lang, starterSlug(lang, n)),
-        to: langPath(lang, ui[lang].hubs.starter.slug),
-      });
+  }
+  for (const lang of ["zh-cn", "zh-tw"]) {
+    const legacy = legacyRules(lang);
+    const legacyFrom = new Set(legacy.map((rule) => rule.from));
+    for (const rule of legacy) {
+      const to = toEnglish.get(rule.to);
+      if (!to) throw new Error(`no English target for ${rule.to}`);
+      rules.push({ from: rule.from, to });
     }
-    for (const n of SALT_PERCENTS) {
-      rules.push({
-        from: langPath(lang, saltSlug(lang, n)),
-        to: langPath(lang, ui[lang].hubs.salt.slug),
-      });
-    }
-    for (const merged of MERGED_BREADS) {
-      const target = byId.get(merged.to);
-      rules.push({
-        from: langPath(lang, merged.from[lang]),
-        to: langPath(lang, target.slug[lang]),
-      });
+    for (const page of pages) {
+      const from = langPath(lang, page.slug[lang] || "");
+      if (legacyFrom.has(from)) throw new Error(`live Chinese URL is also a legacy redirect ${from}`);
+      rules.push({ from, to: englishPath(page) });
     }
   }
   return rules;
@@ -813,7 +840,116 @@ function assertRedirects() {
     seen.add(rule.from);
     if (!live.has(rule.to)) throw new Error(`redirect target missing ${rule.to}`);
     if (live.has(rule.from)) throw new Error(`redirect source is still a page ${rule.from}`);
+    if (rule.from.startsWith("/zh-") && !rule.to.startsWith("/en/")) {
+      throw new Error(`Chinese redirect does not land on English ${rule.from} -> ${rule.to}`);
+    }
   }
 }
 
 assertRedirects();
+
+function linkFor(page, lang) {
+  return { href: langPath(lang, page.slug[lang] || ""), label: page.h1[lang] };
+}
+
+export function navModel(lang = "en") {
+  const hydrationHub = byId.get("hub-hydration");
+  const pizzaHub = byId.get("hub-pizza");
+  const breadHub = byId.get("hub-bread");
+  const starterHub = byId.get("hub-starter");
+  const saltHub = byId.get("hub-salt");
+  const hydrationTools = pages.filter((page) => page.kind === "tool" && page.category === "hydration");
+  const cupIds = ["cups", "butter", "spoons", "feed", "sugar", "flour", "oven", "scale"];
+  return {
+    brand: "DoughCalc",
+    home: langPath(lang, ""),
+    items: [
+      {
+        type: "menu",
+        label: ui[lang].categories.hydration,
+        groups: [{ title: "", links: [linkFor(hydrationHub, lang), ...hydrationTools.map((page) => linkFor(page, lang))] }],
+      },
+      {
+        type: "menu",
+        label: ui[lang].categories.pizza,
+        groups: hubGroups(pizzaHub, lang).map((group) => ({
+          title: group.title,
+          links: [linkFor(pizzaHub, lang), ...group.pages.map((page) => linkFor(page, lang))],
+        })),
+      },
+      {
+        type: "menu",
+        label: ui[lang].categories.bread,
+        groups: [
+          { title: "", links: [linkFor(breadHub, lang)] },
+          ...hubGroups(breadHub, lang).map((group) => ({
+            title: group.title,
+            links: group.pages.map((page) => linkFor(page, lang)),
+          })),
+        ],
+      },
+      { type: "link", href: langPath(lang, starterHub.slug[lang]), label: ui[lang].categories.starter },
+      { type: "link", href: langPath(lang, saltHub.slug[lang]), label: ui[lang].categories.salt },
+      {
+        type: "menu",
+        label: ui[lang].cupsNav,
+        groups: [{ title: "", links: cupIds.map((id) => linkFor(byId.get(id), lang)) }],
+      },
+    ],
+  };
+}
+
+export function searchEntries(lang = "en") {
+  const entries = pages.map((page) => linkFor(page, lang));
+  entries.push({ href: "/privacy/", label: "Privacy" }, { href: "/about/", label: "About" });
+  return entries;
+}
+
+export function homeFeatured(lang = "en") {
+  return [
+    { href: "#calc", label: ui[lang].siteName },
+    { href: langPath(lang, byId.get("hub-hydration").slug[lang]), label: ui[lang].categories.hydration },
+    { href: langPath(lang, byId.get("hub-pizza").slug[lang]), label: ui[lang].categories.pizza },
+    { href: langPath(lang, byId.get("hub-bread").slug[lang]), label: ui[lang].categories.bread },
+    { href: langPath(lang, byId.get("cups").slug[lang]), label: ui[lang].cupsNav },
+    { href: langPath(lang, byId.get("scale").slug[lang]), label: byId.get("scale").h1[lang] },
+  ];
+}
+
+function byIds(ids) {
+  return ids.map((id) => byId.get(id)).filter(Boolean);
+}
+
+export function footerRelated(page) {
+  const custom = {
+    home: ["hub-hydration", "hub-pizza", "hub-bread", "cups", "scale"],
+    "hub-hydration": ["hydration-70", "hydration-75", "feed", "hub-starter"],
+    "hub-starter": ["feed", "hub-hydration", "home", "scale"],
+    "hub-salt": ["home", "hub-hydration", "hub-starter", "hub-bread"],
+    "hub-pizza": ["pizza-neapolitan", "pizza-new-york", "bread-pizza-dough", "oven"],
+    "hub-bread": ["bread-country-sourdough", "bread-focaccia", "bread-bagel", "bread-baguette", "hub-pizza"],
+    cups: ["butter", "spoons", "flour", "sugar", "scale"],
+    butter: ["cups", "spoons", "sugar", "flour"],
+    spoons: ["butter", "cups", "sugar", "flour"],
+    sugar: ["flour", "spoons", "butter", "cups"],
+    flour: ["sugar", "cups", "spoons", "butter"],
+    oven: ["hub-pizza", "hub-bread", "scale", "cups"],
+    scale: ["oven", "cups", "flour", "home"],
+    feed: ["hub-starter", "hub-hydration", "scale", "home"],
+  };
+  if (custom[page.id]) return byIds(custom[page.id]);
+  const items = relatedPages(page).slice(0, 5);
+  if (items.length >= 3) return items;
+  const extras = [
+    pages.find((item) => item.id === `hub-${page.category}`),
+    byId.get("home"),
+    byId.get("cups"),
+    byId.get("scale"),
+  ];
+  for (const extra of extras) {
+    if (!extra || extra.id === page.id || items.some((item) => item.id === extra.id)) continue;
+    items.push(extra);
+    if (items.length >= 4) break;
+  }
+  return items.slice(0, 5);
+}

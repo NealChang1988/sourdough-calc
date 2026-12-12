@@ -450,7 +450,7 @@ test("compact widget keeps the page defaults until a size is entered", () => {
 test("pizza hub title changes while the H1 and the static chart stay", () => {
   assert.equal(pages.length, 86);
   assert.equal(toolCount(), 72);
-  assert.equal(renderSitemap().split("<loc>").length - 1, 258);
+  assert.equal(renderSitemap().split("<loc>").length - 1, 88);
   const hub = pages.find((page) => page.id === "hub-pizza");
   assert.equal(hub.h1.en, "Pizza Dough Calculators");
   assert.equal(hub.h1["zh-cn"], "披萨面团计算器");
@@ -517,7 +517,8 @@ test("style pages get a collapsed widget or a guide link, and the generic page s
       const html = renderPage(pages.find((page) => page.id === id), lang);
       const details = html.slice(html.indexOf("<details"), html.indexOf("</details>") + 10);
       assert.equal(/\sopen(?:=|\s|>)/.test(details), false, `${id} ${lang}`);
-      assert.match(html, new RegExp(`name="gramsPerBall"[^>]*value="${grams}"`), `${id} ${lang}`);
+      const shown = lang === "en" ? { 250: "8.82", 400: "14.11", 200: "7.05", 450: "15.87" }[grams] : grams;
+      assert.match(html, new RegExp(`name="gramsPerBall"[^>]*value="${shown}"`), `${id} ${lang}`);
       assert.match(html, /name="balls"[^>]*value="4"/, `${id} ${lang}`);
       assert.ok(html.indexOf('name="gramsPerBall"') < html.indexOf("data-ball-widget"), `${id} ${lang}`);
       assert.match(html, /#dough-ball-weight/, `${id} ${lang}`);
@@ -550,9 +551,9 @@ test("style pages get a collapsed widget or a guide link, and the generic page s
   for (const lang of ["en", "zh-cn", "zh-tw"]) {
     const html = renderPage(generic, lang);
     assert.doesNotMatch(html, /data-ball-widget/);
-    assert.match(html, /name="flour"[^>]*value="500"/);
+    assert.match(html, new RegExp(`name="flour"[^>]*value="${lang === "en" ? "17.64" : "500"}"`));
     assert.match(html, /value="flour" checked/);
-    assert.match(html, /name="gramsPerBall"[^>]*value="250"/);
+    assert.match(html, new RegExp(`name="gramsPerBall"[^>]*value="${lang === "en" ? "8.82" : "250"}"`));
   }
   const notes = [
     ["pizza-new-york", /400 g/, /14\.1 oz/, /12–16 oz/, "400"],

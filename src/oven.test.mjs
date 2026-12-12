@@ -139,11 +139,11 @@ test("oven pages use the approved titles and keep the first answer in the html",
   const home = pages.find((item) => item.id === "home");
   assert.match(renderPage(home, "en"), /href="\/en\/oven-temperature-converter\/"/);
   const flour = renderPage(pages.find((item) => item.id === "flour"), "en");
-  assert.doesNotMatch(flour, /oven-temperature-converter/);
+  assert.doesNotMatch(flour.slice(flour.indexOf("<main"), flour.indexOf("</main>")), /oven-temperature-converter/);
   const sitemap = renderSitemap();
-  assert.equal(sitemap.split("<loc>").length - 1, 258);
+  assert.equal(sitemap.split("<loc>").length - 1, 88);
   assert.match(sitemap, /oven-temperature-converter\/<\/loc>/);
-  assert.match(sitemap, /zh-CN[\s\S]*kaoxiang-wendu-huansuan/);
+  assert.doesNotMatch(sitemap, /kaoxiang-wendu-huansuan/);
 });
 
 test("zh-cn 180C shows 356F", () => {

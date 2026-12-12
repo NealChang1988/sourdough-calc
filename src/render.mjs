@@ -1,5 +1,7 @@
 import { SITE_URL } from "../site.config.mjs";
-import { pages, hubGroups, relatedPages, featuredPages } from "./catalog.mjs";
+import { pages, hubGroups } from "./catalog.mjs";
+import { liftShare, relatedItems, renderHeader, renderHomeDirectory, renderHomeFeatured, renderSearchIndex, renderToolCorner } from "./chrome.mjs";
+import { formatWeightFromGrams, formatWeightInputFromGrams } from "./units.mjs";
 import { renderButterInner } from "./butter-page.mjs";
 import { renderSpoonsInner } from "./spoons-page.mjs";
 import { renderFeedInner } from "./feed-page.mjs";
@@ -81,36 +83,21 @@ ${altTags}
 <meta property="og:type" content="website">
 <meta property="og:locale" content="${OG_LOCALE[lang]}">
 ${ogAlts}
+<meta name="twitter:title" content="${escapeHtml(title)}">
+<meta name="twitter:description" content="${escapeHtml(description)}">
 ${shareMeta()}
 ${robotsTag}
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#8d3b1d">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css">
 </head>`;
 }
 
-function langSwitch(page, current) {
-  const items = [
-    ["en", "EN"],
-    ["zh-cn", "简体"],
-    ["zh-tw", "繁體"],
-  ];
-  const links = items
-    .map(([lang, label]) => {
-      const href = pagePath(lang, page.slug[lang]);
-      const currentAttr = lang === current ? ` aria-current="page"` : "";
-      return `<a href="${href}" hreflang="${HREFLANG[lang]}" lang="${HTML_LANG[lang]}"${currentAttr}>${label}</a>`;
-    })
-    .join("");
-  return `<nav class="langs" aria-label="${escapeHtml(ui[current].langLabel)}">${links}</nav>`;
-}
-
-function header(page, lang) {
-  const home = pagePath(lang, "");
+function header(lang, currentPath) {
   return `<a class="skip" href="#main">${escapeHtml(ui[lang].skip)}</a>
-<header>
-<a class="brand" href="${home}">${escapeHtml(ui[lang].siteName)}</a>
-${langSwitch(page, lang)}
-</header>`;
+${renderHeader(lang, currentPath)}`;
 }
 
 function footer(lang) {
@@ -123,6 +110,8 @@ function footer(lang) {
       return `<a href="${pagePath(lang, hub.slug[lang])}">${escapeHtml(ui[lang].categories[category])}</a>`;
     }),
     `<a href="${pagePath(lang, cups.slug[lang])}">${escapeHtml(ui[lang].cupsNav)}</a>`,
+    `<a href="/privacy/">Privacy</a>`,
+    `<a href="/about/">About</a>`,
     `<a href="mailto:alan.chang198807@gmail.com">${escapeHtml(ui[lang].feedback)}</a>`,
   ];
   return `<footer>
@@ -152,20 +141,33 @@ function linkList(items, lang) {
     .join("")}</ul>`;
 }
 
-function field(name, label, unit, value, hint) {
+function field(name, label, unit, value, hint, weight = false) {
   const hintHtml = hint ? `<span class="hint">${escapeHtml(hint)}</span>` : "";
-  const unitHtml = unit ? ` <span class="unit">${escapeHtml(unit)}</span>` : "";
+  const unitHtml = unit ? ` <span class="unit"${weight ? " data-weight-label" : ""}>${escapeHtml(unit)}</span>` : "";
   return `<label class="field"><span class="label">${escapeHtml(label)}${unitHtml}</span><input name="${name}" inputmode="decimal" min="0" step="any" value="${escapeHtml(value)}">${hintHtml}</label>`;
+}
+
+function weightText(grams, lang) {
+  if (lang === "en") return formatWeightFromGrams(grams, "us");
+  return `${formatAmount(grams)} ${ui[lang].grams}`;
+}
+
+function weightInput(grams, lang, plain) {
+  if (lang === "en") return formatWeightInputFromGrams(grams, "us");
+  return plain;
 }
 
 function calculator(page, lang) {
   const copy = ui[lang];
   const preset = page.preset;
   const recipe = recipeFor(preset);
-  const flourShown = preset.mode === "balls" ? formatAmount(recipe.flour) : String(preset.flour);
+  const flourGrams = preset.mode === "balls" ? recipe.flour : preset.flour;
+  const flourShown = weightInput(flourGrams, lang, preset.mode === "balls" ? formatAmount(recipe.flour) : String(preset.flour));
+  const perShown = weightInput(preset.gramsPerBall, lang, String(preset.gramsPerBall));
+  const weightUnit = lang === "en" ? "oz" : copy.grams;
   const rows = ["flour", "water", "starter", "salt", "yeast", "total"]
     .map((key) => {
-      return `<div><dt>${escapeHtml(copy[key])}</dt><dd id="out-${key}">${formatAmount(recipe[key])} ${escapeHtml(copy.grams)}</dd></div>`;
+      return `<div><dt>${escapeHtml(copy[key])}</dt><dd id="out-${key}">${escapeHtml(weightText(recipe[key], lang))}</dd></div>`;
     })
     .join("");
   const labels = {
@@ -184,18 +186,19 @@ function calculator(page, lang) {
   const json = JSON.stringify(labels).replaceAll("<", "\\u003c");
   const widget = WIDGET_STYLES.has(page.styleId) ? renderBallWidget(lang, page.styleId, ballHubHref(lang)) : "";
   const widgetScript = widget ? `\n<script type="module" src="/assets/ball-weight.js"></script>` : "";
-  return `<form id="calc" autocomplete="off">
+  const presetJson = JSON.stringify(preset).replaceAll("<", "\\u003c");
+  return `<form id="calc" data-page="${escapeHtml(page.id)}" autocomplete="off">
 <fieldset class="modes">
 <legend>${escapeHtml(copy.modeLabel)}</legend>
 <label><input type="radio" name="mode" value="flour"${preset.mode === "flour" ? " checked" : ""}> ${escapeHtml(copy.modeFlour)}</label>
 <label><input type="radio" name="mode" value="balls"${preset.mode === "balls" ? " checked" : ""}> ${escapeHtml(copy.modeBalls)}</label>
 </fieldset>
 <div class="fields" data-panel="flour"${preset.mode === "flour" ? "" : " hidden"}>
-${field("flour", copy.flour, copy.grams, flourShown)}
+${field("flour", copy.flour, weightUnit, flourShown, "", true)}
 </div>
 <div class="fields grid-2" data-panel="balls"${preset.mode === "balls" ? "" : " hidden"}>
 ${field("balls", copy.balls, "", String(preset.balls))}
-${field("gramsPerBall", copy.perBall, copy.grams, String(preset.gramsPerBall))}
+${field("gramsPerBall", copy.perBall, weightUnit, perShown, "", true)}
 </div>${widget ? `\n${widget}` : ""}
 <div class="fields grid-2">
 ${field("hydration", copy.hydration, "%", String(preset.hydration))}
@@ -216,7 +219,8 @@ ${field("yeast", copy.yeast, "%", String(preset.yeast), copy.yeastHint)}
 </div>${pdfFail(page, lang)}
 <textarea id="recipe-text" hidden readonly></textarea>
 </section>
-<script type="application/json" id="labels">${json}</script>${pdfMeta(page, lang)}
+<script type="application/json" id="labels">${json}</script>
+<script type="application/json" id="preset">${presetJson}</script>${pdfMeta(page, lang)}
 <script type="module" src="/assets/calc.js"></script>${widgetScript}`;
 }
 
@@ -475,89 +479,9 @@ function feedRelated(lang) {
 }
 
 function relatedBlock(page, lang) {
-  if (page.id === "hub-starter" || page.id === "hub-hydration") {
-    const feed = pages.find((item) => item.id === "feed");
-    return `<section class="related"><h2>${escapeHtml(ui[lang].related)}</h2><ul class="link-list"><li><a href="${pagePath(lang, feed.slug[lang])}">${escapeHtml(feed.h1[lang])}</a></li></ul></section>`;
-  }
-  if (page.kind === "butter") {
-    return `<section class="related"><h2>${escapeHtml(ui[lang].related)}</h2>${butterRelated(lang)}</section>`;
-  }
-  if (page.kind === "spoons") {
-    return `<section class="related"><h2>${escapeHtml(ui[lang].related)}</h2>${spoonsRelated(lang)}</section>`;
-  }
-  if (page.kind === "feed") {
-    return `<section class="related"><h2>${escapeHtml(ui[lang].related)}</h2>${feedRelated(lang)}</section>`;
-  }
-  if (page.kind === "sugar") {
-    const butter = pages.find((item) => item.id === "butter");
-    const spoons = pages.find((item) => item.id === "spoons");
-    const cups = pages.find((item) => item.id === "cups");
-    const flour = pages.find((item) => item.id === "flour");
-    const items = [
-      [butter, butter.h1[lang]],
-      [spoons, spoons.h1[lang]],
-      [cups, cups.h1[lang]],
-      [flour, flour.h1[lang]],
-    ];
-    const list = `<ul class="link-list">${items
-      .map(([item, label]) => `<li><a href="${pagePath(lang, item.slug[lang])}">${escapeHtml(label)}</a></li>`)
-      .join("")}</ul>`;
-    return `<section class="related"><h2>${escapeHtml(ui[lang].related)}</h2>${list}</section>`;
-  }
-  if (page.kind === "flour") {
-    const sugar = pages.find((item) => item.id === "sugar");
-    const spoons = pages.find((item) => item.id === "spoons");
-    const cups = pages.find((item) => item.id === "cups");
-    const items = [
-      [sugar, sugar.h1[lang]],
-      [spoons, spoons.h1[lang]],
-      [cups, cups.h1[lang]],
-    ];
-    const list = `<ul class="link-list">${items
-      .map(([item, label]) => `<li><a href="${pagePath(lang, item.slug[lang])}">${escapeHtml(label)}</a></li>`)
-      .join("")}</ul>`;
-    return `<section class="related"><h2>${escapeHtml(ui[lang].related)}</h2>${list}</section>`;
-  }
-  if (page.kind === "oven") {
-    const pizza = pages.find((item) => item.id === "hub-pizza");
-    const bread = pages.find((item) => item.id === "hub-bread");
-    const scale = pages.find((item) => item.id === "scale");
-    const items = [
-      [pizza, pizza.h1[lang]],
-      [bread, bread.h1[lang]],
-      [scale, scale.h1[lang]],
-    ];
-    const list = `<ul class="link-list">${items
-      .map(([item, label]) => `<li><a href="${pagePath(lang, item.slug[lang])}">${escapeHtml(label)}</a></li>`)
-      .join("")}</ul>`;
-    return `<section class="related"><h2>${escapeHtml(ui[lang].related)}</h2>${list}</section>`;
-  }
-  if (page.kind === "scale") {
-    const oven = pages.find((item) => item.id === "oven");
-    const cups = pages.find((item) => item.id === "cups");
-    const items = [
-      [oven, oven.h1[lang]],
-      [cups, cups.h1[lang]],
-    ];
-    const list = `<ul class="link-list">${items
-      .map(([item, label]) => `<li><a href="${pagePath(lang, item.slug[lang])}">${escapeHtml(label)}</a></li>`)
-      .join("")}</ul>`;
-    return `<section class="related"><h2>${escapeHtml(ui[lang].related)}</h2>${list}</section>`;
-  }
-  const items = page.kind === "home" ? featuredPages() : page.kind === "convert" ? convertLinks() : relatedPages(page);
+  const items = relatedItems(page);
   if (!items.length) return "";
-  const heading = page.kind === "home" ? ui[lang].featured : ui[lang].related;
-  const butter = pages.find((item) => item.id === "butter");
-  const spoons = pages.find((item) => item.id === "spoons");
-  const sugar = pages.find((item) => item.id === "sugar");
-  const flour = pages.find((item) => item.id === "flour");
-  const extra =
-    page.kind === "home"
-      ? homeToolLinks(lang)
-      : page.kind === "convert"
-        ? `${toolLink(butter, lang, butter.h1[lang])}${toolLink(spoons, lang, spoons.h1[lang])}${toolLink(sugar, lang, sugar.h1[lang])}${toolLink(flour, lang, flour.h1[lang])}`
-        : "";
-  return `<section class="related"><h2>${escapeHtml(heading)}</h2>${linkList(items, lang)}${extra}</section>`;
+  return `<section class="related"><h2>${escapeHtml(ui[lang].related)}</h2>${linkList(items, lang)}</section>`;
 }
 
 function described(page, lang) {
@@ -622,15 +546,21 @@ function article(page, lang, inner, introHtml) {
         : page.kind === "convert"
           ? ' class="convert"'
           : "";
-  return `${header(page, lang)}
+  const path = pagePath(lang, page.slug[lang]);
+  const featured = page.kind === "home" && lang === "en" ? renderHomeFeatured(lang) : "";
+  const corner = lang === "en" ? renderToolCorner() : "";
+  return `${header(lang, path)}
 <main id="main"${mainClass}>
 ${crumb(page, lang)}
 <h1>${escapeHtml(page.h1[lang])}</h1>
 ${introHtml}
+${featured}
+${corner}
 ${inner}
 ${relatedBlock(page, lang)}
 </main>
-${footer(lang)}`;
+${footer(lang)}
+${renderSearchIndex(lang)}`;
 }
 
 export function renderPage(page, lang) {
@@ -663,7 +593,7 @@ export function renderPage(page, lang) {
       .filter((group) => group.pages.length > 0)
       .map((group) => {
         const heading = group.title ? `<h2>${escapeHtml(group.title)}</h2>` : "";
-        return `<section class="related">${heading}${linkList(group.pages, lang)}</section>`;
+        return `<section class="hub-group">${heading}${linkList(group.pages, lang)}</section>`;
       })
       .join("");
     const ball = pizzaHub
@@ -671,8 +601,10 @@ export function renderPage(page, lang) {
       : "";
     inner = `${ball}${page.preset ? calculator(page, lang) : ""}${groups}${faqSection(page, lang)}`;
   } else {
-    inner = `${calculator(page, lang)}${adjustSection(page, lang, weigh)}${methodSection(page, lang, weigh)}${faqSection(page, lang)}`;
+    const directory = page.kind === "home" ? renderHomeDirectory(lang) : "";
+    inner = `${calculator(page, lang)}${directory}${adjustSection(page, lang, weigh)}${methodSection(page, lang, weigh)}${faqSection(page, lang)}`;
   }
+  if (lang === "en") inner = liftShare(inner);
   const html = `${head({
     lang,
     title: page.title[lang],
@@ -701,6 +633,50 @@ export function assertNoRawTemplates(html, label) {
   if (visible.includes("{{")) throw new Error(`raw template in text ${label}`);
 }
 
+const LEGAL = {
+  privacy: {
+    path: "/privacy/",
+    title: "Privacy",
+    description: "How DoughCalc handles recipes, saved settings, and anonymous page-view counts.",
+    body: `<h1>Privacy</h1>
+<p>DoughCalc runs every calculation in your browser. Recipes and the numbers you type are not collected and are not uploaded.</p>
+<p>The unit you pick and the last inputs on each tool are stored only in localStorage on this device.</p>
+<p>This site uses Cloudflare's anonymous analytics to count page views. That count is not tied to your name or to what you type into a tool.</p>
+<p>If Google AdSense advertising is added later, those ads may use cookies and other third-party ad technology. You can review the choices in <a href="https://adssettings.google.com/">Google ad settings</a>.</p>
+<p>Questions: <a href="mailto:alan.chang198807@gmail.com">alan.chang198807@gmail.com</a></p>`,
+  },
+  about: {
+    path: "/about/",
+    title: "About",
+    description: "DoughCalc is an independent baker's percentage calculator for home baking.",
+    body: `<h1>About</h1>
+<p>DoughCalc is a baker's percentage calculator for home baking. It turns flour, hydration, starter, salt, and yeast into weights for sourdough, pizza dough, bread, rolls, and flatbreads.</p>
+<p>The same site includes converters for grams and cups, butter, tablespoons, sourdough starter feeding, sugar, flour, oven temperature, and a recipe scaler.</p>
+<p>DoughCalc is made by an independent developer.</p>
+<p>Contact: <a href="mailto:alan.chang198807@gmail.com">alan.chang198807@gmail.com</a></p>`,
+  },
+};
+
+export function renderLegal(kind) {
+  const page = LEGAL[kind];
+  const canonical = absoluteUrl(page.path);
+  const alts = [
+    { hreflang: "en", href: canonical },
+    { hreflang: "x-default", href: canonical },
+  ];
+  return `${head({ lang: "en", title: page.title, description: page.description, canonical, alts })}
+<body>
+${header("en", page.path)}
+<main id="main">
+${page.body}
+</main>
+${footer("en")}
+${renderSearchIndex("en")}
+</body>
+</html>
+`;
+}
+
 export function renderRoot() {
   return `<!DOCTYPE html>
 <html lang="en">
@@ -712,14 +688,14 @@ export function renderRoot() {
 <meta http-equiv="refresh" content="0; url=/en/">
 <meta name="robots" content="noindex">
 ${shareMeta()}
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#8d3b1d">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
 <main id="main">
 <p><a href="/en/">English dough calculator</a></p>
-<p><a href="/zh-cn/" lang="zh-CN">简体中文面团计算器</a></p>
-<p><a href="/zh-tw/" lang="zh-TW">繁體中文麵團計算器</a></p>
 </main>
 ${sharedPrivacyFooter()}
 </body>
@@ -734,6 +710,7 @@ function sharedPrivacyFooter() {
   }).join("\n");
   return `<footer>
 ${notes}
+<p><a href="/privacy/">Privacy</a> <a href="/about/">About</a></p>
 </footer>`;
 }
 
@@ -754,8 +731,6 @@ ${shareMeta()}
 <h1>${escapeHtml(ui.en.notFoundTitle)}</h1>
 <p>${escapeHtml(ui.en.notFoundBody)}</p>
 <p><a href="/en/">English dough calculator</a></p>
-<p><a href="/zh-cn/" lang="zh-CN">简体中文面团计算器</a></p>
-<p><a href="/zh-tw/" lang="zh-TW">繁體中文麵團計算器</a></p>
 </main>
 ${sharedPrivacyFooter()}
 </body>
@@ -776,6 +751,14 @@ export function renderSitemap() {
         .join("\n");
       urls.push(`  <url>\n    <loc>${escapeHtml(loc)}</loc>\n${links}\n  </url>`);
     }
+  }
+  for (const path of ["/privacy/", "/about/"]) {
+    const loc = absoluteUrl(path);
+    const links = [
+      `    <xhtml:link rel="alternate" hreflang="en" href="${escapeHtml(loc)}"/>`,
+      `    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeHtml(loc)}"/>`,
+    ].join("\n");
+    urls.push(`  <url>\n    <loc>${escapeHtml(loc)}</loc>\n${links}\n  </url>`);
   }
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">

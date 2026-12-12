@@ -122,8 +122,8 @@ test("butter pages use the spec titles in all three languages", () => {
     assert.match(html[lang], /property="og:image" content="https:\/\/doughcalc\.app\/og\.png"/);
     assert.match(html[lang], /rel="icon" href="\/favicon\.svg"/);
     assert.match(html[lang], /hreflang="en"/);
-    assert.match(html[lang], /hreflang="zh-CN"/);
-    assert.match(html[lang], /hreflang="zh-TW"/);
+    assert.doesNotMatch(html[lang], /hreflang="zh-CN"/);
+    assert.doesNotMatch(html[lang], /hreflang="zh-TW"/);
     assert.match(html[lang], /hreflang="x-default" href="https:\/\/doughcalc\.app\/en\/butter-conversion\/"/);
     assert.match(html[lang], /aria-current="page"/);
     assert.match(html[lang], /id="out-main"/);
@@ -138,7 +138,7 @@ test("butter pages use the spec titles in all three languages", () => {
     assert.match(html[lang], /U\.S\. Department of Agriculture, Agricultural Research Service\. FoodData Central/);
     assert.match(html[lang], /113\.5/);
     assert.match(html[lang], /227/);
-    const footer = html[lang].slice(html[lang].indexOf("<footer"));
+    const footer = html[lang].slice(html[lang].indexOf("<footer"), html[lang].indexOf("</footer>") + 9);
     assert.doesNotMatch(footer, /butter-conversion|huangyou-huansuan|naiyou-huansuan/);
     assert.match(footer, /mailto:alan\.chang198807@gmail\.com/);
     const steps = html[lang].slice(html[lang].indexOf('class="howto"'), html[lang].indexOf('class="example"'));
@@ -183,10 +183,10 @@ test("butter pages use the spec titles in all three languages", () => {
   assert.match(home, />Butter Converter: Sticks, Cups and Tablespoons to Grams</);
   assert.match(home, />Grams to Cups Converter</);
   const sitemap = renderSitemap();
-  assert.equal(sitemap.split("<loc>").length - 1, 258);
+  assert.equal(sitemap.split("<loc>").length - 1, 88);
   assert.match(sitemap, /<loc>https:\/\/doughcalc\.app\/en\/butter-conversion\/<\/loc>/);
-  assert.match(sitemap, /<loc>https:\/\/doughcalc\.app\/zh-cn\/huangyou-huansuan\/<\/loc>/);
-  assert.match(sitemap, /<loc>https:\/\/doughcalc\.app\/zh-tw\/naiyou-huansuan\/<\/loc>/);
+  assert.doesNotMatch(sitemap, /<loc>https:\/\/doughcalc\.app\/zh-cn\/huangyou-huansuan\/<\/loc>/);
+  assert.doesNotMatch(sitemap, /<loc>https:\/\/doughcalc\.app\/zh-tw\/naiyou-huansuan\/<\/loc>/);
   assert.match(sitemap, /hreflang="x-default" href="https:\/\/doughcalc\.app\/en\/butter-conversion\/"/);
 });
 

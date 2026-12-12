@@ -214,8 +214,8 @@ test("the spoons page is published in three languages", () => {
   assert.match(html["zh-cn"], /<html lang="zh-CN">/);
   assert.match(html["zh-tw"], /<html lang="zh-TW">/);
   assert.match(html.en, /rel="canonical" href="https:\/\/doughcalc\.app\/en\/tablespoons-teaspoons-to-grams\/"/);
-  assert.match(html.en, /hreflang="zh-CN"/);
-  assert.match(html.en, /hreflang="zh-TW"/);
+  assert.doesNotMatch(html.en, /hreflang="zh-CN"/);
+  assert.doesNotMatch(html.en, /hreflang="zh-TW"/);
   assert.match(html.en, /hreflang="x-default" href="https:\/\/doughcalc\.app\/en\/tablespoons-teaspoons-to-grams\/"/);
   assert.match(html.en, /property="og:title" content="Tablespoons to Grams \(and Teaspoons to Grams\) by Ingredient"/);
   assert.match(html.en, /og:image/);
@@ -236,7 +236,7 @@ test("the spoons page is published in three languages", () => {
   assert.doesNotMatch(html.en, /official|guaranteed|certified|\bexact\b/i);
   assert.match(html.en, /href="\/en\/butter-conversion\/"/);
   assert.match(html.en, /href="\/en\/grams-to-cups-converter\/"/);
-  const footer = html.en.slice(html.en.indexOf("<footer"));
+  const footer = html.en.slice(html.en.indexOf("<footer"), html.en.indexOf("</footer>") + 9);
   assert.doesNotMatch(footer, /tablespoons-teaspoons-to-grams/);
   assert.match(footer, /mailto:alan\.chang198807@gmail\.com/);
   const steps = html.en.slice(html.en.indexOf('class="howto"'), html.en.indexOf('class="example"'));
@@ -270,10 +270,10 @@ test("the spoons page is published in three languages", () => {
   assert.doesNotMatch(cups, /<option value="salt"/);
   assert.doesNotMatch(butter, /<option value="salt"/);
   const sitemap = renderSitemap();
-  assert.equal(sitemap.split("<loc>").length - 1, 258);
+  assert.equal(sitemap.split("<loc>").length - 1, 88);
   assert.match(sitemap, /<loc>https:\/\/doughcalc\.app\/en\/tablespoons-teaspoons-to-grams\/<\/loc>/);
-  assert.match(sitemap, /<loc>https:\/\/doughcalc\.app\/zh-cn\/tangchi-chachi-zhuan-ke\/<\/loc>/);
-  assert.match(sitemap, /<loc>https:\/\/doughcalc\.app\/zh-tw\/tangchi-chachi-zhuan-ke\/<\/loc>/);
+  assert.doesNotMatch(sitemap, /<loc>https:\/\/doughcalc\.app\/zh-cn\/tangchi-chachi-zhuan-ke\/<\/loc>/);
+  assert.doesNotMatch(sitemap, /<loc>https:\/\/doughcalc\.app\/zh-tw\/tangchi-chachi-zhuan-ke\/<\/loc>/);
   assert.match(sitemap, /hreflang="x-default" href="https:\/\/doughcalc\.app\/en\/tablespoons-teaspoons-to-grams\/"/);
   assert.equal(cupsCopy.en.names.sugar, "Granulated sugar");
 });

@@ -1,10 +1,12 @@
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { crc32, deflateSync } from "node:zlib";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { pages, staticRedirects, toolCount } from "./src/catalog.mjs";
 import { LANGS } from "./src/i18n.mjs";
 import {
   pagePath,
+  renderLegal,
   renderNotFound,
   renderPage,
   renderRobots,
@@ -20,6 +22,63 @@ async function writeText(file, contents) {
   await writeFile(file, contents);
 }
 
+function pngChunk(type, data) {
+  const length = Buffer.alloc(4);
+  length.writeUInt32BE(data.length);
+  const body = Buffer.concat([Buffer.from(type), data]);
+  const crc = Buffer.alloc(4);
+  crc.writeUInt32BE(crc32(body) >>> 0);
+  return Buffer.concat([length, body, crc]);
+}
+
+export function renderIcon(size) {
+  const raw = Buffer.alloc((size * 4 + 1) * size);
+  const bg = [141, 59, 29, 255];
+  const loaf = [246, 241, 232, 255];
+  for (let y = 0; y < size; y += 1) {
+    const row = y * (size * 4 + 1);
+    raw[row] = 0;
+    for (let x = 0; x < size; x += 1) {
+      const nx = (x + 0.5) / size;
+      const ny = (y + 0.5) / size;
+      const inLoaf = ny > 0.34 && ny < 0.72 && ((nx - 0.5) ** 2) / 0.16 + ((ny - 0.62) ** 2) / 0.08 < 1;
+      const pixel = inLoaf ? loaf : bg;
+      const index = row + 1 + x * 4;
+      raw[index] = pixel[0];
+      raw[index + 1] = pixel[1];
+      raw[index + 2] = pixel[2];
+      raw[index + 3] = pixel[3];
+    }
+  }
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(size, 0);
+  ihdr.writeUInt32BE(size, 4);
+  ihdr[8] = 8;
+  ihdr[9] = 6;
+  return Buffer.concat([
+    Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
+    pngChunk("IHDR", ihdr),
+    pngChunk("IDAT", deflateSync(raw)),
+    pngChunk("IEND", Buffer.alloc(0)),
+  ]);
+}
+
+export function renderManifest() {
+  return `${JSON.stringify({
+    name: "DoughCalc",
+    short_name: "DoughCalc",
+    start_url: "/en/",
+    scope: "/",
+    display: "standalone",
+    background_color: "#f3eee6",
+    theme_color: "#8d3b1d",
+    icons: [
+      { src: "/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+      { src: "/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
+    ],
+  }, null, 2)}\n`;
+}
+
 export function renderRedirects() {
   const lines = staticRedirects().map((rule) => `${rule.from} ${rule.to} ${rule.status}`);
   return `${lines.join("\n")}\n`;
@@ -32,6 +91,8 @@ export async function writeSite(distDir) {
   await mkdir(assets, { recursive: true });
   await writeFile(path.join(assets, "site.css"), await readFile(path.join(root, "src", "site.css")));
   await writeFile(path.join(assets, "calc.js"), await readFile(path.join(root, "src", "calc.js")));
+  await writeFile(path.join(assets, "prefs.js"), await readFile(path.join(root, "src", "prefs.js")));
+  await writeFile(path.join(assets, "units.mjs"), await readFile(path.join(root, "src", "units.mjs")));
   await writeFile(path.join(assets, "ball-weight.js"), await readFile(path.join(root, "src", "ball-weight.js")));
   await writeFile(path.join(assets, "ball-weight.mjs"), await readFile(path.join(root, "src", "ball-weight.mjs")));
   for (const name of [
@@ -152,6 +213,12 @@ export async function writeSite(distDir) {
   await writeFile(path.join(distDir, "og.png"), await readFile(path.join(root, "src", "og.png")));
   await writeFile(path.join(distDir, "favicon.ico"), await readFile(path.join(root, "src", "favicon.ico")));
   await writeText(path.join(distDir, "index.html"), renderRoot());
+  await writeText(path.join(distDir, "privacy", "index.html"), renderLegal("privacy"));
+  await writeText(path.join(distDir, "about", "index.html"), renderLegal("about"));
+  await writeText(path.join(distDir, "manifest.webmanifest"), renderManifest());
+  await writeFile(path.join(distDir, "icon-192.png"), renderIcon(192));
+  await writeFile(path.join(distDir, "icon-512.png"), renderIcon(512));
+  await writeFile(path.join(distDir, "apple-touch-icon.png"), renderIcon(180));
   await writeText(path.join(distDir, "404.html"), renderNotFound());
   await writeText(path.join(distDir, "robots.txt"), renderRobots());
   await writeText(path.join(distDir, "sitemap.xml"), renderSitemap());
@@ -181,8 +248,8 @@ async function main() {
     throw new Error("sample page is missing its canonical URL");
   }
   const urlCount = sitemap.split("<loc>").length - 1;
-  if (urlCount !== stats.pages * stats.languages) {
-    throw new Error(`sitemap has ${urlCount} urls, expected ${stats.pages * stats.languages}`);
+  if (urlCount !== stats.pages * stats.languages + 2) {
+    throw new Error(`sitemap has ${urlCount} urls, expected ${stats.pages * stats.languages + 2}`);
   }
   console.log(
     `Wrote ${stats.pages} pages x ${stats.languages} languages (${stats.tools} long-tail pages per language) to ${distDir}`,

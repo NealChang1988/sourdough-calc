@@ -122,8 +122,8 @@ test("the feeding page is published in three languages without health claims", (
   assert.match(html["zh-cn"], /<html lang="zh-CN">/);
   assert.match(html["zh-tw"], /<html lang="zh-TW">/);
   assert.match(html.en, /rel="canonical" href="https:\/\/doughcalc\.app\/en\/sourdough-starter-feeding-calculator\/"/);
-  assert.match(html.en, /hreflang="zh-CN"/);
-  assert.match(html.en, /hreflang="zh-TW"/);
+  assert.doesNotMatch(html.en, /hreflang="zh-CN"/);
+  assert.doesNotMatch(html.en, /hreflang="zh-TW"/);
   assert.match(html.en, /hreflang="x-default" href="https:\/\/doughcalc\.app\/en\/sourdough-starter-feeding-calculator\/"/);
   assert.match(html.en, /og:title/);
   assert.match(html.en, /og:image/);
@@ -174,7 +174,7 @@ test("the feeding page is published in three languages without health claims", (
   }
   assert.match(html["zh-cn"], /先选目标总量、现有酸种或食谱加留种，再输入克数。本页一开始是 180 克、1:1:1。/);
   assert.match(html["zh-tw"], /先選目標總量、現有酸種或食譜加留種，再輸入克數。本頁一開始是 180 克、1:1:1。/);
-  const footer = html.en.slice(html.en.indexOf("<footer"));
+  const footer = html.en.slice(html.en.indexOf("<footer"), html.en.indexOf("</footer>") + 9);
   assert.doesNotMatch(footer, /sourdough-starter-feeding-calculator/);
   assert.match(footer, /mailto:alan\.chang198807@gmail\.com/);
   assert.match(html.en, /href="\/en\/starter-percentage\/"/);
@@ -190,9 +190,9 @@ test("the feeding page is published in three languages without health claims", (
   assert.match(renderPage(pages.find((item) => item.id === "hub-starter"), "zh-cn"), /href="\/zh-cn\/suanzhong-weiyang-jisuanqi\/"/);
   assert.match(renderPage(pages.find((item) => item.id === "hub-hydration"), "zh-tw"), /href="\/zh-tw\/suan-zhong-weiyang-jisuan\/"/);
   const sitemap = renderSitemap();
-  assert.equal(sitemap.split("<loc>").length - 1, 258);
+  assert.equal(sitemap.split("<loc>").length - 1, 88);
   assert.match(sitemap, /<loc>https:\/\/doughcalc\.app\/en\/sourdough-starter-feeding-calculator\/<\/loc>/);
-  assert.match(sitemap, /<loc>https:\/\/doughcalc\.app\/zh-cn\/suanzhong-weiyang-jisuanqi\/<\/loc>/);
-  assert.match(sitemap, /<loc>https:\/\/doughcalc\.app\/zh-tw\/suan-zhong-weiyang-jisuan\/<\/loc>/);
+  assert.doesNotMatch(sitemap, /<loc>https:\/\/doughcalc\.app\/zh-cn\/suanzhong-weiyang-jisuanqi\/<\/loc>/);
+  assert.doesNotMatch(sitemap, /<loc>https:\/\/doughcalc\.app\/zh-tw\/suan-zhong-weiyang-jisuan\/<\/loc>/);
   assert.match(sitemap, /hreflang="x-default" href="https:\/\/doughcalc\.app\/en\/sourdough-starter-feeding-calculator\/"/);
 });
