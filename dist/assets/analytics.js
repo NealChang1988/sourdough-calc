@@ -76,15 +76,19 @@ gtag("consent", "default", {
   analytics_storage: "granted",
 });
 
-gtag("js", new Date());
+gtag("set", "allow_google_signals", false);
+gtag("set", "allow_ad_personalization_signals", false);
+gtag("set", "send_page_view", false);
 gtag("set", "page_location", cleanLocation());
 gtag("set", "page_referrer", cleanReferrer());
+gtag("js", new Date());
 gtag("config", MEASUREMENT_ID, {
   send_page_view: false,
-  page_location: cleanLocation(),
-  page_referrer: cleanReferrer(),
+  anonymize_ip: true,
   allow_google_signals: false,
   allow_ad_personalization_signals: false,
+  page_location: cleanLocation(),
+  page_referrer: cleanReferrer(),
 });
 
 let pageViewSent = false;

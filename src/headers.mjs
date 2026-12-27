@@ -10,9 +10,9 @@ export const CONTENT_SECURITY_POLICY = [
   "object-src 'none'",
   "script-src 'self' https://www.googletagmanager.com",
   "style-src 'self'",
-  "img-src 'self' data: https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com",
+  "img-src 'self' data: https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://www.google.com https://*.analytics.google.com",
   "font-src 'self'",
-  "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com",
+  "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://www.google.com https://*.analytics.google.com",
   "manifest-src 'self'",
   "worker-src 'self'",
 ].join("; ");

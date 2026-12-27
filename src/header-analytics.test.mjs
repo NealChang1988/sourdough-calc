@@ -88,9 +88,13 @@ test("analytics bootstrap is an external file with consent defaults and a stripp
   assert.match(analytics, /location\.origin \+ location\.pathname/);
   assert.match(analytics, /page_referrer/);
   assert.match(analytics, /send_page_view:\s*false/);
+  assert.match(analytics, /gtag\("set", "send_page_view", false\)/);
+  assert.match(analytics, /anonymize_ip:\s*true/);
   assert.equal((analytics.match(/gtag\("event", "page_view"/g) || []).length, 1);
   assert.match(analytics, /gtag\("set", "page_location"/);
   assert.match(analytics, /gtag\("set", "page_referrer"/);
+  assert.match(analytics, /gtag\("set", "allow_google_signals", false\)/);
+  assert.match(analytics, /gtag\("set", "allow_ad_personalization_signals", false\)/);
   assert.match(analytics, /calculator_interaction/);
   assert.match(analytics, /unit_switch/);
   assert.match(analytics, /document\.createElement\("script"\)/);
@@ -98,10 +102,12 @@ test("analytics bootstrap is an external file with consent defaults and a stripp
   assert.match(analytics, /__doughcalcSearch/);
   assert.doesNotMatch(analytics, /innerHTML|document\.write/);
   const consentAt = analytics.indexOf('gtag("consent", "default"');
+  const sendPageViewSetAt = analytics.indexOf('gtag("set", "send_page_view", false)');
+  const jsAt = analytics.indexOf('gtag("js", new Date())');
   const configAt = analytics.indexOf(`gtag("config", MEASUREMENT_ID`);
   const pageViewAt = analytics.indexOf('gtag("event", "page_view"');
   const loadAt = analytics.indexOf("googletagmanager.com/gtag/js");
-  assert.ok(consentAt >= 0 && configAt > consentAt && pageViewAt > configAt && loadAt > pageViewAt);
+  assert.ok(consentAt >= 0 && sendPageViewSetAt > consentAt && jsAt > sendPageViewSetAt && configAt > jsAt && pageViewAt > configAt && loadAt > pageViewAt);
   assert.match(analytics, new RegExp(GA_MEASUREMENT_ID));
 });
 
@@ -115,6 +121,10 @@ test("CSP stays strict and allows GA4 hosts", () => {
   assert.match(CONTENT_SECURITY_POLICY, /img-src[^;]*https:\/\/www\.google-analytics\.com/);
   assert.match(CONTENT_SECURITY_POLICY, /img-src[^;]*https:\/\/\*\.google-analytics\.com/);
   assert.match(CONTENT_SECURITY_POLICY, /img-src[^;]*https:\/\/www\.googletagmanager\.com/);
+  assert.match(CONTENT_SECURITY_POLICY, /connect-src[^;]*https:\/\/www\.google\.com/);
+  assert.match(CONTENT_SECURITY_POLICY, /connect-src[^;]*https:\/\/\*\.analytics\.google\.com/);
+  assert.match(CONTENT_SECURITY_POLICY, /img-src[^;]*https:\/\/www\.google\.com/);
+  assert.match(CONTENT_SECURITY_POLICY, /img-src[^;]*https:\/\/\*\.analytics\.google\.com/);
   assert.equal(headersFile, renderHeadersFile());
 });
 
