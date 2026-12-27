@@ -101,7 +101,7 @@ export function renderScaleInner(lang) {
   const from = copy.openingFrom;
   const to = copy.openingTo;
   return `<div class="quick-answer">${quick}</div>
-<form id="scale-calc" class="cups-tool scale-tool" autocomplete="off" data-mode="multiplier" onsubmit="return false">
+<form id="scale-calc" class="cups-tool scale-tool" autocomplete="off" data-mode="multiplier">
 <p class="privacy-line">${escapeHtml(copy.privacy)}</p>
 <p class="limits">${escapeHtml(copy.limits)}</p>
 <div class="modes" role="group">${modes}</div>
@@ -143,7 +143,7 @@ export function renderScaleInner(lang) {
 </div>
 <textarea id="recipe-text" hidden readonly></textarea>
 </section>
-<form id="scale-recipe" autocomplete="off" onsubmit="return false">
+<form id="scale-recipe" autocomplete="off">
 <label class="field"><span class="label">${escapeHtml(copy.recipe)}</span><textarea name="recipe" rows="4">${escapeHtml(sample)}</textarea></label>
 <p class="limits">${escapeHtml(copy.depth)}</p>
 <p class="limits">${escapeHtml(copy.bake)}</p>

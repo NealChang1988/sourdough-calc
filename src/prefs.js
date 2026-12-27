@@ -287,7 +287,9 @@ function alignStandardButtons() {
 }
 
 function bindPlainTools() {
-  const share = new URLSearchParams(location.search);
+  const share = new URLSearchParams(
+    typeof window.__doughcalcSearch === "string" ? window.__doughcalcSearch : location.search,
+  );
   if (share.has("unit")) {
     const unit = share.get("unit") === "metric" ? "metric" : "us";
     const action = shareStandardAction(share);

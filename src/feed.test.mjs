@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { pages } from "./catalog.mjs";
 import { feedOnHand, feedRecipe, feedTarget } from "./feed.mjs";
@@ -128,7 +129,11 @@ test("the feeding page is published in three languages without health claims", (
   assert.match(html.en, /og:title/);
   assert.match(html.en, /og:image/);
   assert.match(html.en, /favicon/);
-  assert.match(html.en, /onsubmit="return false"/);
+  assert.doesNotMatch(html.en, /onsubmit=/);
+  assert.match(html.en, /src="\/assets\/feed\.js"/);
+  const feedJs = readFileSync(new URL("./feed.js", import.meta.url), "utf8");
+  assert.match(feedJs, /form\.addEventListener\("submit"/);
+  assert.match(feedJs, /event\.preventDefault\(\)/);
   assert.match(html.en, /This assumes a 100% hydration starter \(equal flour and water by weight\)/);
   assert.match(html.en, /60 g \+ 60 g \+ 60 g/);
   assert.match(html.en, /1:5:5 = 1 part starter, 5 parts flour, 5 parts water by weight/);

@@ -237,10 +237,14 @@ function applySaved(saved, unit) {
   form.querySelector("[name=gramsPerBall]").value = from === unit ? per : convertWeightText(per, from, unit);
 }
 
+function pageSearch() {
+  return typeof window.__doughcalcSearch === "string" ? window.__doughcalcSearch : location.search;
+}
+
 function applyBallQuery() {
-  const params = new URLSearchParams(location.search);
+  const params = new URLSearchParams(pageSearch());
   if (params.has("unit")) return;
-  const query = readBallQuery(location.search);
+  const query = readBallQuery(pageSearch());
   if (!query) return;
   const ballsMode = form.querySelector('input[name="mode"][value="balls"]');
   if (!ballsMode) return;
@@ -265,7 +269,7 @@ function writePreset(unit) {
 }
 
 function boot() {
-  const params = new URLSearchParams(location.search);
+  const params = new URLSearchParams(pageSearch());
   const share = params.has("unit") && (params.has("flour") || params.has("per") || params.has("hydration"));
   if (share) {
     const unit = params.get("unit") === "metric" ? "metric" : "us";

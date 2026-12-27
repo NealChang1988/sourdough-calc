@@ -1,6 +1,5 @@
 import { SITE_URL } from "../site.config.mjs";
 import { pages, hubGroups } from "./catalog.mjs";
-import { GA_MEASUREMENT_ID } from "./headers.mjs";
 import { liftShare, relatedItems, renderHeader, renderHomeDirectory, renderHomeFeatured, renderSearchIndex, renderToolCorner, shareToolSection } from "./chrome.mjs";
 import { formatWeightFromGrams, formatWeightInputFromGrams } from "./units.mjs";
 import { renderButterInner } from "./butter-page.mjs";
@@ -56,8 +55,7 @@ function shareMeta() {
 }
 
 function analyticsTags() {
-  return `<script async src="https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}"></script>
-<script src="/assets/analytics.js"></script>`;
+  return `<script src="/assets/analytics.js"></script>`;
 }
 
 function jsonLdScript(data) {

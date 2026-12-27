@@ -26,7 +26,6 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-P5QNY1XHKT"></script>
 <script src="/assets/analytics.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"1 Cup of Sugar in Grams (Granulated, Brown, Powdered)","url":"https://doughcalc.app/en/cups-to-grams-sugar/","description":"1 US cup of granulated sugar is 200 g. Convert cups, tablespoons and grams for white, brown and powdered sugar.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dough calculator","item":"https://doughcalc.app/en/"},{"@type":"ListItem","position":2,"name":"Sugar Cups to Grams Converter","item":"https://doughcalc.app/en/cups-to-grams-sugar/"}]}]}</script>
 </head>
@@ -59,7 +58,7 @@
 </div>
 </div>
 <div class="quick-answer"><p>1 US cup of granulated sugar is 200 g on this page.</p><p class="quick-row">Granulated: 200 g per US cup (King Arthur 198 g)</p><p class="quick-row">Packed brown: 220 g (King Arthur 213 g)</p><p class="quick-row">Unsifted powdered: 120 g (King Arthur 113 g)</p></div>
-<form id="sugar-calc" class="cups-tool sugar-tool" autocomplete="off" data-sugar="sugar" onsubmit="return false">
+<form id="sugar-calc" class="cups-tool sugar-tool" autocomplete="off" data-sugar="sugar">
 <p class="privacy-line">What you type stays in this browser and is never sent.</p>
 <p class="limits">Grams greater than 0 up to 100,000. Cups greater than 0 up to 1,000.</p>
 <div class="units sugars" role="group"><button type="button" class="secondary" data-sugar="sugar" aria-pressed="true">Granulated</button><button type="button" class="secondary" data-sugar="brown" aria-pressed="false">Packed brown</button><button type="button" class="secondary" data-sugar="powdered" aria-pressed="false">Unsifted powdered</button></div>
@@ -88,7 +87,7 @@
 <button type="button" class="secondary share" data-network="reddit">Reddit</button>
 <button type="button" class="secondary" id="native-share" hidden>Share</button>
 </div></section>
-<form id="sugar-options" class="cups-tool" autocomplete="off" onsubmit="return false">
+<form id="sugar-options" class="cups-tool" autocomplete="off">
 <fieldset class="modes">
 <legend>Amount</legend>
 <label><input type="radio" name="direction" value="cups" checked> Cups to grams</label><label><input type="radio" name="direction" value="grams"> Grams to cups</label>

@@ -87,7 +87,7 @@ export function renderSugarInner(lang) {
   const sources = sourceParagraphs(lang).map((paragraph) => linkText(paragraph, pairs)).join("");
   const gaps = gapParagraphs(lang).map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("");
   return `<div class="quick-answer">${quick}</div>
-<form id="sugar-calc" class="cups-tool sugar-tool" autocomplete="off" data-sugar="sugar" onsubmit="return false">
+<form id="sugar-calc" class="cups-tool sugar-tool" autocomplete="off" data-sugar="sugar">
 <p class="privacy-line">${escapeHtml(copy.privacy)}</p>
 <p class="limits">${escapeHtml(copy.limits)}</p>
 <div class="units sugars" role="group">${types}</div>
@@ -111,7 +111,7 @@ export function renderSugarInner(lang) {
 </div>
 <textarea id="recipe-text" hidden readonly></textarea>
 </section>
-<form id="sugar-options" class="cups-tool" autocomplete="off" onsubmit="return false">
+<form id="sugar-options" class="cups-tool" autocomplete="off">
 <fieldset class="modes">
 <legend>${escapeHtml(copy.amount)}</legend>
 ${directions}

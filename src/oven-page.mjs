@@ -66,7 +66,7 @@ export function renderOvenInner(lang) {
     .join("");
   const gaps = gapParagraphs(lang).map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("");
   return `<div class="quick-answer">${quick}</div>
-<form id="oven-calc" class="cups-tool oven-tool" autocomplete="off" data-unit="f" data-oven="conventional" onsubmit="return false">
+<form id="oven-calc" class="cups-tool oven-tool" autocomplete="off" data-unit="f" data-oven="conventional">
 <p class="privacy-line">${escapeHtml(copy.privacy)}</p>
 <p class="limits">${escapeHtml(copy.limits)}</p>
 <label class="field"><span class="label">${escapeHtml(copy.amount)}</span><input name="amount" inputmode="decimal" value="${escapeHtml(copy.opening)}"></label>

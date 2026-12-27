@@ -26,7 +26,6 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-P5QNY1XHKT"></script>
 <script src="/assets/analytics.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"1 Cup of Flour in Grams (and Grams to Cups)","url":"https://doughcalc.app/en/cups-to-grams-flour/","description":"1 US cup of all-purpose flour is 120 g. Convert flour from cups to grams and grams to cups, with other sources' numbers.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dough calculator","item":"https://doughcalc.app/en/"},{"@type":"ListItem","position":2,"name":"Flour Cups to Grams Converter","item":"https://doughcalc.app/en/cups-to-grams-flour/"}]}]}</script>
 </head>
@@ -59,7 +58,7 @@
 </div>
 </div>
 <div class="quick-answer"><p>1 US cup of all-purpose flour is 120 g on this page.</p><p class="quick-row">All-purpose: 120 g per US cup (USDA 125 g)</p><p class="quick-row">Bread flour: 120 g (USDA 137 g)</p><p class="quick-row">Whole wheat: 113 g (USDA 120 g)</p></div>
-<form id="flour-calc" class="cups-tool flour-tool" autocomplete="off" data-flour="ap" onsubmit="return false">
+<form id="flour-calc" class="cups-tool flour-tool" autocomplete="off" data-flour="ap">
 <p class="privacy-line">What you type stays in this browser and is never sent.</p>
 <p class="limits">Grams greater than 0 up to 100,000. Cups greater than 0 up to 1,000.</p>
 <div class="units flours" role="group"><button type="button" class="secondary" data-flour="ap" aria-pressed="true">All-purpose</button><button type="button" class="secondary" data-flour="bread" aria-pressed="false">Bread</button><button type="button" class="secondary" data-flour="whole" aria-pressed="false">Whole wheat</button></div>
@@ -89,7 +88,7 @@
 <button type="button" class="secondary share" data-network="reddit">Reddit</button>
 <button type="button" class="secondary" id="native-share" hidden>Share</button>
 </div></section>
-<form id="flour-options" class="cups-tool" autocomplete="off" onsubmit="return false">
+<form id="flour-options" class="cups-tool" autocomplete="off">
 <fieldset class="modes"><legend>Cups to grams</legend><label><input type="radio" name="direction" value="cups" checked> Cups to grams</label><label><input type="radio" name="direction" value="grams"> Grams to cups</label></fieldset>
 <fieldset class="standards"><legend>US cup</legend><label><input type="radio" name="system" value="us" checked> US cup</label><label><input type="radio" name="system" value="metric"> Metric cup</label><label><input type="radio" name="system" value="uk"> UK cup</label></fieldset>
 </form>

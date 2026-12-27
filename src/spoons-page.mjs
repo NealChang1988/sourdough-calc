@@ -128,7 +128,7 @@ export function renderSpoonsInner(lang) {
   const kitchenHidden = view.showKitchen ? "" : " hidden";
   const cupsHidden = view.showCups ? "" : " hidden";
   return `<div class="quick-answer">${quick}</div>
-<form id="spoon-calc" class="cups-tool spoon-tool" autocomplete="off" data-unit="tbsp" onsubmit="return false">
+<form id="spoon-calc" class="cups-tool spoon-tool" autocomplete="off" data-unit="tbsp">
 <p class="privacy-line">${escapeHtml(copy.privacy)}</p>
 <p class="limits">${escapeHtml(copy.limits)}</p>
 <label class="field"><span class="label">${escapeHtml(cups.ingredientLegend)}</span><select name="ingredient">${optionGroups(lang)}</select></label>
