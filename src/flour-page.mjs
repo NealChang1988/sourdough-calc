@@ -80,7 +80,7 @@ export function renderFlourInner(lang) {
     .join("");
   const gaps = gapParagraphs(lang).map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("");
   return `<div class="quick-answer">${quick}</div>
-<form id="flour-calc" class="cups-tool flour-tool" autocomplete="off" data-flour="ap" onsubmit="return false">
+<form id="flour-calc" class="cups-tool flour-tool" autocomplete="off" data-flour="ap">
 <p class="privacy-line">${escapeHtml(copy.privacy)}</p>
 <p class="limits">${escapeHtml(copy.limits)}</p>
 <div class="units flours" role="group">${types}</div>
@@ -105,7 +105,7 @@ export function renderFlourInner(lang) {
 </div>
 <textarea id="recipe-text" hidden readonly></textarea>
 </section>
-<form id="flour-options" class="cups-tool" autocomplete="off" onsubmit="return false">
+<form id="flour-options" class="cups-tool" autocomplete="off">
 <fieldset class="modes"><legend>${escapeHtml(copy.directions[0][1])}</legend>${directions}</fieldset>
 <fieldset class="standards"><legend>${escapeHtml(copy.systems[0][1])}</legend>${systems}</fieldset>
 </form>

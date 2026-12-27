@@ -81,7 +81,7 @@ export function renderFeedInner(lang) {
   const sources = sourceParagraphs(lang).map((paragraph) => linkText(paragraph, linkPairs)).join("");
   const gaps = gapParagraphs(lang).map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("");
   return `<div class="quick-answer">${quick}</div>
-<form id="feed-calc" class="cups-tool feed-tool" autocomplete="off" data-mode="target" data-n="1" onsubmit="return false">
+<form id="feed-calc" class="cups-tool feed-tool" autocomplete="off" data-mode="target" data-n="1">
 <p class="privacy-line">${escapeHtml(copy.privacy)}</p>
 <p class="limits">${escapeHtml(copy.limits)}</p>
 <div class="units modes" role="group">${modes}</div>

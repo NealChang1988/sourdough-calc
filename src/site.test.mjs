@@ -440,11 +440,13 @@ test("country sourdough page adds a method and photo without touching other page
   assert.match(renderPage(country, "zh-tw"), /data-loading="正在載入…"/);
   const earlyClick = renderPage(country, "en");
   const buttonAt = earlyClick.indexOf('id="download-pdf"');
-  const pendingAt = earlyClick.indexOf("window.__pdfPending");
+  const pendingAt = earlyClick.indexOf('src="/assets/pdf-boot.js"');
   const moduleAt = earlyClick.indexOf('type="module" src="/assets/calc.js"');
   assert.ok(buttonAt > 0 && pendingAt > buttonAt && moduleAt > pendingAt);
-  assert.match(earlyClick, /window\.__pdfReady \|\| window\.__pdfPending/);
-  assert.equal(renderPage(plain, "en").includes("__pdfPending"), false);
+  const pdfBoot = await readFile(new URL("./pdf-boot.js", import.meta.url), "utf8");
+  assert.match(pdfBoot, /window\.__pdfReady \|\| window\.__pdfPending/);
+  assert.match(pdfBoot, /window\.__pdfPending/);
+  assert.equal(renderPage(plain, "en").includes("pdf-boot.js"), false);
   const calcJs = await readFile(new URL("./calc.js", import.meta.url), "utf8");
   assert.match(calcJs, /if \(pdfBusy\) return/);
   assert.match(calcJs, /window\.__pdfPending/);

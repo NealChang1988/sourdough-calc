@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { pages } from "./catalog.mjs";
 import { ovenCopy, presentOven, quickLines } from "./oven-copy.mjs";
@@ -154,7 +155,11 @@ test("oven pages use the approved titles and keep the first answer in the html",
   assert.match(html.en, /hreflang="x-default" href="https:\/\/doughcalc\.app\/en\/oven-temperature-converter\/"/);
   assert.match(html.en, /176\.7°C/);
   assert.match(html["zh-tw"], /176\.7°C/);
-  assert.match(html.en, /onsubmit="return false"/);
+  assert.doesNotMatch(html.en, /onsubmit=/);
+  assert.match(html.en, /src="\/assets\/oven\.js"/);
+  const ovenJs = readFileSync(new URL("./oven.js", import.meta.url), "utf8");
+  assert.match(ovenJs, /form\.addEventListener\("submit"/);
+  assert.match(ovenJs, /event\.preventDefault\(\)/);
   assert.match(html.en, /What you type stays in this browser and is never sent\./);
   assert.match(html.en, /Fahrenheit 100 to 600\. Celsius 40 to 320\. Gas mark 1\/4 to 9\./);
   assert.match(html.en, /Why 350°F is not 180°C/);

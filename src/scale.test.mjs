@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { pages } from "./catalog.mjs";
 import { noteText, quickLines, scaleCopy } from "./scale-copy.mjs";
@@ -139,7 +140,12 @@ test("the scaler page uses the approved titles and keeps the first answer", () =
   assert.match(html["zh-cn"], /中筋面粉 3(?:&nbsp;| )3\/8 杯（405 克）/);
   assert.equal(html["zh-cn"].includes("all-purpose flour"), false);
   assert.equal(html["zh-tw"].includes("350°F oven"), false);
-  assert.match(html.en, /onsubmit="return false"/);
+  assert.doesNotMatch(html.en, /onsubmit=/);
+  assert.match(html.en, /src="\/assets\/scale\.js"/);
+  const scaleJs = readFileSync(new URL("./scale.js", import.meta.url), "utf8");
+  assert.match(scaleJs, /form\.addEventListener\("submit"/);
+  assert.match(scaleJs, /recipeForm\.addEventListener\("submit"/);
+  assert.match(scaleJs, /event\.preventDefault\(\)/);
   assert.match(html.en, /What you type stays in this browser and is never sent\./);
   assert.match(html.en, /The two pans must be the same depth\./);
   assert.match(html.en, /Baking time is not scaled\. King Arthur reports it can be 5%–50% shorter/);

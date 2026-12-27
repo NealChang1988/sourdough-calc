@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { pages } from "./catalog.mjs";
 import { ingredientById } from "./cups.mjs";
@@ -107,7 +108,12 @@ test("the flour page is published in three languages", () => {
   assert.match(html.en, /hreflang="x-default" href="https:\/\/doughcalc\.app\/en\/cups-to-grams-flour\/"/);
   assert.match(html.en, /og:image/);
   assert.match(html.en, /favicon/);
-  assert.match(html.en, /onsubmit="return false"/);
+  assert.doesNotMatch(html.en, /onsubmit=/);
+  assert.match(html.en, /src="\/assets\/flour\.js"/);
+  const flourJs = readFileSync(new URL("./flour.js", import.meta.url), "utf8");
+  assert.match(flourJs, /form\.addEventListener\("submit"/);
+  assert.match(flourJs, /event\.preventDefault\(\)/);
+  assert.match(flourJs, /options\.addEventListener\("submit"/);
   assert.match(html.en, /120 g/);
   assert.match(html.en, /USDA lists 125 \/ 137 \/ 120/);
   assert.match(html.en, /4\.23 oz/);

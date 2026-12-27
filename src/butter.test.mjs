@@ -129,7 +129,9 @@ test("butter pages use the spec titles in all three languages", () => {
     assert.match(html[lang], /id="out-main"/);
     assert.match(html[lang], /113/);
     assert.match(html[lang], /src="\/assets\/butter\.js"/);
+    assert.match(html[lang], /src="\/assets\/analytics\.js"/);
     assert.doesNotMatch(html[lang], /src="https?:/);
+    assert.doesNotMatch(html[lang], /onsubmit=/);
     for (const href of html[lang].match(/href="[^"]+"/g) || []) assert.equal(href.includes("?"), false, href);
     assert.doesNotMatch(html[lang], /official|guaranteed|certified|\bexact\b|exactly/i);
     assert.doesNotMatch(html[lang], /calorie|nutrition|卡路里|热量|熱量|营养|營養/);

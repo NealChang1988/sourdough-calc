@@ -327,7 +327,9 @@ function initTool(form) {
       }, 1600);
     }
   });
-  const shared = ballStateFromQuery(location.search);
+  const shared = ballStateFromQuery(
+    typeof window.__doughcalcSearch === "string" ? window.__doughcalcSearch : location.search,
+  );
   if (shared) applyShared(shared);
   else restore();
   lengthUnit = form.querySelector('input[name="bw-unit"]:checked')?.value === "cm" ? "cm" : "in";

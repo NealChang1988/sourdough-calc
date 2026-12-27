@@ -35,6 +35,10 @@ test("sitemap and legal pages are English", () => {
   const about = renderLegal("about");
   assert.match(privacy, /localStorage/);
   assert.match(privacy, /Cloudflare/);
+  assert.match(privacy, /Google Analytics 4/);
+  assert.match(privacy, /_ga/);
+  assert.match(privacy, /ad personalization disabled/);
+  assert.match(privacy, /stay in the browser/);
   assert.match(privacy, /AdSense/);
   assert.match(privacy, /https:\/\/adssettings\.google\.com\//);
   assert.match(privacy, /mailto:alan\.chang198807@gmail\.com/);

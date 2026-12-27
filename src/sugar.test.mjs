@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { pages } from "./catalog.mjs";
 import { ingredientById } from "./cups.mjs";
@@ -120,7 +121,12 @@ test("the sugar page is published in three languages", () => {
   assert.match(html.en, /hreflang="x-default" href="https:\/\/doughcalc\.app\/en\/cups-to-grams-sugar\/"/);
   assert.match(html.en, /og:image/);
   assert.match(html.en, /favicon/);
-  assert.match(html.en, /onsubmit="return false"/);
+  assert.doesNotMatch(html.en, /onsubmit=/);
+  assert.match(html.en, /src="\/assets\/sugar\.js"/);
+  const sugarJs = readFileSync(new URL("./sugar.js", import.meta.url), "utf8");
+  assert.match(sugarJs, /form\.addEventListener\("submit"/);
+  assert.match(sugarJs, /event\.preventDefault\(\)/);
+  assert.match(sugarJs, /options\.addEventListener\("submit"/);
   assert.match(html.en, /200 g/);
   assert.match(html.en, /King Arthur ingredient weight chart/);
   assert.match(html.en, /198/);

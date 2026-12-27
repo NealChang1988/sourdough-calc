@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { pages } from "./catalog.mjs";
 import { errorText, cupsCopy } from "./cups-copy.mjs";
@@ -225,7 +226,11 @@ test("the spoons page is published in three languages", () => {
   assert.match(spoonsCopy.en.kosher, /Kosher salt depends on the brand/);
   assert.match(html.en, /What you type stays in this browser and is never sent\./);
   assert.match(html.en, /Above 0, and at most 100,000 g, 16,000 tbsp, or 48,000 tsp\./);
-  assert.match(html.en, /onsubmit="return false"/);
+  assert.doesNotMatch(html.en, /onsubmit=/);
+  assert.match(html.en, /src="\/assets\/spoons\.js"/);
+  const spoonsJs = readFileSync(new URL("./spoons.js", import.meta.url), "utf8");
+  assert.match(spoonsJs, /form\.addEventListener\("submit"/);
+  assert.match(spoonsJs, /event\.preventDefault\(\)/);
   assert.match(html.en, /We assume level spoons/);
   assert.match(html.en, /kingarthurbaking\.com\/learn\/ingredient-weight-chart/);
   assert.match(html.en, /fdc\.nal\.usda\.gov/);
