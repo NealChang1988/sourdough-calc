@@ -1,5 +1,6 @@
 import { SITE_URL } from "../site.config.mjs";
 import { pages, hubGroups } from "./catalog.mjs";
+import { GA_MEASUREMENT_ID } from "./headers.mjs";
 import { liftShare, relatedItems, renderHeader, renderHomeDirectory, renderHomeFeatured, renderSearchIndex, renderToolCorner, shareToolSection } from "./chrome.mjs";
 import { formatWeightFromGrams, formatWeightInputFromGrams } from "./units.mjs";
 import { renderButterInner } from "./butter-page.mjs";
@@ -54,7 +55,91 @@ function shareMeta() {
 <meta name="twitter:image" content="${escapeHtml(image)}">`;
 }
 
-function head({ lang, title, description, canonical, alts, robots }) {
+function analyticsTags() {
+  return `<script async src="https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}"></script>
+<script src="/assets/analytics.js"></script>`;
+}
+
+function jsonLdScript(data) {
+  return `<script type="application/ld+json">${JSON.stringify(data).replaceAll("<", "\\u003c")}</script>`;
+}
+
+function faqAnswerText(answer, lang) {
+  const seventy = pages.find((item) => item.id === "hydration-70");
+  const hub = pages.find((item) => item.id === "hub-hydration");
+  return String(answer)
+    .replaceAll("{seventy}", seventy.h1[lang])
+    .replaceAll("{hub}", hub.h1[lang]);
+}
+
+function pageJsonLd({ lang, title, description, canonical, page }) {
+  const graph = [
+    {
+      "@type": "WebApplication",
+      name: title,
+      url: canonical,
+      description,
+      applicationCategory: "UtilitiesApplication",
+      operatingSystem: "Any",
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    },
+  ];
+  if (page && page.kind !== "home") {
+    const crumbs = [
+      { "@type": "ListItem", position: 1, name: ui[lang].siteName, item: absoluteUrl(pagePath(lang, "")) },
+    ];
+    if (page.kind !== "hub" && page.kind !== "convert" && page.kind !== "butter" && page.kind !== "spoons" && page.kind !== "feed" && page.kind !== "sugar" && page.kind !== "flour" && page.kind !== "oven" && page.kind !== "scale") {
+      const hub = pages.find((item) => item.id === `hub-${page.category}`);
+      crumbs.push({
+        "@type": "ListItem",
+        position: 2,
+        name: ui[lang].categories[page.category],
+        item: absoluteUrl(pagePath(lang, hub.slug[lang])),
+      });
+      crumbs.push({
+        "@type": "ListItem",
+        position: 3,
+        name: page.h1[lang],
+        item: canonical,
+      });
+    } else {
+      crumbs.push({
+        "@type": "ListItem",
+        position: 2,
+        name: page.h1[lang],
+        item: canonical,
+      });
+    }
+    graph.push({
+      "@type": "BreadcrumbList",
+      itemListElement: crumbs,
+    });
+  }
+  const faq = page?.faq?.[lang];
+  if (faq?.length) {
+    graph.push({
+      "@type": "FAQPage",
+      mainEntity: faq.map((entry) => ({
+        "@type": "Question",
+        name: entry.q,
+        acceptedAnswer: { "@type": "Answer", text: faqAnswerText(entry.a, lang) },
+      })),
+    });
+  }
+  return jsonLdScript({ "@context": "https://schema.org", "@graph": graph });
+}
+
+function legalJsonLd(page) {
+  return jsonLdScript({
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: page.title,
+    url: absoluteUrl(page.path),
+    description: page.description,
+  });
+}
+
+function head({ lang, title, description, canonical, alts, robots, jsonLd }) {
   const altTags = alts
     .map(
       (alt) =>
@@ -92,6 +177,8 @@ ${robotsTag}
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css">
+${analyticsTags()}
+${jsonLd || ""}
 </head>`;
 }
 
@@ -314,18 +401,7 @@ function pdfButton(page, lang) {
   if (!doughGuides[page.id]) return "";
   const copy = PDF_BUTTON[lang];
   return `\n<button type="button" id="download-pdf" data-label="${escapeHtml(copy.label)}" data-loading="${escapeHtml(copy.loading)}" data-busy="${escapeHtml(copy.busy)}">${escapeHtml(copy.label)}</button>
-<script>
-(function () {
-  var button = document.getElementById("download-pdf");
-  if (!button) return;
-  button.addEventListener("click", function () {
-    if (window.__pdfReady || window.__pdfPending) return;
-    window.__pdfPending = true;
-    button.disabled = true;
-    button.textContent = button.getAttribute("data-loading");
-  });
-})();
-</script>`;
+<script src="/assets/pdf-boot.js"></script>`;
 }
 
 function pdfFail(page, lang) {
@@ -631,6 +707,13 @@ export function renderPage(page, lang) {
     description: described(page, lang),
     canonical,
     alts,
+    jsonLd: pageJsonLd({
+      lang,
+      title: page.title[lang],
+      description: described(page, lang),
+      canonical,
+      page,
+    }),
   })}
 <body${lang === "en" ? ' data-unit="us"' : ""}>
 ${article(page, lang, inner, introHtml)}
@@ -659,9 +742,10 @@ const LEGAL = {
     title: "Privacy",
     description: "How DoughCalc handles recipes, saved settings, and anonymous page-view counts.",
     body: `<h1>Privacy</h1>
-<p>DoughCalc runs every calculation in your browser. Recipes and the numbers you type are not collected and are not uploaded.</p>
+<p>DoughCalc runs every calculation in your browser. Recipes and the numbers you type are not collected and are not uploaded. All recipe numbers typed into the calculators stay in the browser.</p>
 <p>The unit you pick and the last inputs on each tool are stored only in localStorage on this device.</p>
-<p>This site uses Cloudflare's anonymous analytics to count page views. That count is not tied to your name or to what you type into a tool.</p>
+<p>This site uses Google Analytics 4 for anonymous usage statistics. GA4 stores a first-party <code>_ga</code> cookie with ad personalization disabled. Those statistics are not tied to your name or to what you type into a tool. Page addresses sent to Google Analytics omit query strings and hashes.</p>
+<p>This site also uses Cloudflare's anonymous analytics to count page views. That count is not tied to your name or to what you type into a tool.</p>
 <p>If Google AdSense advertising is added later, those ads may use cookies and other third-party ad technology. You can review the choices in <a href="https://adssettings.google.com/">Google ad settings</a>.</p>
 <p>Questions: <a href="mailto:alan.chang198807@gmail.com">alan.chang198807@gmail.com</a></p>`,
   },
@@ -684,7 +768,7 @@ export function renderLegal(kind) {
     { hreflang: "en", href: canonical },
     { hreflang: "x-default", href: canonical },
   ];
-  return `${head({ lang: "en", title: page.title, description: page.description, canonical, alts })}
+  return `${head({ lang: "en", title: page.title, description: page.description, canonical, alts, jsonLd: legalJsonLd(page) })}
 <body data-unit="us">
 ${header("en", page.path)}
 <main id="main">
@@ -712,6 +796,7 @@ ${shareMeta()}
 <meta name="theme-color" content="#8d3b1d">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css">
+${analyticsTags()}
 </head>
 <body>
 <main id="main">
@@ -745,6 +830,7 @@ export function renderNotFound() {
 ${shareMeta()}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css">
+${analyticsTags()}
 </head>
 <body>
 <main id="main">

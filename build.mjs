@@ -14,6 +14,7 @@ import {
   renderSitemap,
 } from "./src/render.mjs";
 import { SITE_URL } from "./site.config.mjs";
+import { renderHeadersFile } from "./src/headers.mjs";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 
@@ -92,6 +93,8 @@ export async function writeSite(distDir) {
   await writeFile(path.join(assets, "site.css"), await readFile(path.join(root, "src", "site.css")));
   await writeFile(path.join(assets, "calc.js"), await readFile(path.join(root, "src", "calc.js")));
   await writeFile(path.join(assets, "prefs.js"), await readFile(path.join(root, "src", "prefs.js")));
+  await writeFile(path.join(assets, "analytics.js"), await readFile(path.join(root, "src", "analytics.js")));
+  await writeFile(path.join(assets, "pdf-boot.js"), await readFile(path.join(root, "src", "pdf-boot.js")));
   await writeFile(path.join(assets, "units.mjs"), await readFile(path.join(root, "src", "units.mjs")));
   await writeFile(path.join(assets, "ball-weight.js"), await readFile(path.join(root, "src", "ball-weight.js")));
   await writeFile(path.join(assets, "ball-weight.mjs"), await readFile(path.join(root, "src", "ball-weight.mjs")));
@@ -223,6 +226,7 @@ export async function writeSite(distDir) {
   await writeText(path.join(distDir, "robots.txt"), renderRobots());
   await writeText(path.join(distDir, "sitemap.xml"), renderSitemap());
   await writeText(path.join(distDir, "_redirects"), renderRedirects());
+  await writeText(path.join(distDir, "_headers"), renderHeadersFile());
   for (const page of pages) {
     for (const lang of LANGS) {
       const pathname = pagePath(lang, page.slug[lang]);

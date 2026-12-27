@@ -1,4 +1,5 @@
 import { staticRedirects } from "./catalog.mjs";
+import { applySecurityHeaders } from "./headers.mjs";
 
 export const CANONICAL_HOST = "doughcalc.app";
 export const NOINDEX = "noindex";
@@ -58,9 +59,11 @@ function isPreview(env) {
   return env?.NOINDEX === "1";
 }
 
-function withNoindex(response) {
-  const headers = new Headers(response.headers);
-  headers.set("X-Robots-Tag", NOINDEX);
+function withSecurityHeaders(response, extra) {
+  const headers = applySecurityHeaders(new Headers(response.headers));
+  if (extra) {
+    for (const [name, value] of Object.entries(extra)) headers.set(name, value);
+  }
   return new Response(response.body, {
     status: response.status,
     statusText: response.statusText,
@@ -68,14 +71,20 @@ function withNoindex(response) {
   });
 }
 
+function withNoindex(response) {
+  return withSecurityHeaders(response, { "X-Robots-Tag": NOINDEX });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (enforcesCanonicalHost(env) && !isCanonicalOrigin(request.url)) {
-      return new Response(null, {
-        status: 301,
-        headers: { Location: canonicalUrl(request.url) },
-      });
+      return withSecurityHeaders(
+        new Response(null, {
+          status: 301,
+          headers: { Location: canonicalUrl(request.url) },
+        }),
+      );
     }
 
     const redirect = REDIRECTS.get(url.pathname) || chineseFallback(url.pathname);
@@ -84,20 +93,21 @@ export default {
         status: redirect.status,
         headers: { Location: sameHostUrl(request.url, redirect.to) },
       });
-      return isPreview(env) ? withNoindex(response) : response;
+      return isPreview(env) ? withNoindex(response) : withSecurityHeaders(response);
     }
 
     if (isPreview(env) && url.pathname === "/robots.txt") {
-      return new Response(PREVIEW_ROBOTS, {
-        status: 200,
-        headers: {
-          "content-type": "text/plain; charset=utf-8",
-          "X-Robots-Tag": NOINDEX,
-        },
-      });
+      return withNoindex(
+        new Response(PREVIEW_ROBOTS, {
+          status: 200,
+          headers: {
+            "content-type": "text/plain; charset=utf-8",
+          },
+        }),
+      );
     }
 
     const asset = await env.ASSETS.fetch(request);
-    return isPreview(env) ? withNoindex(asset) : asset;
+    return isPreview(env) ? withNoindex(asset) : withSecurityHeaders(asset);
   },
 };

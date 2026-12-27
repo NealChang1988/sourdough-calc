@@ -29,7 +29,7 @@ const en = {
   footerNav: "More pages",
   footer: "Ratios for home baking.",
   privacy:
-    "This site uses Cloudflare's anonymous analytics to count page views. What you type into the calculator stays in your browser and is never sent. URL query strings are not kept.",
+    "This site uses Google Analytics 4 for anonymous usage statistics. What you type into the calculator stays in your browser and is never sent. URL query strings are not kept.",
   feedback: "Feedback",
   cupsNav: "Grams to cups",
   modeLabel: "How to scale",
